@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>NEON OVERDRIVE — เกมแข่งรถนีออน</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b0b3b 0%, #070212 65%, #030108 100%);
+      color: #e8f7ff;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .game-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.25), 0 0 80px rgba(255, 0, 170, 0.15);
+      border-left: 2px solid rgba(0, 240, 255, 0.35);
+      border-right: 2px solid rgba(255, 0, 170, 0.35);
+      background: #090314;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HUD ด้านบน */
+    .hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hud-box {
+      background: rgba(10, 4, 24, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: 10px;
+      padding: 6px 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hud-label {
+      font-size: 11px;
+      color: #7eeeff;
+      letter-spacing: 0.5px;
+    }
+
+    .hud-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 10px #00f0ff;
+    }
+
+    .nitro-wrap {
+      position: absolute;
+      top: 72px;
+      left: 14px;
+      right: 14px;
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nitro-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff4fd8;
+      text-shadow: 0 0 8px #ff00aa;
+      min-width: 48px;
+    }
+
+    .nitro-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 79, 216, 0.5);
+    }
+
+    .nitro-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff00aa, #00f0ff);
+      box-shadow: 0 0 10px #ff00aa;
+      transition: width 0.08s linear;
+    }
+
+    .sound-btn {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(10, 4, 24, 0.78);
+      color: #00f0ff;
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Overlay หน้าเริ่มและจบเกม */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 2, 18, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 20;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #00f0ff, #ff4fd8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #c8d8f0;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px 24px;
+      margin-bottom: 22px;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff00aa, #00c8ff);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 14px 36px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 0, 170, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.75);
+    }
+
+    /* ปุ่มควบคุมสำหรับมือถือ */
+    .touch-controls {
+      position: absolute;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .touch-group {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .touch-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 240, 255, 0.55);
+      background: rgba(12, 6, 30, 0.65);
+      color: #e8f7ff;
+      font-size: 22px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .touch-btn.nitro {
+      width: 72px;
+      height: 58px;
+      border-radius: 16px;
+      border-color: rgba(255, 79, 216, 0.75);
+      font-size: 13px;
+      color: #ff9be7;
+    }
+
+    .touch-btn:active {
+      background: rgba(0, 240, 255, 0.35);
+      transform: scale(0.95);
+    }
+
+    @media (min-width: 768px) {
+      .touch-controls {
+        opacity: 0.45;
+      }
+      .touch-controls:hover {
+        opacity: 0.95;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-box">
+        <div class="hud-label">คะแนน</div>
+        <div class="hud-value" id="scoreEl">0</div>
+      </div>
+      <div class="hud-box" style="text-align: right;">
+        <div class="hud-label">ความเร็ว</div>
+        <div class="hud-value" id="speedEl">0 <span style="font-size:12px;">km/h</span></div>
+      </div>
+    </div>
+
+    <button class="sound-btn" id="soundBtn">🔊 เสียง: เปิด</button>
+
+    <div class="nitro-wrap">
+      <div class="nitro-text">NITRO</div>
+      <div class="nitro-bar-bg">
+        <div class="nitro-bar-fill" id="nitroFill"></div>
+      </div>
+      <div id="shieldBadge" style="font-size:12px; color:#53ff9f; display:none;">🛡️ โล่พร้อม</div>
+    </div>
+
+    <!-- หน้าเริ่มเกม -->
+    <div class="overlay" id="startOverlay">
+      <div class="title">NEON OVERDRIVE</div>
+      <div class="subtitle">
+        หลบรถบนทางด่วนนีออน เก็บไอเทม <b>Nitro (⚡)</b> และ <b>โล่ป้องกัน (🛡️)</b><br/>
+        <b>A/D</b> หรือ <b>←/→</b> เลี้ยว &nbsp;|&nbsp; <b>W/S</b> เร่ง/ชะลอ &nbsp;|&nbsp; <b>Space</b> ใช้ Nitro
+      </div>
+      <div class="stats-card">
+        🏆 สถิติสูงสุด: <b id="bestScoreStart">0</b>
+      </div>
+      <button class="btn-primary" id="startBtn">เริ่มแข่งเลย!</button>
+    </div>
+
+    <!-- หน้าจบเกม -->
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="title" style="font-size:32px;">ชนแล้ว!</div>
+      <div class="stats-card">
+        คะแนนรอบนี้: <b id="finalScore">0</b><br/>
+        สถิติสูงสุด: <b id="bestScoreEnd">0</b>
+      </div>
+      <button class="btn-primary" id="restartBtn">เล่นใหม่อีกครั้ง</button>
+    </div>
+
+    <!-- ปุ่มควบคุมมือถือ -->
+    <div class="touch-controls">
+      <div class="touch-group">
+        <button class="touch-btn" id="leftBtn">◀</button>
+        <button class="touch-btn" id="rightBtn">▶</button>
+      </div>
+      <div class="touch-group">
+        <button class="touch-btn nitro" id="nitroBtn">NITRO</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const scoreEl = document.getElementById('scoreEl');
+    const speedEl = document.getElementById('speedEl');
+    const nitroFill = document.getElementById('nitroFill');
+    const shieldBadge = document.getElementById('shieldBadge');
+    const startOverlay = document.getElementById('startOverlay');
+    const gameOverOverlay = document.getElementById('gameOverOverlay');
+    const bestScoreStart = document.getElementById('bestScoreStart');
+    const bestScoreEnd = document.getElementById('bestScoreEnd');
+    const finalScore = document.getElementById('finalScore');
+    const soundBtn = document.getElementById('soundBtn');
+
+    // ปรับขนาด canvas ให้คมชัด
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // ระบบเสียงสังเคราะห์ (Web Audio API)
+    let soundEnabled = true;
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function playTone(freq, duration, type = 'sawtooth', vol = 0.08, endFreq = null) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+    });
+
+    // ค่าคงที่และตัวแปรเกม
+    const LANE_COUNT = 4;
+    let highScore = Number(localStorage.getItem('neon_overdrive_best') || 0);
+    bestScoreStart.textContent = highScore;
+
+    let state = 'start'; // start | playing | gameover
+    let score = 0;
+    let baseSpeed = 5.5;
+    let speed = baseSpeed;
+    let roadOffset = 0;
+    let nitro = 100;
+    let isNitro = false;
+    let hasShield = false;
+    let spawnTimer = 0;
+    let itemTimer = 0;
+    let shakeTime = 0;
+
+    const keys = {};
+    const touch = { left: false, right: false, nitro: false };
+
+    const player = {
+      x: 0,
+      y: 0,
+      w: 44,
+      h: 78,
+      vx: 0,
+      targetLane: 1
+    };
+
+    let enemies = [];
+    let items = [];
+    let particles = [];
+
+    function getRoadBounds() {
+      const roadW = Math.min(canvas.width * 0.82, 340);
+      const roadX = (canvas.width - roadW) / 2;
+      const laneW = roadW / LANE_COUNT;
+      return { roadX, roadW, laneW };
+    }
+
+    function resetGame() {
+      const { roadX, laneW } = getRoadBounds();
+      score = 0;
+      baseSpeed = 5.5;
+      speed = baseSpeed;
+      nitro = 100;
+      isNitro = false;
+      hasShield = false;
+      spawnTimer = 0;
+      itemTimer = 240;
+      shakeTime = 0;
+      enemies = [];
+      items = [];
+      particles = [];
+
+      player.w = Math.min(46, laneW * 0.62);
+      player.h = player.w * 1.72;
+      player.x = roadX + laneW * 1.5 - player.w / 2;
+      player.y = canvas.height - player.h - 90;
+      player.vx = 0;
+
+      shieldBadge.style.display = 'none';
+      state = 'playing';
+      startOverlay.classList.add('hidden');
+      gameOverOverlay.classList.add('hidden');
+      playTone(220, 0.2, 'triangle', 0.1, 660);
+    }
+
+    // ควบคุมคีย์บอร์ด
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
+        e.preventDefault();
+      }
+      keys[e.code] = true;
+      if (e.code === 'Space' && state !== 'playing') {
+        resetGame();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    // ควบคุมสัมผัส
+    const bindTouch = (id, prop) => {
+      const el = document.getElementById(id);
+      const on = (e) => { e.preventDefault(); touch[prop] = true; };
+      const off = (e) => { e.preventDefault(); touch[prop] = false; };
+      el.addEventListener('mousedown', on);
+      el.addEventListener('mouseup', off);
+      el.addEventListener('mouseleave', off);
+      el.addEventListener('touchstart', on, { passive: false });
+      el.addEventListener('touchend', off, { passive: false });
+      el.addEventListener('touchcancel', off, { passive: false });
+    };
+    bindTouch('leftBtn', 'left');
+    bindTouch('rightBtn', 'right');
+    bindTouch('nitroBtn', 'nitro');
+
+    document.getElementById('startBtn').addEventListener('click', resetGame);
+    document.getElementById('restartBtn').addEventListener('click', resetGame);
+
+    function spawnEnemy() {
+      const { roadX, laneW } = getRoadBounds();
+      const lane = Math.floor(Math.random() * LANE_COUNT);
+      const w = Math.min(44, laneW * 0.6);
+      const h = w * 1.65;
+      const x = roadX + lane * laneW + (laneW - w) / 2;
+
+      // ป้องกันการเกิดซ้อนคันอื่นในเลนเดียวกันใกล้ ๆ
+      const blocked = enemies.some(e => Math.abs(e.x - x) < 10 && e.y < 140);
+      if (blocked) return;
+
+      const palette = ['#ff2e63', '#ff9f1c', '#b5179e', '#72efdd'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      enemies.push({
+        x,
+        y: -h - 20,
+        w,
+        h,
+        speedOffset: Math.random() * 1.8 + 0.5,
+        color
+      });
+    }
+
+    function spawnItem() {
+      const { roadX, laneW } = getRoadBounds();
+      const lane = Math.floor(Math.random() * LANE_COUNT);
+      const size = 28;
+      const x = roadX + lane * laneW + (laneW - size) / 2;
+      const type = Math.random() < 0.65 ? 'nitro' : 'shield';
+      items.push({ x, y: -40, size, type });
+    }
+
+    function createParticles(x, y, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 7,
+          vy: (Math.random() - 0.5) * 7,
+          life: 1,
+          color,
+          size: Math.random() * 4 + 2
+        });
+      }
+    }
+
+    function rectsOverlap(a, b) {
+      const pad = 0; // ชนตามขอบตัวรถจริงเป๊ะ ๆ
+      return (
+        a.x + pad < b.x + b.w - pad &&
+        a.x + a.w - pad > b.x + pad &&
+        a.y + pad < b.y + b.h - pad &&
+        a.y + a.h - pad > b.y + pad
+      );
+    }
+
+    function gameOver() {
+      state = 'gameover';
+      shakeTime = 18;
+      createParticles(player.x + player.w / 2, player.y + player.h / 2, '#ff2e63', 28);
+      playTone(160, 0.45, 'sawtooth', 0.16, 40);
+
+      const rounded = Math.floor(score);
+      if (rounded > highScore) {
+        highScore = rounded;
+        localStorage.setItem('neon_overdrive_best', highScore);
+      }
+      finalScore.textContent = rounded;
+      bestScoreEnd.textContent = highScore;
+      bestScoreStart.textContent = highScore;
+      gameOverOverlay.classList.remove('hidden');
+    }
+
+    function update() {
+      if (shakeTime > 0) shakeTime--;
+
+      // อัปเดตพาร์ติเคิลแม้ตอนจบเกม
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.03;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (state !== 'playing') {
+        roadOffset = (roadOffset + 3) % 60;
+        return;
+      }
+
+      const { roadX, roadW } = getRoadBounds();
+
+      // ความเร็วและ Nitro
+      const wantNitro = keys['Space'] || touch.nitro;
+      if (wantNitro && nitro > 0) {
+        isNitro = true;
+        nitro = Math.max(0, nitro - 0.9);
+      } else {
+        isNitro = false;
+        nitro = Math.min(100, nitro + 0.18);
+      }
+
+      let accel = 0;
+      if (keys['ArrowUp'] || keys['KeyW']) accel = 2.4;
+      if (keys['ArrowDown'] || keys['KeyS']) accel = -2.2;
+
+      baseSpeed = Math.min(13.5, 5.5 + score * 0.0045);
+      const targetSpeed = baseSpeed + accel + (isNitro ? 5.5 : 0);
+      speed += (targetSpeed - speed) * 0.1;
+
+      roadOffset = (roadOffset + speed * 1.45) % 60;
+
+      // การเลี้ยวซ้าย-ขวา
+      const moveLeft = keys['ArrowLeft'] || keys['KeyA'] || touch.left;
+      const moveRight = keys['ArrowRight'] || keys['KeyD'] || touch.right;
+      const steerSpeed = isNitro ? 7.2 : 5.8;
+
+      if (moveLeft) player.vx = -steerSpeed;
+      else if (moveRight) player.vx = steerSpeed;
+      else player.vx *= 0.72;
+
+      player.x += player.vx;
+      if (player.x < roadX + 4) player.x = roadX + 4;
+      if (player.x + player.w > roadX + roadW - 4) player.x = roadX + roadW - player.w - 4;
+
+      // เอฟเฟกต์ท่อไอเสียตอนกด Nitro
+      if (isNitro && Math.random() < 0.7) {
+        particles.push({
+          x: player.x + player.w / 2 + (Math.random() - 0.5) * 14,
+          y: player.y + player.h,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: 4 + Math.random() * 3,
+          life: 0.65,
+          color: Math.random() < 0.5 ? '#00f0ff' : '#ff00aa',
+          size: 4
+        });
+      }
+
+      // สปอว์นรถศัตรู
+      spawnTimer -= speed;
+      if (spawnTimer <= 0) {
+        spawnEnemy();
+        spawnTimer = Math.max(190, 420 - score * 0.18) * (0.75 + Math.random() * 0.5);
+      }
+
+      // สปอว์นไอเทม
+      itemTimer--;
+      if (itemTimer <= 0) {
+        spawnItem();
+        itemTimer = 280 + Math.floor(Math.random() * 200);
+      }
+
+      // อัปเดตรถศัตรูและเช็คการชน
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i];
+        e.y += speed * 0.65 + e.speedOffset;
+        if (rectsOverlap(player, e)) {
+          if (hasShield) {
+            hasShield = false;
+            shieldBadge.style.display = 'none';
+            createParticles(e.x + e.w / 2, e.y + e.h / 2, '#53ff9f', 22);
+            playTone(520, 0.2, 'square', 0.1, 180);
+            shakeTime = 10;
+            enemies.splice(i, 1);
+            continue;
+          } else {
+            gameOver();
+            return;
+          }
+        }
+        if (e.y > canvas.height + 100) {
+          enemies.splice(i, 1);
+        }
+      }
+
+      // อัปเดตไอเทม
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += speed * 0.85;
+        const box = { x: it.x, y: it.y, w: it.size, h: it.size };
+        if (rectsOverlap(player, box)) {
+          if (it.type === 'nitro') {
+            nitro = Math.min(100, nitro + 45);
+            score += 50;
+            playTone(520, 0.15, 'triangle', 0.1, 1040);
+            createParticles(it.x + 14, it.y + 14, '#00f0ff', 14);
+          } else {
+            hasShield = true;
+            shieldBadge.style.display = 'inline';
+            score += 50;
+            playTone(440, 0.2, 'sine', 0.12, 880);
+            createParticles(it.x + 14, it.y + 14, '#53ff9f', 14);
+          }
+          items.splice(i, 1);
+          continue;
+        }
+        if (it.y > canvas.height + 60) {
+          items.splice(i, 1);
+        }
+      }
+
+      // คะแนนและ HUD
+      score += speed * 0.12;
+      scoreEl.textContent = Math.floor(score);
+      speedEl.innerHTML = `${Math.floor(speed * 26)} <span style="font-size:12px;">km/h</span>`;
+      nitroFill.style.width = `${nitro}%`;
+    }
+
+    function drawCar(x, y, w, h, bodyColor, isPlayer = false) {
+      ctx.save();
+      ctx.shadowColor = bodyColor;
+      ctx.shadowBlur = isPlayer ? 20 : 12;
+
+      // ตัวถังรถ
+      ctx.fillStyle = bodyColor;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 9);
+      ctx.fill();
+
+      // กระจกหน้ารถ
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#0c1026';
+      ctx.beginPath();
+      ctx.roundRect(x + 6, y + (isPlayer ? 16 : h - 28), w - 12, 16, 4);
+      ctx.fill();
+
+      // ลายคาดนีออนกลางรถ
+      ctx.fillStyle = isPlayer ? '#ffffff' : 'rgba(255,255,255,0.6)';
+      ctx.fillRect(x + w / 2 - 2, y + 6, 4, h - 12);
+
+      // ไฟหน้า / ไฟท้าย
+      if (isPlayer) {
+        ctx.fillStyle = '#a8f9ff';
+        ctx.fillRect(x + 5, y + 2, 10, 4);
+        ctx.fillRect(x + w - 15, y + 2, 10, 4);
+        ctx.fillStyle = '#ff007f';
+        ctx.fillRect(x + 5, y + h - 5, 10, 4);
+        ctx.fillRect(x + w - 15, y + h - 5, 10, 4);
+      } else {
+        ctx.fillStyle = '#fffa99';
+        ctx.fillRect(x + 5, y + h - 5, 10, 4);
+        ctx.fillRect(x + w - 15, y + h - 5, 10, 4);
+      }
+
+      // วงแหวนโล่ป้องกัน
+      if (isPlayer && hasShield) {
+        ctx.strokeStyle = '#53ff9f';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#53ff9f';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.ellipse(x + w / 2, y + h / 2, w * 0.76, h * 0.62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.save();
+      if (shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * 10;
+        const dy = (Math.random() - 0.5) * 10;
+        ctx.translate(dx, dy);
+      }
+
+      const { roadX, roadW, laneW } = getRoadBounds();
+
+      // พื้นหลังนอกถนน
+      ctx.fillStyle = '#090314';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // เส้นกริดนีออนข้างทาง
+      ctx.strokeStyle = 'rgba(255, 0, 170, 0.16)';
+      ctx.lineWidth = 1;
+      for (let y = (roadOffset % 60); y < canvas.height; y += 60) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // พื้นถนน
+      ctx.fillStyle = '#130b29';
+      ctx.fillRect(roadX, 0, roadW, canvas.height);
+
+      // ขอบถนนเรืองแสง
+      ctx.save();
+      ctx.strokeStyle = isNitro ? '#ff4fd8' : '#00f0ff';
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(roadX, 0);
+      ctx.lineTo(roadX, canvas.height);
+      ctx.moveTo(roadX + roadW, 0);
+      ctx.lineTo(roadX + roadW, canvas.height);
+      ctx.stroke();
+      ctx.restore();
+
+      // เส้นแบ่งเลน
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([28, 32]);
+      ctx.lineDashOffset = -roadOffset;
+      for (let i = 1; i < LANE_COUNT; i++) {
+        const lx = roadX + i * laneW;
+        ctx.beginPath();
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx, canvas.height);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // วาดไอเทม
+      for (const it of items) {
+        ctx.save();
+        const cx = it.x + it.size / 2;
+        const cy = it.y + it.size / 2;
+        const color = it.type === 'nitro' ? '#00f0ff' : '#53ff9f';
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = 'rgba(10, 4, 24, 0.9)';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, it.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.font = '15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(it.type === 'nitro' ? '⚡' : '🛡️', cx, cy + 1);
+        ctx.restore();
+      }
+
+      // วาดรถศัตรู
+      for (const e of enemies) {
+        drawCar(e.x, e.y, e.w, e.h, e.color, false);
+      }
+
+      // วาดรถผู้เล่น
+      if (state !== 'gameover') {
+        drawCar(player.x, player.y, player.w, player.h, isNitro ? '#ff4fd8' : '#00e5ff', true);
+      }
+
+      // วาดพาร์ติเคิล
+      for (const p of particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
