@@ -76,63 +76,67 @@
     .top-hud {
       position: fixed;
       top: 10px;
-      left: 12px;
-      right: 12px;
+      left: 10px;
+      right: 10px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
       z-index: 20;
       pointer-events: none;
     }
 
     .hud-group {
       display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      flex-wrap: wrap;
+      gap: 6px;
+      align-items: stretch;
+      flex-wrap: nowrap;
     }
 
     .hud-card {
-      background: rgba(10, 14, 24, 0.72);
+      background: rgba(10, 14, 24, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-top: 2px solid #e11d48;
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      min-width: 82px;
+      min-width: 74px;
     }
 
     .hud-card.cyan { border-top-color: #38bdf8; }
-    .hud-card.gold { border-top-color: #f59e0b; }
+    .hud-card.gold { border-top-color: #f59e0b; min-width: 56px; }
 
     .hud-label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.6px;
       color: #94a3b8;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .hud-val {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .hud-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: #cbd5e1;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .top-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       pointer-events: auto;
+      flex-shrink: 0;
     }
 
     .pill-btn {
@@ -146,6 +150,7 @@
       cursor: pointer;
       backdrop-filter: blur(6px);
       transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
     }
 
     .pill-btn:hover {
@@ -158,28 +163,29 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #38bdf8;
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 7px 8px;
       font-size: 11px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     /* GT7 Style Car Damage MFD Indicator */
     .damage-mfd {
       position: fixed;
-      top: 56px;
-      right: 12px;
+      top: 66px;
+      right: 10px;
       z-index: 20;
       pointer-events: none;
       background: rgba(10, 14, 24, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 8px 10px;
-      width: 78px;
+      width: 76px;
       text-align: center;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      opacity: 0.38;
+      opacity: 0.42;
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
 
@@ -202,8 +208,8 @@
     }
 
     .damage-svg {
-      width: 46px;
-      height: 76px;
+      width: 44px;
+      height: 72px;
       display: block;
       margin: 0 auto;
     }
@@ -243,10 +249,10 @@
     /* Lap Progress Bar */
     .progress-wrap {
       position: fixed;
-      top: 68px;
+      top: 70px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(340px, 64vw);
+      width: min(320px, 50vw);
       z-index: 20;
       pointer-events: none;
       text-align: center;
@@ -272,7 +278,7 @@
       margin-top: 3px;
       font-size: 11px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
       font-variant-numeric: tabular-nums;
     }
@@ -332,7 +338,7 @@
       padding: 9px 16px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      min-width: 245px;
+      min-width: 240px;
     }
 
     .gear-box {
@@ -432,14 +438,14 @@
     }
 
     /* ==========================================
-       LEFT-SIDE INTERACTIVE STEERING WHEEL
+       LEFT-SIDE INTERACTIVE STEERING WHEEL (ENLARGED)
        ========================================== */
     .steering-pad {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 18px;
-      width: 164px;
-      height: 164px;
+      width: 188px;
+      height: 188px;
       z-index: 26;
       touch-action: none;
       cursor: grab;
@@ -447,18 +453,18 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.42) 45%, rgba(15, 23, 42, 0.14) 100%);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.45) 48%, rgba(15, 23, 42, 0.16) 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
     }
 
     .steering-pad.dragging {
       cursor: grabbing;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55), 0 12px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.65), 0 12px 32px rgba(0, 0, 0, 0.72);
     }
 
     .wheel-rotator {
-      width: 152px;
-      height: 152px;
+      width: 174px;
+      height: 174px;
       transform-origin: 50% 50%;
       will-change: transform;
       pointer-events: none;
@@ -472,17 +478,17 @@
     }
 
     /* ==========================================
-       RIGHT-SIDE PEDALS (BRAKE + GAS + BOOST)
+       RIGHT-SIDE PEDALS (ENLARGED FOR THUMBS)
        ========================================== */
     .pedals-layer {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       right: 18px;
       z-index: 26;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 10px;
+      gap: 12px;
       pointer-events: none;
     }
 
@@ -490,31 +496,31 @@
       pointer-events: auto;
       touch-action: none;
       cursor: pointer;
-      width: 138px;
-      height: 40px;
-      border-radius: 12px;
-      border: 2px solid rgba(56, 189, 248, 0.85);
-      background: linear-gradient(180deg, rgba(14, 116, 144, 0.72), rgba(15, 23, 42, 0.86));
+      width: 186px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid rgba(56, 189, 248, 0.9);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.78), rgba(15, 23, 42, 0.9));
       color: #e0f2fe;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 900;
       letter-spacing: 1px;
-      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
       backdrop-filter: blur(5px);
       transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
     }
 
     .boost-btn.active {
       transform: scale(0.95);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.85), rgba(2, 132, 199, 0.92));
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.92), rgba(2, 132, 199, 0.96));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.85);
       color: #ffffff;
     }
 
     .pedal-row {
       display: flex;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
       pointer-events: auto;
     }
 
@@ -526,8 +532,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 6px;
-      border-radius: 12px;
+      padding: 12px 8px;
+      border-radius: 14px;
       font-weight: 900;
       letter-spacing: 0.4px;
       backdrop-filter: blur(6px);
@@ -535,68 +541,67 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
     }
 
-    /* Racing Pedal Tread Slits */
     .pedal-treads {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      width: 72%;
+      gap: 7px;
+      width: 74%;
       pointer-events: none;
     }
 
     .pedal-treads span {
       display: block;
-      height: 5px;
+      height: 6px;
       border-radius: 99px;
       background: rgba(0, 0, 0, 0.48);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .pedal-label {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 900;
       pointer-events: none;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
     .pedal-sub {
-      font-size: 9px;
-      font-weight: 700;
-      opacity: 0.78;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.82;
       pointer-events: none;
     }
 
     /* Brake Pedal */
     .pedal.brake {
-      width: 68px;
-      height: 92px;
-      background: linear-gradient(180deg, rgba(153, 27, 27, 0.82) 0%, rgba(30, 14, 20, 0.92) 100%);
-      border: 2px solid rgba(248, 113, 113, 0.82);
+      width: 86px;
+      height: 114px;
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.84) 0%, rgba(30, 14, 20, 0.94) 100%);
+      border: 2px solid rgba(248, 113, 113, 0.86);
       color: #fecaca;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.18);
     }
 
     .pedal.brake.active {
       transform: translateY(4px) scale(0.95);
-      background: linear-gradient(180deg, rgba(220, 38, 38, 0.95) 0%, rgba(127, 29, 29, 0.98) 100%);
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.75);
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.96) 0%, rgba(127, 29, 29, 0.98) 100%);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
       color: #ffffff;
     }
 
     /* Gas / Accelerator Pedal */
     .pedal.gas {
-      width: 66px;
-      height: 118px;
-      background: linear-gradient(180deg, rgba(21, 128, 61, 0.82) 0%, rgba(12, 27, 20, 0.92) 100%);
-      border: 2px solid rgba(74, 222, 128, 0.85);
+      width: 86px;
+      height: 146px;
+      background: linear-gradient(180deg, rgba(21, 128, 61, 0.84) 0%, rgba(12, 27, 20, 0.94) 100%);
+      border: 2px solid rgba(74, 222, 128, 0.88);
       color: #dcfce7;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.2);
     }
 
     .pedal.gas.active {
       transform: translateY(5px) scale(0.95);
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.95) 0%, rgba(21, 128, 61, 0.98) 100%);
-      box-shadow: 0 0 24px rgba(34, 197, 94, 0.8);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.96) 0%, rgba(21, 128, 61, 0.98) 100%);
+      box-shadow: 0 0 26px rgba(34, 197, 94, 0.85);
       color: #ffffff;
     }
 
@@ -780,39 +785,81 @@
       line-height: 1.6;
     }
 
-    @media (max-width: 720px) {
+    /* Mobile Portrait Optimization (Large Thumb-Friendly Controls + Zero Top Overlap) */
+    @media (max-width: 680px) {
+      .top-hud { top: 8px; left: 8px; right: 8px; gap: 4px; }
+      .hud-group { gap: 4px; }
+      .hud-card { padding: 4px 7px; min-width: 50px; border-radius: 7px; }
+      .hud-card.gold { min-width: 38px; }
+      .hud-label { font-size: 8px; }
+      .hud-val { font-size: 14px; }
+      .hud-sub { font-size: 9px; }
+      .fps-badge { display: none; }
+      .pill-btn { padding: 6px 8px; font-size: 11px; }
+
+      .progress-wrap { top: 58px; width: 48vw; }
+      .damage-mfd { top: 54px; right: 8px; width: 62px; padding: 5px; }
+      .damage-svg { width: 34px; height: 54px; }
+
       .telemetry {
-        bottom: 168px;
-        padding: 5px 11px;
-        min-width: 195px;
+        bottom: 218px;
+        padding: 6px 12px;
+        min-width: 205px;
       }
-      .speed-num { font-size: 22px; }
+      .speed-num { font-size: 24px; }
       .gear-box { width: 38px; height: 38px; }
       .gear-num { font-size: 19px; }
-      .hud-card { padding: 5px 9px; min-width: 68px; }
-      .hud-val { font-size: 16px; }
-      .progress-wrap { top: 62px; width: 52vw; }
-      .damage-mfd { top: 52px; right: 10px; width: 64px; padding: 6px; }
-      .damage-svg { width: 36px; height: 58px; }
+
       .steering-pad {
-        bottom: 14px;
-        left: 12px;
-        width: 142px;
-        height: 142px;
+        bottom: 18px;
+        left: 10px;
+        width: 166px;
+        height: 166px;
       }
       .wheel-rotator {
-        width: 132px;
-        height: 132px;
+        width: 154px;
+        height: 154px;
       }
+
       .pedals-layer {
-        bottom: 14px;
-        right: 12px;
-        gap: 8px;
+        bottom: 18px;
+        right: 10px;
+        gap: 10px;
       }
-      .boost-btn { width: 124px; height: 36px; font-size: 12px; }
-      .pedal-row { gap: 10px; }
-      .pedal.brake { width: 58px; height: 80px; }
-      .pedal.gas { width: 56px; height: 104px; }
+      .boost-btn {
+        width: 168px;
+        height: 46px;
+        font-size: 14px;
+      }
+      .pedal-row { gap: 12px; }
+      .pedal.brake {
+        width: 78px;
+        height: 108px;
+      }
+      .pedal.gas {
+        width: 78px;
+        height: 138px;
+      }
+    }
+
+    /* Mobile Landscape Optimization */
+    @media (max-height: 480px) {
+      .telemetry {
+        bottom: 12px;
+        padding: 6px 12px;
+        min-width: 195px;
+      }
+      .steering-pad {
+        bottom: 12px;
+        left: 14px;
+        width: 156px;
+        height: 156px;
+      }
+      .wheel-rotator { width: 144px; height: 144px; }
+      .pedals-layer { bottom: 12px; right: 14px; gap: 8px; }
+      .boost-btn { width: 168px; height: 40px; font-size: 13px; }
+      .pedal.brake { width: 78px; height: 96px; }
+      .pedal.gas { width: 78px; height: 120px; }
     }
   </style>
 </head>
@@ -825,7 +872,7 @@
   <div class="top-hud">
     <div class="hud-group">
       <div class="hud-card">
-        <div class="hud-label">รอบการแข่ง</div>
+        <div class="hud-label">รอบ</div>
         <div class="hud-val" id="lapVal">1 / 3</div>
       </div>
       <div class="hud-card cyan">
@@ -898,7 +945,7 @@
     </div>
   </div>
 
-  <!-- LEFT: Interactive Steering Wheel (replaces left/right buttons) -->
+  <!-- LEFT: Large Interactive Steering Wheel -->
   <div class="steering-pad" id="steeringPad" aria-label="พวงมาลัยบังคับเลี้ยว">
     <div class="wheel-rotator" id="wheelRotator">
       <svg class="wheel-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -914,37 +961,29 @@
           </linearGradient>
         </defs>
 
-        <!-- Outer Rim -->
         <circle cx="110" cy="110" r="90" fill="none" stroke="url(#rimGrad)" stroke-width="22" />
         <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
-
-        <!-- Red 12 o'clock Center Marker -->
         <rect x="103" y="9" width="14" height="22" rx="3" fill="#e11d48" />
 
-        <!-- Left / Right Grip Accents -->
         <path d="M 24 84 A 90 90 0 0 0 24 136" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" opacity="0.85" />
         <path d="M 196 84 A 90 90 0 0 1 196 136" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" opacity="0.85" />
 
-        <!-- 3 Motorsport Spokes -->
         <path d="M 28 100 L 82 95 L 82 125 L 28 120 Z" fill="url(#hubGrad)" stroke="#475569" stroke-width="1.5" />
         <path d="M 192 100 L 138 95 L 138 125 L 192 120 Z" fill="url(#hubGrad)" stroke="#475569" stroke-width="1.5" />
         <path d="M 96 136 L 124 136 L 118 192 L 102 192 Z" fill="url(#hubGrad)" stroke="#475569" stroke-width="1.5" />
 
-        <!-- Center Hub -->
         <circle cx="110" cy="110" r="34" fill="url(#hubGrad)" stroke="#64748b" stroke-width="2.5" />
         <circle cx="110" cy="110" r="24" fill="#0b1120" stroke="#e11d48" stroke-width="2" />
 
-        <!-- Spoke Buttons -->
         <circle cx="56" cy="110" r="5" fill="#ef4444" />
         <circle cx="164" cy="110" r="5" fill="#38bdf8" />
 
-        <!-- Center Emblem -->
         <text x="110" y="114" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="900" letter-spacing="1">GT</text>
       </svg>
     </div>
   </div>
 
-  <!-- RIGHT: Boost + Brake + Gas Pedals -->
+  <!-- RIGHT: Large Boost + Brake + Gas Pedals -->
   <div class="pedals-layer">
     <button class="boost-btn" id="boostBtn" type="button">⚡ BOOST</button>
     <div class="pedal-row">
@@ -1067,14 +1106,12 @@
       const rpmFill = document.getElementById('rpmFill');
       const boostFill = document.getElementById('boostFill');
 
-      // Steering Wheel & Pedals DOM
       const steeringPad = document.getElementById('steeringPad');
       const wheelRotator = document.getElementById('wheelRotator');
       const gasBtn = document.getElementById('gasBtn');
       const brakeBtn = document.getElementById('brakeBtn');
       const boostBtn = document.getElementById('boostBtn');
 
-      // GT7 Damage MFD DOM
       const damageMfd = document.getElementById('damageMfd');
       const damageTitle = document.getElementById('damageTitle');
       const damageRepairFill = document.getElementById('damageRepairFill');
@@ -1680,7 +1717,6 @@
       let flashAlpha = 0;
       let spawnCooldown = 0.8;
 
-      // GT7 Light Mechanical Damage State (auto-repairs in 4.0s)
       const DAMAGE_DURATION = 4.0;
       let damageTimer = 0;
       const dmgZones = { front: 0, left: 0, right: 0 };
@@ -1724,7 +1760,6 @@
         setCls(dmgRight, dmgZones.right);
       }
 
-      // Camera Modes (Default HOOD)
       const CAM_MODES = ['CHASE', 'HOOD', 'FAR'];
       let camIndex = 1;
 
@@ -1783,7 +1818,6 @@
           wheelDragDeg = THREE.MathUtils.clamp(wheelDragDeg + deltaRad * (180 / Math.PI) * 1.25, -110, 110);
           wheelLastAngle = curAngle;
         } else {
-          // Smooth horizontal fallback if finger slides right across the hub
           const dx = e.clientX - wheelLastX;
           wheelDragDeg = THREE.MathUtils.clamp(wheelDragDeg + dx * 1.4, -110, 110);
         }
@@ -1799,7 +1833,6 @@
       steeringPad.addEventListener('pointercancel', releaseWheel);
       steeringPad.addEventListener('lostpointercapture', releaseWheel);
 
-      // Multi-Touch Pedal Binding (Pointer Events)
       function bindPedal(el, prop) {
         let activePointer = null;
         el.addEventListener('pointerdown', function (e) {
@@ -2019,7 +2052,6 @@
           fpsTimer = 0;
         }
 
-        // Update 3D Sparks Particles
         for (let i = 0; i < sparks.length; i++) {
           const s = sparks[i];
           if (s.life <= 0) continue;
@@ -2049,18 +2081,15 @@
           const wantBoost = (keys['Space'] || pedalState.boost) && boostEnergy > 2 && !wantBrake;
           const wantGas = keys['ArrowUp'] || keys['KeyW'] || pedalState.gas || wantBoost;
 
-          // Reflect keyboard press visually on pedal buttons too
           gasBtn.classList.toggle('active', wantGas && !wantBrake);
           brakeBtn.classList.toggle('active', wantBrake);
           boostBtn.classList.toggle('active', wantBoost);
 
-          // Update player brake light brightness
           const tlMat = wantBrake ? brakeTailMat : tailMat;
           for (let t = 0; t < playerCar.userData.tailLights.length; t++) {
             playerCar.userData.tailLights[t].material = tlMat;
           }
 
-          // GT7 Throttle / Coasting / Brake Longitudinal Physics
           const damageSpeedFactor = damageTimer > 0 ? (dmgZones.front >= 2 ? 0.90 : 0.95) : 1.0;
 
           if (wantBrake) {
@@ -2081,13 +2110,11 @@
             }
             boostEnergy = Math.min(100, boostEnergy + 13 * dt);
           } else {
-            // Natural Coasting / Engine Braking when off the gas
             const dragDecel = 14 + speedKmh * 0.14;
             speedKmh = Math.max(0, speedKmh - dragDecel * dt);
             boostEnergy = Math.min(100, boostEnergy + 15 * dt);
           }
 
-          // Steering Input: Touch/Mouse Steering Wheel OR Keyboard
           let steerNorm = 0;
           if (wheelPointerId !== null) {
             steerNorm = THREE.MathUtils.clamp(wheelDragDeg / 65, -1, 1);
@@ -2100,15 +2127,12 @@
             wheelAngle += (targetDeg - wheelAngle) * (1 - Math.exp(-12 * dt));
           }
 
-          // Slight steering pull if left/right suspension took damage
           const dmgPull = damageTimer > 0 ? (dmgZones.right - dmgZones.left) * 0.65 : 0;
-          // Car only steers laterally when moving
           const steerAuthority = THREE.MathUtils.clamp(speedKmh / 45, 0, 1);
           const targetVx = (steerNorm * 11.2 + dmgPull) * steerAuthority;
           playerVx += (targetVx - playerVx) * (1 - Math.exp(-11 * dt));
           playerX += playerVx * dt;
 
-          // GT7 Armco Guardrail Wall Contact & Sparks
           if (playerX < -MAX_PLAYER_X) {
             playerX = -MAX_PLAYER_X;
             if (playerVx < -1.8) {
@@ -2145,14 +2169,12 @@
           playerCar.position.x += (playerX - playerCar.position.x) * (1 - Math.exp(-18 * dt));
           const lateralVel = (playerCar.position.x - prevX) / dt;
 
-          // Car body pitch (nose dive on braking/impact, squat on acceleration/boost)
           const targetPitch = wantBrake && speedKmh > 10 ? -0.032 : (wantBoost ? 0.02 : (wantGas ? 0.008 : 0));
           playerPitch += (targetPitch - playerPitch) * (1 - Math.exp(-9 * dt));
           playerCar.rotation.x = playerPitch;
           playerCar.rotation.z = THREE.MathUtils.clamp(-lateralVel * 0.014, -0.15, 0.15);
           playerCar.rotation.y = THREE.MathUtils.clamp(-lateralVel * 0.018, -0.18, 0.18);
 
-          // Decay Force-Feedback wheel kick & camera recoil
           wheelKick *= Math.exp(-9.5 * dt);
           camImpactZ *= Math.exp(-8.5 * dt);
           if (flashAlpha > 0) {
@@ -2219,7 +2241,6 @@
             }
           }
 
-          // Spawn rivals only when player is moving forward
           if (speedKmh > 25) {
             spawnCooldown -= dt;
             if (spawnCooldown <= 0 && distToLine > 35) {
@@ -2229,9 +2250,6 @@
             }
           }
 
-          // ==========================================
-          // Rival Cars Update + GT7 Physical Collision
-          // ==========================================
           for (let i = 0; i < enemies.length; i++) {
             const e = enemies[i];
             if (!e.active) continue;
@@ -2267,7 +2285,6 @@
               e.mesh.userData.wheels[w].rotation.x -= eSpin;
             }
 
-            // GT7 Solid-Body Collision Resolution
             const dx = playerCar.position.x - e.x;
             const dz = 0 - e.z;
             const absDx = Math.abs(dx);
@@ -2348,7 +2365,6 @@
             }
           }
 
-          // Update Telemetry HUD
           const clampedSpd = Math.max(0, Math.round(speedKmh));
           let gear = 'N';
           let gearMin = 0, gearMax = 75;
