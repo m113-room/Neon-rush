@@ -39,7 +39,6 @@
       touch-action: none;
     }
 
-    /* Top HUD */
     .top-hud {
       position: fixed;
       top: 10px;
@@ -131,7 +130,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Lap Progress Bar */
     .progress-wrap {
       position: fixed;
       top: 68px;
@@ -168,7 +166,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Center Lap Banner */
     .lap-banner {
       position: fixed;
       top: 28%;
@@ -206,7 +203,6 @@
       margin-top: 2px;
     }
 
-    /* GT7 Style Telemetry Cluster */
     .telemetry {
       position: fixed;
       bottom: 14px;
@@ -322,7 +318,6 @@
       background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc);
     }
 
-    /* Touch Controls */
     .touch-layer {
       position: fixed;
       bottom: 18px;
@@ -384,7 +379,6 @@
       background: rgba(239, 68, 68, 0.45);
     }
 
-    /* Overlays */
     .overlay {
       position: fixed;
       inset: 0;
@@ -580,7 +574,6 @@
 <body>
   <div id="game-container"></div>
 
-  <!-- Top HUD -->
   <div class="top-hud">
     <div class="hud-group">
       <div class="hud-card">
@@ -605,7 +598,6 @@
     </div>
   </div>
 
-  <!-- Lap Progress -->
   <div class="progress-wrap">
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
@@ -613,13 +605,11 @@
     <div class="progress-text" id="progressText">0 / 3,600 ม.</div>
   </div>
 
-  <!-- Center Banner -->
   <div class="lap-banner" id="lapBanner">
     <div class="lap-banner-title" id="lapBannerTitle">LAP 2 / 3</div>
     <div class="lap-banner-sub" id="lapBannerSub">เร่งความเร็วต่อไป!</div>
   </div>
 
-  <!-- Bottom Telemetry -->
   <div class="telemetry">
     <div class="gear-box">
       <div class="gear-label">GEAR</div>
@@ -642,7 +632,6 @@
     </div>
   </div>
 
-  <!-- Touch Controls -->
   <div class="touch-layer">
     <div class="touch-group">
       <button class="t-btn" id="leftBtn" type="button" aria-label="เลี้ยวซ้าย">◀</button>
@@ -654,7 +643,6 @@
     </div>
   </div>
 
-  <!-- Start Overlay -->
   <div class="overlay" id="startOverlay">
     <div class="panel">
       <div class="brand-tag">GT APEX • 3-LAP CIRCUIT</div>
@@ -686,7 +674,6 @@
     </div>
   </div>
 
-  <!-- Finish Overlay -->
   <div class="overlay hidden" id="finishOverlay">
     <div class="panel">
       <div class="brand-tag">CHECKERED FLAG</div>
@@ -724,18 +711,13 @@
     </div>
   </div>
 
-  <!-- Three.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script>
     (function () {
       'use strict';
 
-      // ==========================================
-      // Google Apps Script Web App URL (Data Race)
-      // ==========================================
       const SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxQXAnjAXe1WyzgW85Vf8LQdhad-hmgLbFzpUpFkNOq-4r4YI5cZNxVUm7CLVo-UbMpKQ/exec';
 
-      // DOM Elements
       const container = document.getElementById('game-container');
       const lapVal = document.getElementById('lapVal');
       const timeVal = document.getElementById('timeVal');
@@ -775,7 +757,6 @@
         return;
       }
 
-      // Safe LocalStorage Helpers
       function safeGet(key, fallback) {
         try {
           const v = localStorage.getItem(key);
@@ -788,7 +769,6 @@
         try { localStorage.setItem(key, String(val)); } catch (e) {}
       }
 
-      // Time Formatter (MM:SS.cc)
       function formatTime(ms) {
         const clamped = Math.max(0, Math.floor(ms));
         const mins = Math.floor(clamped / 60000);
@@ -801,7 +781,6 @@
         );
       }
 
-      // Load Saved Name & Best Time
       playerNameInput.value = safeGet('gt_apex_player_name', 'Player 1');
       let bestTotalMs = Number(safeGet('gt_apex_best_3lap_ms', 0)) || 0;
       if (bestTotalMs > 0) {
@@ -809,9 +788,6 @@
         bestTimeEnd.textContent = formatTime(bestTotalMs);
       }
 
-      // ==========================================
-      // Web Audio Synthesizer (Lightweight)
-      // ==========================================
       let soundOn = true;
       let audioCtx = null;
       let engineOsc = null;
@@ -870,15 +846,12 @@
         }
       });
 
-      // ==========================================
-      // Game Constants (3 Laps + Exact AABB)
-      // ==========================================
       const TOTAL_LAPS = 3;
-      const LAP_LENGTH = 1200; // meters per lap
-      const TOTAL_DISTANCE = TOTAL_LAPS * LAP_LENGTH; // 3600m
+      const LAP_LENGTH = 1200;
+      const TOTAL_DISTANCE = TOTAL_LAPS * LAP_LENGTH;
       const LANE_COUNT = 4;
       const LANE_W = 3.4;
-      const ROAD_W = LANE_COUNT * LANE_W; // 13.6 units
+      const ROAD_W = LANE_COUNT * LANE_W;
       const LANE_CENTERS = [
         -LANE_W * 1.5,
         -LANE_W * 0.5,
@@ -887,15 +860,11 @@
       ];
       const MAX_PLAYER_X = (ROAD_W / 2) - 1.05;
 
-      // Exact Custom AABB Hitbox (no cross-lane phantom hits)
       const HITBOX = {
         halfW: 0.72,
         halfL: 1.70
       };
 
-      // ==========================================
-      // Three.js Scene Setup (Optimized 60 FPS)
-      // ==========================================
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x1f2842);
       scene.fog = new THREE.Fog(0x3a2b3d, 55, 220);
@@ -907,7 +876,6 @@
       renderer.shadowMap.enabled = false;
       container.appendChild(renderer.domElement);
 
-      // Golden-hour Motorsport Lighting
       const hemiLight = new THREE.HemisphereLight(0xffd2a6, 0x26324d, 0.95);
       scene.add(hemiLight);
 
@@ -915,14 +883,12 @@
       sunLight.position.set(32, 48, -60);
       scene.add(sunLight);
 
-      // Sunset Sky Backdrop + Glowing Sun Disc
       const sunGeo = new THREE.CircleGeometry(14, 24);
       const sunMat = new THREE.MeshBasicMaterial({ color: 0xffc078, fog: false });
       const sunMesh = new THREE.Mesh(sunGeo, sunMat);
       sunMesh.position.set(22, 34, -210);
       scene.add(sunMesh);
 
-      // Procedural Textures
       function makeAsphaltTexture() {
         const c = document.createElement('canvas');
         c.width = 256;
@@ -993,7 +959,6 @@
       const curbTex = makeCurbTexture();
       const checkerTex = makeCheckerTexture();
 
-      // Track Ground & Asphalt
       const grassMat = new THREE.MeshLambertMaterial({ color: 0x263a29 });
       const grassMesh = new THREE.Mesh(new THREE.PlaneGeometry(240, 320), grassMat);
       grassMesh.rotation.x = -Math.PI / 2;
@@ -1006,7 +971,6 @@
       roadMesh.position.set(0, 0, -110);
       scene.add(roadMesh);
 
-      // FIA Red/White Rumble Curbs
       const curbGeo = new THREE.PlaneGeometry(0.95, 320);
       const curbMat = new THREE.MeshLambertMaterial({ map: curbTex });
       const leftCurb = new THREE.Mesh(curbGeo, curbMat);
@@ -1019,7 +983,6 @@
       rightCurb.position.set(ROAD_W / 2 + 0.48, 0.01, -110);
       scene.add(rightCurb);
 
-      // Armco Guardrails
       const railGeo = new THREE.BoxGeometry(0.25, 0.75, 320);
       const railMat = new THREE.MeshPhongMaterial({ color: 0xcbd5e1, shininess: 40 });
       const leftRail = new THREE.Mesh(railGeo, railMat);
@@ -1030,7 +993,6 @@
       rightRail.position.set(ROAD_W / 2 + 1.45, 0.42, -110);
       scene.add(rightRail);
 
-      // Checkered Finish / Lap Gantry Arch
       const finishGantry = new THREE.Group();
       const pillarMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
       const pillarGeo = new THREE.BoxGeometry(0.65, 7.2, 0.65);
@@ -1053,7 +1015,6 @@
       finishGantry.visible = false;
       scene.add(finishGantry);
 
-      // Trackside Props (Pooled for 60 FPS)
       const props = [];
       const poleGeo = new THREE.CylinderGeometry(0.1, 0.12, 6.5, 6);
       const poleMat = new THREE.MeshLambertMaterial({ color: 0x64748b });
@@ -1096,9 +1057,6 @@
         props.push(row);
       }
 
-      // ==========================================
-      // GT3 Car Builder (Shared Geometries)
-      // ==========================================
       const sharedGeo = {
         chassis: new THREE.BoxGeometry(1.72, 0.48, 3.85),
         nose: new THREE.BoxGeometry(1.64, 0.30, 0.95),
@@ -1173,12 +1131,10 @@
         return group;
       }
 
-      // Player GT3 Car (Metallic Racing Red)
       const playerCar = createGTCar(0xe11d48, true);
       playerCar.position.set(LANE_CENTERS[1], 0, 0);
       scene.add(playerCar);
 
-      // Pooled Rival Cars
       const ENEMY_POOL_SIZE = 7;
       const enemyColors = [0x2563eb, 0xf59e0b, 0x10b981, 0xe2e8f0, 0x8b5cf6, 0x06b6d4, 0xf97316];
       const enemies = [];
@@ -1196,9 +1152,6 @@
         });
       }
 
-      // ==========================================
-      // Game State & Controls
-      // ==========================================
       let gameState = 'start';
       let playerX = LANE_CENTERS[1];
       let playerVx = 0;
@@ -1213,9 +1166,7 @@
       let invulnTimer = 0;
       let shakeTimer = 0;
       let spawnCooldown = 0.8;
-      let lastPayload = null;
 
-      // Camera Modes
       const CAM_MODES = ['CHASE', 'HOOD', 'FAR'];
       let camIndex = 0;
       function cycleCamera() {
@@ -1224,7 +1175,6 @@
       }
       camBtn.addEventListener('click', cycleCamera);
 
-      // Input State
       const keys = {};
       const touchState = { left: false, right: false, brake: false, boost: false };
       let dragActive = false;
@@ -1260,7 +1210,6 @@
       bindTouchButton('brakeBtn', 'brake');
       bindTouchButton('boostBtn', 'boost');
 
-      // Direct Swipe/Drag Steering on Canvas
       renderer.domElement.addEventListener('touchstart', function (e) {
         if (gameState !== 'racing' || e.touches.length === 0) return;
         dragActive = true;
@@ -1278,7 +1227,6 @@
       renderer.domElement.addEventListener('touchend', function () { dragActive = false; }, { passive: true });
       renderer.domElement.addEventListener('touchcancel', function () { dragActive = false; }, { passive: true });
 
-      // Center Lap Banner Helper
       let bannerTimeout = null;
       function showBanner(title, sub) {
         lapBannerTitle.textContent = title;
@@ -1290,11 +1238,7 @@
         }, 2000);
       }
 
-      // ==========================================
-      // Background Data Logging (GitHub Pages Safe)
-      // ==========================================
       async function sendToGoogleSheet(payload) {
-        lastPayload = payload;
         try {
           await fetch(SHEET_WEBAPP_URL, {
             method: 'POST',
@@ -1302,14 +1246,9 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
-        } catch (err) {
-          // Silent background logging failure
-        }
+        } catch (err) {}
       }
 
-      // ==========================================
-      // Race Lifecycle
-      // ==========================================
       function spawnEnemy() {
         const slot = enemies.find(e => !e.active);
         if (!slot) return;
@@ -1422,16 +1361,12 @@
       startBtn.addEventListener('click', startRace);
       restartBtn.addEventListener('click', startRace);
 
-      // Resize Handler
       window.addEventListener('resize', function () {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      // ==========================================
-      // Main Animation Loop (Clamped Delta Time)
-      // ==========================================
       let lastTs = performance.now();
       let fpsFrames = 0;
       let fpsTimer = 0;
