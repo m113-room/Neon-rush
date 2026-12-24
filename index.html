@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GT APEX 3D — 3-Lap Motorsport Racing</title>
+  <title>GT APEX 3D — Solo & 1v1 Online Racing</title>
   <style>
     * {
       box-sizing: border-box;
@@ -259,19 +259,36 @@
     }
 
     .progress-track {
+      position: relative;
       width: 100%;
-      height: 7px;
+      height: 8px;
       background: rgba(10, 14, 24, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 99px;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
+      border-radius: 99px;
       background: linear-gradient(90deg, #38bdf8, #f59e0b, #e11d48);
       transition: width 0.08s linear;
+    }
+
+    /* Friend dot on progress bar */
+    .friend-dot {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00e5ff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 8px #00e5ff;
+      display: none;
     }
 
     .progress-text {
@@ -283,20 +300,69 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Center Lap Banner */
+    /* 1v1 Live Versus HUD Pill */
+    .vs-hud {
+      position: fixed;
+      top: 102px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(10, 14, 24, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .vs-hud.show {
+      display: flex;
+    }
+
+    .vs-pos {
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #f59e0b;
+      color: #0b0d14;
+      font-weight: 900;
+    }
+
+    .vs-pos.p2 {
+      background: #64748b;
+      color: #f8fafc;
+    }
+
+    .vs-gap {
+      font-variant-numeric: tabular-nums;
+      color: #4ade80;
+    }
+
+    .vs-gap.behind {
+      color: #f87171;
+    }
+
+    /* Center Lap / Countdown Banner */
     .lap-banner {
       position: fixed;
-      top: 28%;
+      top: 30%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
       z-index: 30;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
       text-align: center;
       padding: 12px 28px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.1));
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.1));
       border-top: 2px solid #f59e0b;
       border-bottom: 2px solid #f59e0b;
     }
@@ -307,11 +373,11 @@
     }
 
     .lap-banner-title {
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #ffffff;
-      text-shadow: 0 0 18px rgba(245, 158, 11, 0.8);
+      text-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
     }
 
     .lap-banner-sub {
@@ -324,7 +390,7 @@
     /* Center GT7 Telemetry Cluster */
     .telemetry {
       position: fixed;
-      bottom: 16px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
@@ -438,14 +504,14 @@
     }
 
     /* ==========================================
-       LEFT-SIDE INTERACTIVE STEERING WHEEL (ENLARGED)
+       LEFT-SIDE INTERACTIVE STEERING WHEEL (IPAD / TABLET LARGE)
        ========================================== */
     .steering-pad {
       position: fixed;
-      bottom: 20px;
-      left: 18px;
-      width: 188px;
-      height: 188px;
+      bottom: 24px;
+      left: 24px;
+      width: clamp(265px, 34vmin, 315px);
+      height: clamp(265px, 34vmin, 315px);
       z-index: 26;
       touch-action: none;
       cursor: grab;
@@ -459,12 +525,12 @@
 
     .steering-pad.dragging {
       cursor: grabbing;
-      box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.65), 0 12px 32px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.68), 0 12px 34px rgba(0, 0, 0, 0.72);
     }
 
     .wheel-rotator {
-      width: 174px;
-      height: 174px;
+      width: 93%;
+      height: 93%;
       transform-origin: 50% 50%;
       will-change: transform;
       pointer-events: none;
@@ -478,17 +544,17 @@
     }
 
     /* ==========================================
-       RIGHT-SIDE PEDALS (ENLARGED FOR THUMBS)
+       RIGHT-SIDE PEDALS (IPAD / TABLET LARGE)
        ========================================== */
     .pedals-layer {
       position: fixed;
-      bottom: 20px;
-      right: 18px;
+      bottom: 24px;
+      right: 24px;
       z-index: 26;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
       pointer-events: none;
     }
 
@@ -496,13 +562,13 @@
       pointer-events: auto;
       touch-action: none;
       cursor: pointer;
-      width: 186px;
-      height: 48px;
+      width: 208px;
+      height: 52px;
       border-radius: 14px;
       border: 2px solid rgba(56, 189, 248, 0.9);
       background: linear-gradient(180deg, rgba(14, 116, 144, 0.78), rgba(15, 23, 42, 0.9));
       color: #e0f2fe;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 1px;
       box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
@@ -520,7 +586,7 @@
     .pedal-row {
       display: flex;
       align-items: flex-end;
-      gap: 14px;
+      gap: 16px;
       pointer-events: auto;
     }
 
@@ -532,8 +598,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 8px;
-      border-radius: 14px;
+      padding: 14px 8px;
+      border-radius: 15px;
       font-weight: 900;
       letter-spacing: 0.4px;
       backdrop-filter: blur(6px);
@@ -544,7 +610,7 @@
     .pedal-treads {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       width: 74%;
       pointer-events: none;
     }
@@ -558,23 +624,22 @@
     }
 
     .pedal-label {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       pointer-events: none;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
     .pedal-sub {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       opacity: 0.82;
       pointer-events: none;
     }
 
-    /* Brake Pedal */
     .pedal.brake {
-      width: 86px;
-      height: 114px;
+      width: 96px;
+      height: 128px;
       background: linear-gradient(180deg, rgba(153, 27, 27, 0.84) 0%, rgba(30, 14, 20, 0.94) 100%);
       border: 2px solid rgba(248, 113, 113, 0.86);
       color: #fecaca;
@@ -588,10 +653,9 @@
       color: #ffffff;
     }
 
-    /* Gas / Accelerator Pedal */
     .pedal.gas {
-      width: 86px;
-      height: 146px;
+      width: 96px;
+      height: 164px;
       background: linear-gradient(180deg, rgba(21, 128, 61, 0.84) 0%, rgba(12, 27, 20, 0.94) 100%);
       border: 2px solid rgba(74, 222, 128, 0.88);
       color: #dcfce7;
@@ -605,18 +669,19 @@
       color: #ffffff;
     }
 
-    /* Overlays */
+    /* Overlays & Lobby UI */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(8, 11, 20, 0.84);
+      background: rgba(8, 11, 20, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 14px;
+      overflow-y: auto;
     }
 
     .overlay.hidden {
@@ -625,12 +690,12 @@
 
     .panel {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, rgba(22, 29, 46, 0.96) 0%, rgba(12, 16, 28, 0.98) 100%);
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(22, 29, 46, 0.97) 0%, rgba(12, 16, 28, 0.99) 100%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-top: 3px solid #e11d48;
       border-radius: 16px;
-      padding: 24px 22px;
+      padding: 20px 20px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
@@ -645,27 +710,62 @@
       border: 1px solid rgba(244, 63, 94, 0.35);
       padding: 3px 10px;
       border-radius: 99px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .panel-title {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .panel-sub {
       font-size: 13px;
       color: #cbd5e1;
-      line-height: 1.55;
-      margin-bottom: 16px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* Mode Tabs (Solo vs 1v1 Friends) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(90deg, #e11d48, #f97316);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4);
+    }
+
+    .mode-tab.active.mp {
+      background: linear-gradient(90deg, #0284c7, #06b6d4);
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
     }
 
     .input-group {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .input-label {
@@ -673,12 +773,12 @@
       font-size: 12px;
       font-weight: 700;
       color: #94a3b8;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .name-input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(15, 23, 42, 0.85);
@@ -695,11 +795,158 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
+    /* Multiplayer Lobby Box */
+    .mp-box {
+      display: none;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mp-box.show {
+      display: block;
+    }
+
+    .mp-split {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .room-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(8, 12, 22, 0.9);
+      color: #38bdf8;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: #38bdf8;
+    }
+
+    .btn-cyan {
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #06b6d4);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .room-code-display {
+      display: none;
+      text-align: center;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px dashed rgba(56, 189, 248, 0.6);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .room-code-display.show {
+      display: block;
+    }
+
+    .room-code-num {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #38bdf8;
+      margin: 2px 0 6px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .mp-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-top: 8px;
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mp-status.ok { color: #4ade80; background: rgba(34, 197, 94, 0.12); }
+    .mp-status.err { color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
+    .mp-status.wait { color: #fde047; background: rgba(234, 179, 8, 0.12); }
+
+    /* Multiplayer 1v1 Result Banner */
+    .vs-result-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .vs-result-banner.show { display: block; }
+    .vs-result-banner.win {
+      border-color: rgba(74, 222, 128, 0.65);
+      background: rgba(22, 163, 74, 0.16);
+    }
+    .vs-result-banner.lose {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(220, 38, 38, 0.16);
+    }
+
+    .vs-winner-text {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .vs-compare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #e2e8f0;
+      padding: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       text-align: left;
     }
 
@@ -707,7 +954,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 11px;
     }
 
     .stat-box.full {
@@ -724,7 +971,7 @@
     }
 
     .stat-v {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -735,15 +982,15 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
       font-size: 13px;
     }
 
     .lap-row {
       display: flex;
       justify-content: space-between;
-      padding: 4px 0;
+      padding: 3px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-variant-numeric: tabular-nums;
     }
@@ -752,22 +999,22 @@
 
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn-primary {
       flex: 1;
-      min-width: 160px;
+      min-width: 150px;
       background: linear-gradient(90deg, #e11d48, #f97316);
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 13px 22px;
-      font-size: 16px;
+      padding: 12px 18px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
       transition: transform 0.12s ease, filter 0.12s ease;
@@ -778,14 +1025,37 @@
       filter: brightness(1.08);
     }
 
-    .controls-hint {
-      margin-top: 12px;
-      font-size: 11px;
-      color: #94a3b8;
-      line-height: 1.6;
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    /* Mobile Portrait Optimization (Large Thumb-Friendly Controls + Zero Top Overlap) */
+    .controls-hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+
+    /* iPad Portrait Optimization (Prevent big steering wheel from overlapping Telemetry) */
+    @media (min-width: 681px) and (max-width: 900px) {
+      .steering-pad {
+        bottom: 24px;
+        left: 16px;
+        width: clamp(255px, 34vw, 285px);
+        height: clamp(255px, 34vw, 285px);
+      }
+      .pedals-layer {
+        bottom: 24px;
+        right: 16px;
+      }
+      .telemetry {
+        bottom: 315px;
+      }
+    }
+
+    /* Mobile Portrait Optimization */
     @media (max-width: 680px) {
       .top-hud { top: 8px; left: 8px; right: 8px; gap: 4px; }
       .hud-group { gap: 4px; }
@@ -798,6 +1068,7 @@
       .pill-btn { padding: 6px 8px; font-size: 11px; }
 
       .progress-wrap { top: 58px; width: 48vw; }
+      .vs-hud { top: 88px; font-size: 11px; padding: 4px 11px; gap: 7px; }
       .damage-mfd { top: 54px; right: 8px; width: 62px; padding: 5px; }
       .damage-svg { width: 34px; height: 54px; }
 
@@ -816,10 +1087,6 @@
         width: 166px;
         height: 166px;
       }
-      .wheel-rotator {
-        width: 154px;
-        height: 154px;
-      }
 
       .pedals-layer {
         bottom: 18px;
@@ -832,14 +1099,11 @@
         font-size: 14px;
       }
       .pedal-row { gap: 12px; }
-      .pedal.brake {
-        width: 78px;
-        height: 108px;
-      }
-      .pedal.gas {
-        width: 78px;
-        height: 138px;
-      }
+      .pedal { padding: 12px 8px; }
+      .pedal-label { font-size: 14px; }
+      .pedal-sub { font-size: 10px; }
+      .pedal.brake { width: 78px; height: 108px; }
+      .pedal.gas { width: 78px; height: 138px; }
     }
 
     /* Mobile Landscape Optimization */
@@ -855,7 +1119,6 @@
         width: 156px;
         height: 156px;
       }
-      .wheel-rotator { width: 144px; height: 144px; }
       .pedals-layer { bottom: 12px; right: 14px; gap: 8px; }
       .boost-btn { width: 168px; height: 40px; font-size: 13px; }
       .pedal.brake { width: 78px; height: 96px; }
@@ -912,8 +1175,16 @@
   <div class="progress-wrap">
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
+      <div class="friend-dot" id="friendDot"></div>
     </div>
     <div class="progress-text" id="progressText">0 / 3,600 ม.</div>
+  </div>
+
+  <!-- 1v1 Live Versus HUD -->
+  <div class="vs-hud" id="vsHud">
+    <span class="vs-pos" id="vsPos">อันดับ 1/2</span>
+    <span id="vsFriendName">เพื่อน</span>
+    <span class="vs-gap" id="vsGap">0 ม.</span>
   </div>
 
   <!-- Center Banner -->
@@ -1010,34 +1281,65 @@
     </div>
   </div>
 
-  <!-- Start Overlay -->
+  <!-- Start / Lobby Overlay -->
   <div class="overlay" id="startOverlay">
     <div class="panel">
       <div class="brand-tag">GT APEX • 3-LAP CIRCUIT</div>
       <div class="panel-title">GT APEX 3D</div>
-      <div class="panel-sub">
-        แข่งสนามทางด่วน 3 รอบ (รอบละ 1,200 ม. รวม 3.6 กม.)
+      <div class="panel-sub">แข่งสนามทางด่วน 3 รอบ (3.6 กม.) — เล่นเดี่ยวหรือดวลกับเพื่อน 1v1</div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tabSolo" type="button">🏎️ เล่นคนเดียว</button>
+        <button class="mode-tab mp" id="tabMp" type="button">👥 แข่งกับเพื่อน 1v1</button>
       </div>
 
       <div class="input-group">
-        <label class="input-label" for="playerNameInput">ชื่อนักแข่ง</label>
-        <input id="playerNameInput" class="name-input" type="text" maxlength="24" placeholder="กรอกชื่อของคุณ เช่น Player 1" />
+        <label class="input-label" for="playerNameInput">ชื่อนักแข่งของคุณ</label>
+        <input id="playerNameInput" class="name-input" type="text" maxlength="20" placeholder="เช่น Player 1" />
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-box full">
-          <span class="stat-k">🏆 สถิติเวลารวมที่ดีที่สุด (3 รอบ)</span>
-          <span class="stat-v" id="bestTimeStart">--:--.--</span>
+      <!-- Solo Section -->
+      <div id="soloSection">
+        <div class="stats-grid">
+          <div class="stat-box full">
+            <span class="stat-k">🏆 สถิติเวลารวมที่ดีที่สุด (3 รอบ)</span>
+            <span class="stat-v" id="bestTimeStart">--:--.--</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" id="startBtn" type="button">🏁 เริ่มการแข่งขัน</button>
         </div>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-primary" id="startBtn" type="button">🏁 เริ่มการแข่งขัน</button>
+      <!-- Multiplayer 1v1 Section -->
+      <div class="mp-box" id="mpSection">
+        <div id="mpSetupControls">
+          <button class="btn-cyan" id="createRoomBtn" type="button">➕ สร้างห้องใหม่ (รับรหัส 4 หลัก)</button>
+          <div style="text-align:center;font-size:11px;color:#94a3b8;margin:8px 0;">— หรือกรอกรหัสห้องจากเพื่อน —</div>
+          <div class="mp-split">
+            <input id="roomCodeInput" class="room-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" />
+            <button class="btn-secondary" id="joinRoomBtn" type="button">เข้าห้อง ➔</button>
+          </div>
+        </div>
+
+        <div class="room-code-display" id="roomCodeDisplay">
+          <div style="font-size:11px;color:#94a3b8;font-weight:700;">รหัสห้องของคุณ (ส่งให้เพื่อนกรอก)</div>
+          <div class="room-code-num" id="roomCodeText">----</div>
+          <button class="btn-secondary" id="copyCodeBtn" type="button" style="padding:6px 12px;font-size:12px;">📋 คัดลอกรหัส</button>
+        </div>
+
+        <div class="mp-status" id="mpStatus">เลือกสร้างห้อง หรือกรอกรหัส 4 หลักเพื่อเข้าห้องเพื่อน</div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn-primary" id="mpStartBtn" type="button" style="display:none;" disabled>🏁 เริ่มแข่งพร้อมกัน!</button>
+          <button class="btn-secondary" id="mpLeaveBtn" type="button" style="display:none;">ออกจากห้อง</button>
+        </div>
       </div>
 
       <div class="controls-hint">
-        <b>หน้าจอ / มือถือ:</b> หมุนพวงมาลัยฝั่งซ้าย • เหยียบแป้น <b>คันเร่ง / เบรก / BOOST</b> ฝั่งขวา<br />
-        <b>คอมพิวเตอร์:</b> A/D หรือ ←/→ หมุนพวงมาลัย • W/↑ คันเร่ง • S/↓ เบรก • Space บูสต์ • C เปลี่ยนมุมกล้อง
+        <b>มือถือ / iPad:</b> หมุนพวงมาลัยซ้าย • เหยียบแป้น <b>คันเร่ง / เบรก / BOOST</b> ขวา<br />
+        <b>คอม:</b> A/D หรือ ←/→ เลี้ยว • W/↑ เร่ง • S/↓ เบรก • Space บูสต์ • C เปลี่ยนกล้อง
       </div>
     </div>
   </div>
@@ -1046,8 +1348,21 @@
   <div class="overlay hidden" id="finishOverlay">
     <div class="panel">
       <div class="brand-tag">CHECKERED FLAG</div>
-      <div class="panel-title">🏁 เข้าเส้นชัย!</div>
+      <div class="panel-title" id="finishTitle">🏁 เข้าเส้นชัย!</div>
       <div class="panel-sub" id="finishPlayerLabel">นักแข่ง: Player</div>
+
+      <!-- 1v1 Result Comparison -->
+      <div class="vs-result-banner" id="vsResultBanner">
+        <div class="vs-winner-text" id="vsWinnerText">⏳ รอเพื่อนเข้าเส้นชัย...</div>
+        <div class="vs-compare-row">
+          <span id="vsMyLabel">คุณ</span>
+          <b id="vsMyTime">--:--.--</b>
+        </div>
+        <div class="vs-compare-row">
+          <span id="vsOpLabel">เพื่อน</span>
+          <b id="vsOpTime">กำลังวิ่ง...</b>
+        </div>
+      </div>
 
       <div class="stats-grid">
         <div class="stat-box">
@@ -1076,16 +1391,19 @@
 
       <div class="btn-row">
         <button class="btn-primary" id="restartBtn" type="button">แข่งใหม่อีกครั้ง</button>
+        <button class="btn-secondary" id="backLobbyBtn" type="button">กลับหน้าแรก</button>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     (function () {
       'use strict';
 
       const SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxQXAnjAXe1WyzgW85Vf8LQdhad-hmgLbFzpUpFkNOq-4r4YI5cZNxVUm7CLVo-UbMpKQ/exec';
+      const PEER_PREFIX = 'gt-apex-3lap-room-';
 
       const container = document.getElementById('game-container');
       const impactVignette = document.getElementById('impactVignette');
@@ -1097,7 +1415,12 @@
       const camBtn = document.getElementById('camBtn');
       const soundBtn = document.getElementById('soundBtn');
       const progressFill = document.getElementById('progressFill');
+      const friendDot = document.getElementById('friendDot');
       const progressText = document.getElementById('progressText');
+      const vsHud = document.getElementById('vsHud');
+      const vsPos = document.getElementById('vsPos');
+      const vsFriendName = document.getElementById('vsFriendName');
+      const vsGap = document.getElementById('vsGap');
       const lapBanner = document.getElementById('lapBanner');
       const lapBannerTitle = document.getElementById('lapBannerTitle');
       const lapBannerSub = document.getElementById('lapBannerSub');
@@ -1125,6 +1448,7 @@
       const playerNameInput = document.getElementById('playerNameInput');
       const bestTimeStart = document.getElementById('bestTimeStart');
       const bestTimeEnd = document.getElementById('bestTimeEnd');
+      const finishTitle = document.getElementById('finishTitle');
       const finishPlayerLabel = document.getElementById('finishPlayerLabel');
       const finalTotalTime = document.getElementById('finalTotalTime');
       const finalBestLap = document.getElementById('finalBestLap');
@@ -1134,6 +1458,29 @@
       const resLap3 = document.getElementById('resLap3');
       const startBtn = document.getElementById('startBtn');
       const restartBtn = document.getElementById('restartBtn');
+      const backLobbyBtn = document.getElementById('backLobbyBtn');
+
+      // Lobby & Multiplayer DOM
+      const tabSolo = document.getElementById('tabSolo');
+      const tabMp = document.getElementById('tabMp');
+      const soloSection = document.getElementById('soloSection');
+      const mpSection = document.getElementById('mpSection');
+      const mpSetupControls = document.getElementById('mpSetupControls');
+      const createRoomBtn = document.getElementById('createRoomBtn');
+      const roomCodeInput = document.getElementById('roomCodeInput');
+      const joinRoomBtn = document.getElementById('joinRoomBtn');
+      const roomCodeDisplay = document.getElementById('roomCodeDisplay');
+      const roomCodeText = document.getElementById('roomCodeText');
+      const copyCodeBtn = document.getElementById('copyCodeBtn');
+      const mpStatus = document.getElementById('mpStatus');
+      const mpStartBtn = document.getElementById('mpStartBtn');
+      const mpLeaveBtn = document.getElementById('mpLeaveBtn');
+      const vsResultBanner = document.getElementById('vsResultBanner');
+      const vsWinnerText = document.getElementById('vsWinnerText');
+      const vsMyLabel = document.getElementById('vsMyLabel');
+      const vsMyTime = document.getElementById('vsMyTime');
+      const vsOpLabel = document.getElementById('vsOpLabel');
+      const vsOpTime = document.getElementById('vsOpTime');
 
       if (typeof THREE === 'undefined') {
         startOverlay.querySelector('.panel-sub').innerHTML =
@@ -1165,11 +1512,30 @@
         );
       }
 
+      function getCleanName() {
+        const n = (playerNameInput.value || '').trim() || 'Player 1';
+        playerNameInput.value = n;
+        safeSet('gt_apex_player_name', n);
+        return n;
+      }
+
       playerNameInput.value = safeGet('gt_apex_player_name', 'Player 1');
       let bestTotalMs = Number(safeGet('gt_apex_best_3lap_ms', 0)) || 0;
       if (bestTotalMs > 0) {
         bestTimeStart.textContent = formatTime(bestTotalMs);
         bestTimeEnd.textContent = formatTime(bestTotalMs);
+      }
+
+      // Deterministic Seeded PRNG (so Host & Guest get identical traffic)
+      let rngState = 123456789;
+      function seedRng(seed) {
+        rngState = (seed >>> 0) || 123456789;
+      }
+      function nextRand() {
+        let t = (rngState += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       }
 
       // ==========================================
@@ -1327,7 +1693,7 @@
       });
 
       // ==========================================
-      // Game Constants
+      // Game Constants & Three.js Scene
       // ==========================================
       const TOTAL_LAPS = 3;
       const LAP_LENGTH = 1200;
@@ -1543,7 +1909,7 @@
       // ==========================================
       // GT7 3D Metallic Sparks Pool
       // ==========================================
-      const SPARK_POOL = 44;
+      const SPARK_POOL = 48;
       const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.42);
       const sparkMats = [
         new THREE.MeshBasicMaterial({ color: 0xfff3b0 }),
@@ -1575,7 +1941,7 @@
       }
 
       // ==========================================
-      // GT3 Car Builder
+      // GT3 Car Builder + Floating Friend Nameplate
       // ==========================================
       const sharedGeo = {
         chassis: new THREE.BoxGeometry(1.72, 0.48, 3.85),
@@ -1598,9 +1964,9 @@
       const stripeMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
       const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42 });
 
-      function createGTCar(bodyHex, isPlayer) {
+      function createGTCar(bodyHex, isHero) {
         const group = new THREE.Group();
-        const bodyMat = new THREE.MeshPhongMaterial({ color: bodyHex, shininess: 85, specular: 0x555555 });
+        const bodyMat = new THREE.MeshPhongMaterial({ color: bodyHex, shininess: 88, specular: 0x666666 });
 
         const shadow = new THREE.Mesh(sharedGeo.shadow, shadowMat);
         shadow.rotation.x = -Math.PI / 2;
@@ -1615,7 +1981,7 @@
         nose.position.set(0, 0.42, -1.75);
         group.add(nose);
 
-        if (isPlayer) {
+        if (isHero) {
           const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.46), carbonMat);
           hoodVent.position.set(0, 0.77, -1.32);
           group.add(hoodVent);
@@ -1631,7 +1997,7 @@
         cabin.position.set(0, 0.92, -0.1);
         group.add(cabin);
 
-        const wing = new THREE.Mesh(sharedGeo.wingBlade, isPlayer ? carbonMat : bodyMat);
+        const wing = new THREE.Mesh(sharedGeo.wingBlade, isHero ? carbonMat : bodyMat);
         wing.position.set(0, 1.02, 1.72);
         const s1 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat);
         s1.position.set(-0.52, 0.84, 1.72);
@@ -1672,6 +2038,43 @@
       playerCar.position.set(LANE_CENTERS[1], 0, 0);
       scene.add(playerCar);
 
+      // Live Friend 3D Car (Electric Cyan GT3 + Floating Name Sprite)
+      const friendCar = createGTCar(0x00d2ff, true);
+      friendCar.visible = false;
+      scene.add(friendCar);
+
+      const labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 256;
+      labelCanvas.height = 64;
+      const labelTex = new THREE.CanvasTexture(labelCanvas);
+      const labelSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false })
+      );
+      labelSprite.scale.set(3.2, 0.8, 1);
+      labelSprite.position.set(0, 2.05, 0);
+      friendCar.add(labelSprite);
+
+      function updateFriendNameSprite(name) {
+        const g = labelCanvas.getContext('2d');
+        g.clearRect(0, 0, 256, 64);
+        g.fillStyle = 'rgba(8, 14, 28, 0.82)';
+        g.strokeStyle = '#00e5ff';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.roundRect(14, 10, 228, 44, 22);
+        g.fill();
+        g.stroke();
+
+        g.fillStyle = '#ffffff';
+        g.font = 'bold 22px sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        const display = (name || 'Friend').slice(0, 14);
+        g.fillText('👤 ' + display, 128, 33);
+        labelTex.needsUpdate = true;
+      }
+      updateFriendNameSprite('Friend');
+
       const ENEMY_POOL_SIZE = 7;
       const enemyColors = [0x2563eb, 0xf59e0b, 0x10b981, 0xe2e8f0, 0x8b5cf6, 0x06b6d4, 0xf97316];
       const enemies = [];
@@ -1695,9 +2098,274 @@
       }
 
       // ==========================================
+      // Multiplayer P2P (PeerJS) State
+      // ==========================================
+      let peer = null;
+      let conn = null;
+      let isMultiplayer = false;
+      let isHost = false;
+      let roomCode = '';
+      let friendName = 'เพื่อน';
+      let myFinalMs = 0;
+      let friendFinished = false;
+      let friendFinalMs = 0;
+      let friendHitCooldown = 0;
+      let lastNetSendTs = 0;
+
+      const friendNet = {
+        x: LANE_CENTERS[2],
+        targetX: LANE_CENTERS[2],
+        dist: 0,
+        targetDist: 0,
+        spd: 0,
+        yaw: 0,
+        pitch: 0,
+        braking: false,
+        connected: false
+      };
+
+      function setMpStatus(text, type) {
+        mpStatus.textContent = text;
+        mpStatus.className = 'mp-status' + (type ? ' ' + type : '');
+      }
+
+      function sendNet(obj) {
+        if (conn && conn.open) {
+          try { conn.send(obj); } catch (e) {}
+        }
+      }
+
+      function resetMultiplayerConnection() {
+        if (conn) {
+          try { conn.close(); } catch (e) {}
+          conn = null;
+        }
+        if (peer) {
+          try { peer.destroy(); } catch (e) {}
+          peer = null;
+        }
+        isMultiplayer = false;
+        isHost = false;
+        roomCode = '';
+        friendNet.connected = false;
+        friendCar.visible = false;
+        friendDot.style.display = 'none';
+        vsHud.classList.remove('show');
+
+        mpSetupControls.style.display = 'block';
+        roomCodeDisplay.classList.remove('show');
+        mpStartBtn.style.display = 'none';
+        mpStartBtn.disabled = true;
+        mpLeaveBtn.style.display = 'none';
+        setMpStatus('เลือกสร้างห้อง หรือกรอกรหัส 4 หลักเพื่อเข้าห้องเพื่อน', '');
+      }
+
+      function switchLobbyTab(mode) {
+        if (mode === 'solo') {
+          tabSolo.classList.add('active');
+          tabMp.classList.remove('active');
+          soloSection.style.display = 'block';
+          mpSection.classList.remove('show');
+        } else {
+          tabMp.classList.add('active');
+          tabSolo.classList.remove('active');
+          soloSection.style.display = 'none';
+          mpSection.classList.add('show');
+        }
+      }
+      tabSolo.addEventListener('click', function () { switchLobbyTab('solo'); });
+      tabMp.addEventListener('click', function () { switchLobbyTab('mp'); });
+
+      function update1v1ResultUI() {
+        if (!isMultiplayer) {
+          vsResultBanner.classList.remove('show', 'win', 'lose');
+          return;
+        }
+        vsResultBanner.classList.add('show');
+        vsMyLabel.textContent = 'คุณ (' + getCleanName() + ')';
+        vsMyTime.textContent = formatTime(myFinalMs);
+        vsOpLabel.textContent = friendName;
+
+        if (!friendFinished) {
+          vsResultBanner.classList.remove('win', 'lose');
+          vsWinnerText.textContent = '⏳ รอ ' + friendName + ' เข้าเส้นชัย...';
+          vsOpTime.textContent = 'กำลังวิ่งอยู่...';
+        } else {
+          vsOpTime.textContent = formatTime(friendFinalMs);
+          const diffSec = Math.abs(myFinalMs - friendFinalMs) / 1000;
+          if (myFinalMs < friendFinalMs) {
+            vsResultBanner.classList.remove('lose');
+            vsResultBanner.classList.add('win');
+            vsWinnerText.textContent = '🏆 คุณชนะ! (เร็วกว่า ' + diffSec.toFixed(2) + ' วิ)';
+          } else if (myFinalMs > friendFinalMs) {
+            vsResultBanner.classList.remove('win');
+            vsResultBanner.classList.add('lose');
+            vsWinnerText.textContent = '🥈 แพ้เพื่อนไป ' + diffSec.toFixed(2) + ' วิ';
+          } else {
+            vsResultBanner.classList.remove('win', 'lose');
+            vsWinnerText.textContent = '🤝 เสมอกันเป๊ะ!';
+          }
+        }
+      }
+
+      function attachConnection(c) {
+        conn = c;
+        conn.on('open', function () {
+          friendNet.connected = true;
+          isMultiplayer = true;
+          sendNet({ type: 'hello', name: getCleanName() });
+        });
+
+        conn.on('data', function (msg) {
+          if (!msg || typeof msg !== 'object') return;
+
+          if (msg.type === 'hello') {
+            friendName = (msg.name || 'เพื่อน').slice(0, 18);
+            updateFriendNameSprite(friendName);
+            vsFriendName.textContent = friendName;
+            if (isHost) {
+              sendNet({ type: 'welcome', name: getCleanName() });
+              setMpStatus('✅ ' + friendName + ' เข้าห้องแล้ว! กดเริ่มแข่งได้เลย', 'ok');
+              mpStartBtn.style.display = 'inline-block';
+              mpStartBtn.disabled = false;
+            }
+          } else if (msg.type === 'welcome') {
+            friendName = (msg.name || 'หัวหน้าห้อง').slice(0, 18);
+            updateFriendNameSprite(friendName);
+            vsFriendName.textContent = friendName;
+            setMpStatus('✅ เชื่อมต่อกับ ' + friendName + ' แล้ว! รอหัวหน้าห้องกดเริ่ม...', 'ok');
+          } else if (msg.type === 'start') {
+            startRace({ multiplayer: true, seed: msg.seed || 12345 });
+          } else if (msg.type === 'state') {
+            friendNet.targetX = Number(msg.x) || 0;
+            friendNet.targetDist = Number(msg.dist) || 0;
+            friendNet.spd = Number(msg.spd) || 0;
+            friendNet.yaw = Number(msg.yaw) || 0;
+            friendNet.pitch = Number(msg.pitch) || 0;
+            friendNet.braking = !!msg.braking;
+          } else if (msg.type === 'bump' && gameState === 'racing') {
+            const pushX = THREE.MathUtils.clamp(Number(msg.pushX) || 0, -9, 9);
+            const pushSpd = THREE.MathUtils.clamp(Number(msg.pushSpd) || 0, -60, 45);
+            playerVx += pushX;
+            speedKmh = Math.max(35, Math.min(340, speedKmh + pushSpd));
+            wheelKick += -pushX * 5.5;
+            shakeTimer = 0.25;
+            shakeIntensity = 0.7;
+            flashAlpha = Math.max(flashAlpha, 0.35);
+            playGT7Impact(0.65);
+            applyGT7Damage(pushX > 0 ? 'left' : 'right', false);
+          } else if (msg.type === 'finish') {
+            friendFinished = true;
+            friendFinalMs = Number(msg.totalMs) || 0;
+            if (gameState === 'finish') {
+              update1v1ResultUI();
+            } else if (gameState === 'racing') {
+              showBanner(friendName + ' เข้าเส้นชัยแล้ว!', 'เร่งตามไปให้จบ 3 รอบ!');
+            }
+          }
+        });
+
+        conn.on('close', function () {
+          friendNet.connected = false;
+          if (gameState === 'racing' || gameState === 'countdown') {
+            showBanner('เพื่อนหลุดการเชื่อมต่อ', 'คุณสามารถแข่งต่อให้จบได้');
+          } else {
+            setMpStatus('⚠️ เพื่อนออกจากห้องแล้ว', 'err');
+            mpStartBtn.disabled = true;
+          }
+        });
+      }
+
+      createRoomBtn.addEventListener('click', function () {
+        if (typeof Peer === 'undefined') {
+          setMpStatus('❌ โหลดระบบออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้า', 'err');
+          return;
+        }
+        getCleanName();
+        resetMultiplayerConnection();
+        isHost = true;
+        roomCode = String(Math.floor(1000 + Math.random() * 9000));
+        setMpStatus('⏳ กำลังสร้างห้อง...', 'wait');
+        mpSetupControls.style.display = 'none';
+        mpLeaveBtn.style.display = 'inline-block';
+
+        peer = new Peer(PEER_PREFIX + roomCode);
+        peer.on('open', function () {
+          roomCodeText.textContent = roomCode;
+          roomCodeDisplay.classList.add('show');
+          setMpStatus('⏳ รอเพื่อนกรอกรหัส ' + roomCode + ' เพื่อเข้าห้อง...', 'wait');
+        });
+        peer.on('connection', function (c) {
+          if (conn && conn.open) {
+            c.close();
+            return;
+          }
+          attachConnection(c);
+        });
+        peer.on('error', function (err) {
+          setMpStatus('❌ สร้างห้องไม่สำเร็จ (' + (err.type || 'error') + ') ลองกดใหม่อีกครั้ง', 'err');
+          mpSetupControls.style.display = 'block';
+          roomCodeDisplay.classList.remove('show');
+        });
+      });
+
+      joinRoomBtn.addEventListener('click', function () {
+        if (typeof Peer === 'undefined') {
+          setMpStatus('❌ โหลดระบบออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้า', 'err');
+          return;
+        }
+        const code = (roomCodeInput.value || '').replace(/\D/g, '').slice(0, 4);
+        if (code.length !== 4) {
+          setMpStatus('⚠️ กรุณากรอกรหัสห้อง 4 หลักให้ครบ', 'err');
+          return;
+        }
+        getCleanName();
+        resetMultiplayerConnection();
+        isHost = false;
+        roomCode = code;
+        setMpStatus('⏳ กำลังเชื่อมต่อห้อง ' + code + '...', 'wait');
+        mpSetupControls.style.display = 'none';
+        mpLeaveBtn.style.display = 'inline-block';
+
+        peer = new Peer();
+        peer.on('open', function () {
+          const c = peer.connect(PEER_PREFIX + code, { reliable: true });
+          attachConnection(c);
+        });
+        peer.on('error', function (err) {
+          if (err.type === 'peer-unavailable') {
+            setMpStatus('❌ ไม่พบห้อง ' + code + ' (เช็กรหัสหรือให้เพื่อนสร้างห้องก่อน)', 'err');
+          } else {
+            setMpStatus('❌ เชื่อมต่อไม่ได้ (' + (err.type || 'error') + ')', 'err');
+          }
+          mpSetupControls.style.display = 'block';
+        });
+      });
+
+      copyCodeBtn.addEventListener('click', function () {
+        if (!roomCode) return;
+        try {
+          navigator.clipboard.writeText(roomCode);
+          copyCodeBtn.textContent = '✅ คัดลอกแล้ว!';
+          setTimeout(function () { copyCodeBtn.textContent = '📋 คัดลอกรหัส'; }, 1600);
+        } catch (e) {}
+      });
+
+      mpLeaveBtn.addEventListener('click', resetMultiplayerConnection);
+
+      mpStartBtn.addEventListener('click', function () {
+        if (!isHost || !conn || !conn.open) return;
+        const seed = Math.floor(Math.random() * 1e9);
+        sendNet({ type: 'start', seed: seed });
+        startRace({ multiplayer: true, seed: seed });
+      });
+
+      // ==========================================
       // Game State & GT7 Physics Variables
       // ==========================================
       let gameState = 'start';
+      let countdownLeft = 0;
+      let lastCountdownDigit = 0;
       let playerX = LANE_CENTERS[1];
       let playerVx = 0;
       let playerPitch = 0;
@@ -1777,7 +2445,7 @@
       camBtn.addEventListener('click', cycleCamera);
 
       // ==========================================
-      // Multi-Touch Interactive Left Steering Wheel + Right Pedals
+      // Multi-Touch Left Steering Wheel + Right Pedals
       // ==========================================
       const keys = {};
       const pedalState = { gas: false, brake: false, boost: false };
@@ -1812,7 +2480,7 @@
         const dyCenter = e.clientY - cy;
         const dist = Math.hypot(dxCenter, dyCenter);
 
-        if (dist > 16) {
+        if (dist > 18) {
           const curAngle = Math.atan2(dyCenter, dxCenter);
           const deltaRad = Math.atan2(Math.sin(curAngle - wheelLastAngle), Math.cos(curAngle - wheelLastAngle));
           wheelDragDeg = THREE.MathUtils.clamp(wheelDragDeg + deltaRad * (180 / Math.PI) * 1.25, -110, 110);
@@ -1858,7 +2526,7 @@
       bindPedal(boostBtn, 'boost');
 
       window.addEventListener('keydown', function (e) {
-        if (document.activeElement === playerNameInput) return;
+        if (document.activeElement === playerNameInput || document.activeElement === roomCodeInput) return;
         if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
           e.preventDefault();
         }
@@ -1871,14 +2539,14 @@
       });
 
       let bannerTimeout = null;
-      function showBanner(title, sub) {
+      function showBanner(title, sub, durationMs) {
         lapBannerTitle.textContent = title;
         lapBannerSub.textContent = sub;
         lapBanner.classList.add('show');
         clearTimeout(bannerTimeout);
         bannerTimeout = setTimeout(function () {
           lapBanner.classList.remove('show');
-        }, 2000);
+        }, durationMs || 2000);
       }
 
       async function sendToGoogleSheet(payload) {
@@ -1900,13 +2568,13 @@
         if (occupiedNear.length >= 3) return;
 
         const freeLanes = [0, 1, 2, 3].filter(l => !occupiedNear.includes(l));
-        const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
-        const baseSpd = 110 + Math.random() * 62;
+        const lane = freeLanes[Math.floor(nextRand() * freeLanes.length)];
+        const baseSpd = 110 + nextRand() * 62;
 
         slot.active = true;
         slot.lane = lane;
         slot.x = LANE_CENTERS[lane];
-        slot.z = -185 - Math.random() * 35;
+        slot.z = -185 - nextRand() * 35;
         slot.vx = 0;
         slot.yaw = 0;
         slot.pitch = 0;
@@ -1918,14 +2586,18 @@
         slot.mesh.visible = true;
       }
 
-      function startRace() {
-        const cleanName = (playerNameInput.value || '').trim() || 'Player 1';
-        playerNameInput.value = cleanName;
-        safeSet('gt_apex_player_name', cleanName);
+      function startRace(opts) {
+        const mpMode = !!(opts && opts.multiplayer && conn && conn.open);
+        isMultiplayer = mpMode;
+        seedRng(opts && opts.seed ? opts.seed : Math.floor(Math.random() * 1e9));
 
+        getCleanName();
         initAudio();
-        gameState = 'racing';
-        playerX = LANE_CENTERS[1];
+
+        const startLane = mpMode ? (isHost ? 1 : 2) : 1;
+        const friendLane = isHost ? 2 : 1;
+
+        playerX = LANE_CENTERS[startLane];
         playerVx = 0;
         playerPitch = 0;
         wheelAngle = 0;
@@ -1943,7 +2615,20 @@
         shakeIntensity = 0;
         camImpactZ = 0;
         flashAlpha = 0;
-        spawnCooldown = 0.7;
+        spawnCooldown = 0.85;
+        friendFinished = false;
+        friendFinalMs = 0;
+        myFinalMs = 0;
+        friendHitCooldown = 0;
+
+        friendNet.x = LANE_CENTERS[friendLane];
+        friendNet.targetX = LANE_CENTERS[friendLane];
+        friendNet.dist = 0;
+        friendNet.targetDist = 0;
+        friendNet.spd = 0;
+        friendNet.yaw = 0;
+        friendNet.pitch = 0;
+        friendNet.braking = false;
 
         clearDamageUI();
         impactVignette.style.opacity = '0';
@@ -1952,6 +2637,24 @@
         playerCar.position.set(playerX, 0, 0);
         playerCar.rotation.set(0, 0, 0);
         wheelRotator.style.transform = 'rotate(0deg)';
+
+        if (mpMode) {
+          friendCar.visible = true;
+          friendCar.position.set(friendNet.x, 0, 0);
+          friendCar.rotation.set(0, 0, 0);
+          friendDot.style.display = 'block';
+          friendDot.style.left = '0%';
+          vsHud.classList.add('show');
+          vsFriendName.textContent = friendName;
+          vsPos.textContent = 'อันดับ 1/2';
+          vsPos.classList.remove('p2');
+          vsGap.textContent = '0 ม.';
+          vsGap.classList.remove('behind');
+        } else {
+          friendCar.visible = false;
+          friendDot.style.display = 'none';
+          vsHud.classList.remove('show');
+        }
 
         enemies.forEach(e => {
           e.active = false;
@@ -1975,8 +2678,15 @@
         startOverlay.style.display = 'none';
         finishOverlay.style.display = 'none';
 
-        showBanner('LAP 1 / 3', 'เหยียบคันเร่งออกตัวเลย!');
-        playTone(440, 0.14, 'triangle', 0.1, 660);
+        if (mpMode) {
+          gameState = 'countdown';
+          countdownLeft = 3.0;
+          lastCountdownDigit = 4;
+        } else {
+          gameState = 'racing';
+          showBanner('LAP 1 / 3', 'เหยียบคันเร่งออกตัวเลย!');
+          playTone(440, 0.14, 'triangle', 0.1, 660);
+        }
       }
 
       function finishRace() {
@@ -1990,14 +2700,16 @@
         }
 
         const totalMs = raceTimeMs;
+        myFinalMs = totalMs;
         const bestLapMs = Math.min.apply(null, lapTimes);
-        const playerName = (playerNameInput.value || '').trim() || 'Player 1';
+        const playerName = getCleanName();
 
         if (bestTotalMs === 0 || totalMs < bestTotalMs) {
           bestTotalMs = totalMs;
           safeSet('gt_apex_best_3lap_ms', Math.round(bestTotalMs));
         }
 
+        finishTitle.textContent = isMultiplayer ? '🏁 จบการดวล 1v1!' : '🏁 เข้าเส้นชัย!';
         finishPlayerLabel.textContent = 'นักแข่ง: ' + playerName;
         finalTotalTime.textContent = formatTime(totalMs);
         finalBestLap.textContent = formatTime(bestLapMs);
@@ -2009,11 +2721,30 @@
         resLap2.textContent = formatTime(lapTimes[1] || 0);
         resLap3.textContent = formatTime(lapTimes[2] || 0);
 
+        if (isMultiplayer) {
+          sendNet({ type: 'finish', totalMs: totalMs });
+          update1v1ResultUI();
+          if (isHost && conn && conn.open) {
+            restartBtn.textContent = '🔄 แข่งอีกรอบกับเพื่อน';
+            restartBtn.disabled = false;
+          } else if (!isHost && conn && conn.open) {
+            restartBtn.textContent = '⏳ รอหัวหน้าห้องกดเริ่มใหม่';
+            restartBtn.disabled = true;
+          } else {
+            restartBtn.textContent = 'แข่งใหม่ (โหมดเดี่ยว)';
+            restartBtn.disabled = false;
+          }
+        } else {
+          vsResultBanner.classList.remove('show');
+          restartBtn.textContent = 'แข่งใหม่อีกครั้ง';
+          restartBtn.disabled = false;
+        }
+
         finishOverlay.classList.remove('hidden');
         finishOverlay.style.display = 'flex';
 
         sendToGoogleSheet({
-          player: playerName,
+          player: playerName + (isMultiplayer ? ' [1v1]' : ''),
           totalTime: formatTime(totalMs),
           lap1: formatTime(lapTimes[0] || 0),
           lap2: formatTime(lapTimes[1] || 0),
@@ -2023,8 +2754,31 @@
         });
       }
 
-      startBtn.addEventListener('click', startRace);
-      restartBtn.addEventListener('click', startRace);
+      startBtn.addEventListener('click', function () {
+        startRace({ multiplayer: false });
+      });
+
+      restartBtn.addEventListener('click', function () {
+        if (isMultiplayer && conn && conn.open) {
+          if (isHost) {
+            const seed = Math.floor(Math.random() * 1e9);
+            sendNet({ type: 'start', seed: seed });
+            startRace({ multiplayer: true, seed: seed });
+          }
+        } else {
+          startRace({ multiplayer: false });
+        }
+      });
+
+      backLobbyBtn.addEventListener('click', function () {
+        gameState = 'start';
+        finishOverlay.classList.add('hidden');
+        finishOverlay.style.display = 'none';
+        startOverlay.classList.remove('hidden');
+        startOverlay.style.display = 'flex';
+        vsHud.classList.remove('show');
+        friendCar.visible = false;
+      });
 
       window.addEventListener('resize', function () {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -2052,6 +2806,7 @@
           fpsTimer = 0;
         }
 
+        // Update 3D Sparks Particles
         for (let i = 0; i < sparks.length; i++) {
           const s = sparks[i];
           if (s.life <= 0) continue;
@@ -2067,12 +2822,41 @@
           if (s.mesh.position.y <= 0.06 && s.vy < 0) s.vy = -s.vy * 0.45;
         }
 
+        // Synchronized 3-2-1-GO Countdown for Multiplayer
+        if (gameState === 'countdown') {
+          countdownLeft -= dt;
+          const digit = Math.ceil(countdownLeft);
+          if (digit !== lastCountdownDigit && digit > 0) {
+            lastCountdownDigit = digit;
+            showBanner(String(digit), 'เตรียมเหยียบคันเร่ง! แข่งกับ ' + friendName, 950);
+            playTone(440, 0.15, 'triangle', 0.12);
+          }
+
+          const wantGasGrid = keys['ArrowUp'] || keys['KeyW'] || pedalState.gas;
+          gasBtn.classList.toggle('active', wantGasGrid);
+          if (soundOn && engineOsc && engineGain && audioCtx) {
+            try {
+              engineOsc.frequency.setTargetAtTime(wantGasGrid ? 135 : 58, audioCtx.currentTime, 0.06);
+              engineGain.gain.setTargetAtTime(wantGasGrid ? 0.035 : 0.016, audioCtx.currentTime, 0.06);
+            } catch (e) {}
+          }
+
+          if (countdownLeft <= 0) {
+            gameState = 'racing';
+            showBanner('GO!!', 'ซัดเลย 3 รอบ (3.6 กม.)!', 1300);
+            playTone(880, 0.28, 'triangle', 0.16, 1100);
+          }
+        }
+
         if (gameState === 'racing') {
           raceTimeMs += dt * 1000;
 
           if (damageTimer > 0) {
             damageTimer = Math.max(0, damageTimer - dt);
             updateDamageUI();
+          }
+          if (friendHitCooldown > 0) {
+            friendHitCooldown = Math.max(0, friendHitCooldown - dt);
           }
 
           const kbLeft = keys['ArrowLeft'] || keys['KeyA'];
@@ -2211,6 +2995,105 @@
             playerCar.userData.wheels[w].rotation.x -= wheelSpin;
           }
 
+          // ==========================================
+          // Multiplayer Sync + Friend 3D Car + GT7 PvP Collision
+          // ==========================================
+          if (isMultiplayer) {
+            if (now - lastNetSendTs >= 45) {
+              lastNetSendTs = now;
+              sendNet({
+                type: 'state',
+                x: Number(playerCar.position.x.toFixed(2)),
+                dist: Number(distanceM.toFixed(2)),
+                spd: Math.round(speedKmh),
+                yaw: Number(playerCar.rotation.y.toFixed(3)),
+                pitch: Number(playerCar.rotation.x.toFixed(3)),
+                braking: wantBrake
+              });
+            }
+
+            friendNet.targetDist += (friendNet.spd / 3.6) * dt;
+            friendNet.dist += (friendNet.targetDist - friendNet.dist) * (1 - Math.exp(-12 * dt));
+            friendNet.x += (friendNet.targetX - friendNet.x) * (1 - Math.exp(-14 * dt));
+
+            const relFriendZ = -(friendNet.dist - distanceM);
+            if (relFriendZ > -225 && relFriendZ < 32) {
+              friendCar.visible = true;
+              friendCar.position.set(friendNet.x, 0, relFriendZ);
+              friendCar.rotation.set(friendNet.pitch, friendNet.yaw, 0);
+
+              const fSpin = (friendNet.spd / 3.6) * dt * 2.4;
+              for (let w = 0; w < friendCar.userData.wheels.length; w++) {
+                friendCar.userData.wheels[w].rotation.x -= fSpin;
+              }
+              const fTlMat = friendNet.braking ? brakeTailMat : tailMat;
+              for (let t = 0; t < friendCar.userData.tailLights.length; t++) {
+                friendCar.userData.tailLights[t].material = fTlMat;
+              }
+
+              const fdx = playerCar.position.x - friendNet.x;
+              const fdz = 0 - relFriendZ;
+              const minW = HITBOX.halfW * 2;
+              const minL = HITBOX.halfL * 2;
+              if (Math.abs(fdx) < minW && Math.abs(fdz) < minL) {
+                const overlapX = minW - Math.abs(fdx);
+                const overlapZ = minL - Math.abs(fdz);
+                const pushDir = fdx >= 0 ? 1 : -1;
+
+                if (overlapX < overlapZ) {
+                  playerX = THREE.MathUtils.clamp(playerX + pushDir * (overlapX * 0.65 + 0.14), -MAX_PLAYER_X, MAX_PLAYER_X);
+                  playerVx = pushDir * 6.5;
+                  wheelKick = -pushDir * 40;
+                  speedKmh = Math.max(30, speedKmh * 0.91);
+                  spawnSparks((playerX + friendNet.x) * 0.5, 0.62, relFriendZ * 0.5, 14, pushDir * 2.5);
+                  if (friendHitCooldown <= 0) {
+                    friendHitCooldown = 0.6;
+                    collisions++;
+                    hitVal.textContent = String(collisions);
+                    shakeTimer = 0.24;
+                    shakeIntensity = 0.65;
+                    flashAlpha = Math.max(flashAlpha, 0.35);
+                    playGT7Impact(0.62);
+                    applyGT7Damage(pushDir > 0 ? 'left' : 'right', false);
+                    sendNet({ type: 'bump', pushX: -pushDir * 6.0, pushSpd: -12 });
+                  }
+                } else if (relFriendZ < 0 && friendHitCooldown <= 0) {
+                  friendHitCooldown = 0.65;
+                  collisions++;
+                  hitVal.textContent = String(collisions);
+                  speedKmh = Math.max(45, friendNet.spd * 0.78);
+                  playerPitch = -0.055;
+                  camImpactZ = 0.42;
+                  shakeTimer = 0.3;
+                  shakeIntensity = 0.85;
+                  flashAlpha = Math.max(flashAlpha, 0.48);
+                  spawnSparks((playerX + friendNet.x) * 0.5, 0.58, -1.85, 20, 0);
+                  playGT7Impact(0.8);
+                  applyGT7Damage('front', true);
+                  sendNet({ type: 'bump', pushX: -pushDir * 3.0, pushSpd: 26 });
+                }
+              }
+            } else {
+              friendCar.visible = false;
+            }
+
+            const fPct = Math.min(100, Math.max(0, (friendNet.dist / TOTAL_DISTANCE) * 100));
+            friendDot.style.left = fPct.toFixed(1) + '%';
+
+            const gapM = Math.round(distanceM - friendNet.dist);
+            if (gapM >= 0) {
+              vsPos.textContent = 'อันดับ 1/2';
+              vsPos.classList.remove('p2');
+              vsGap.textContent = gapM === 0 ? 'ตีคู่กัน!' : 'นำ +' + gapM + ' ม.';
+              vsGap.classList.remove('behind');
+            } else {
+              vsPos.textContent = 'อันดับ 2/2';
+              vsPos.classList.add('p2');
+              vsGap.textContent = 'ตาม ' + gapM + ' ม.';
+              vsGap.classList.add('behind');
+            }
+          }
+
           const nextLapDist = currentLap * LAP_LENGTH;
           const distToLine = nextLapDist - distanceM;
           if (distToLine < 210 && distToLine > -15) {
@@ -2245,11 +3128,12 @@
             spawnCooldown -= dt;
             if (spawnCooldown <= 0 && distToLine > 35) {
               spawnEnemy();
-              const minGap = currentLap === 3 ? 0.52 : (currentLap === 2 ? 0.65 : 0.78);
-              spawnCooldown = minGap + Math.random() * 0.55;
+              const minGap = currentLap === 3 ? 0.55 : (currentLap === 2 ? 0.68 : 0.80);
+              spawnCooldown = minGap + nextRand() * 0.55;
             }
           }
 
+          // Traffic Cars Update + GT7 Collision
           for (let i = 0; i < enemies.length; i++) {
             const e = enemies[i];
             if (!e.active) continue;
@@ -2399,7 +3283,7 @@
               engineGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.08);
             } catch (e) {}
           }
-        } else {
+        } else if (gameState !== 'countdown') {
           asphaltTex.offset.y += dt * 1.4;
           curbTex.offset.y += dt * 4.2;
           wheelAngle *= Math.exp(-8 * dt);
