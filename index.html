@@ -39,6 +39,18 @@
       touch-action: none;
     }
 
+    /* GT7 Impact Vignette Flash */
+    .impact-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 19;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0) 45%, rgba(225, 29, 72, 0.55) 100%);
+      transition: opacity 0.08s ease-out;
+    }
+
+    /* Top HUD */
     .top-hud {
       position: fixed;
       top: 10px;
@@ -130,12 +142,89 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* GT7 Style Car Damage MFD Indicator */
+    .damage-mfd {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(10, 14, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 10px;
+      width: 78px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0.38;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .damage-mfd.alert {
+      opacity: 1;
+      border-color: rgba(239, 68, 68, 0.8);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+    }
+
+    .damage-mfd-title {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .damage-mfd.alert .damage-mfd-title {
+      color: #fca5a5;
+    }
+
+    .damage-svg {
+      width: 46px;
+      height: 76px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .dmg-part {
+      fill: rgba(148, 163, 184, 0.22);
+      stroke: rgba(226, 232, 240, 0.45);
+      stroke-width: 1.5;
+      transition: fill 0.15s, stroke 0.15s;
+    }
+
+    .dmg-part.warn {
+      fill: rgba(245, 158, 11, 0.75);
+      stroke: #fde68a;
+    }
+
+    .dmg-part.crit {
+      fill: rgba(239, 68, 68, 0.9);
+      stroke: #fecaca;
+    }
+
+    .damage-repair-bar {
+      margin-top: 5px;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .damage-repair-fill {
+      height: 100%;
+      width: 0%;
+      background: #ef4444;
+    }
+
+    /* Lap Progress Bar */
     .progress-wrap {
       position: fixed;
       top: 68px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(340px, 76vw);
+      width: min(340px, 66vw);
       z-index: 20;
       pointer-events: none;
       text-align: center;
@@ -166,6 +255,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Center Lap Banner */
     .lap-banner {
       position: fixed;
       top: 28%;
@@ -203,6 +293,7 @@
       margin-top: 2px;
     }
 
+    /* Standard Telemetry (Chase / Far Mode) */
     .telemetry {
       position: fixed;
       bottom: 14px;
@@ -220,6 +311,12 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       min-width: 245px;
+      transition: opacity 0.2s ease;
+    }
+
+    body.hood-mode .telemetry {
+      opacity: 0;
+      visibility: hidden;
     }
 
     .gear-box {
@@ -318,6 +415,150 @@
       background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc);
     }
 
+    /* ==========================================
+       HOOD MODE: GT3 Steering Wheel & Dashboard
+       ========================================== */
+    .cockpit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease;
+    }
+
+    body.hood-mode .cockpit-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dash-cowl {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(860px, 118vw);
+      height: 108px;
+      background: linear-gradient(180deg, rgba(17, 22, 34, 0.96) 0%, #090c14 100%);
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+      box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.72), inset 0 6px 14px rgba(255, 255, 255, 0.05);
+    }
+
+    .wheel-anchor {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(350px, 56vw);
+      aspect-ratio: 360 / 290;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
+    }
+
+    .wheel-rotator {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 52%;
+      will-change: transform;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wheel-screen {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44%;
+      height: 36%;
+      background: linear-gradient(180deg, #0b1120 0%, #050811 100%);
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.18);
+    }
+
+    .wheel-leds {
+      display: flex;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 0 2px;
+    }
+
+    .w-led {
+      flex: 1;
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.05s, box-shadow 0.05s;
+    }
+
+    .w-led.g.on { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .w-led.y.on { background: #facc15; box-shadow: 0 0 6px #facc15; }
+    .w-led.r.on { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+    .wheel-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 0 2px;
+    }
+
+    .w-gear {
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 900;
+      color: #f43f5e;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.55);
+    }
+
+    .w-spd-wrap {
+      text-align: right;
+    }
+
+    .w-spd {
+      font-size: clamp(16px, 2.8vw, 25px);
+      font-weight: 900;
+      color: #f8fafc;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .w-unit {
+      font-size: 8px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    .w-boost-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .w-boost-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #a5f3fc);
+    }
+
+    /* Touch Controls */
     .touch-layer {
       position: fixed;
       bottom: 18px;
@@ -379,6 +620,7 @@
       background: rgba(239, 68, 68, 0.45);
     }
 
+    /* Overlays */
     .overlay {
       position: fixed;
       inset: 0;
@@ -567,13 +809,24 @@
       .speed-num { font-size: 24px; }
       .hud-card { padding: 5px 9px; min-width: 68px; }
       .hud-val { font-size: 16px; }
-      .progress-wrap { top: 62px; }
+      .progress-wrap { top: 62px; width: 54vw; }
+      .damage-mfd { top: 52px; right: 10px; width: 64px; padding: 6px; }
+      .damage-svg { width: 36px; height: 58px; }
+      .dash-cowl { height: 82px; }
+      .wheel-anchor {
+        bottom: 4px;
+        width: min(215px, 52vw);
+      }
+      .wheel-screen { padding: 3px 5px; }
+      .w-unit { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="hood-mode">
   <div id="game-container"></div>
+  <div class="impact-vignette" id="impactVignette"></div>
 
+  <!-- Top HUD -->
   <div class="top-hud">
     <div class="hud-group">
       <div class="hud-card">
@@ -593,11 +846,32 @@
 
     <div class="top-actions">
       <div class="fps-badge" id="fpsBadge">60 FPS</div>
-      <button class="pill-btn" id="camBtn" type="button">CAM: CHASE</button>
+      <button class="pill-btn" id="camBtn" type="button">CAM: HOOD</button>
       <button class="pill-btn" id="soundBtn" type="button">🔊</button>
     </div>
   </div>
 
+  <!-- GT7 Style Light Mechanical Damage MFD -->
+  <div class="damage-mfd" id="damageMfd">
+    <div class="damage-mfd-title" id="damageTitle">STATUS OK</div>
+    <svg class="damage-svg" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- Front Bumper / Aero -->
+      <path id="dmgFront" class="dmg-part" d="M 16 14 C 22 6, 38 6, 44 14 L 46 26 L 14 26 Z" />
+      <!-- Left Side & Suspension -->
+      <path id="dmgLeft" class="dmg-part" d="M 10 29 L 20 29 L 20 74 L 10 74 C 8 58, 8 42, 10 29 Z" />
+      <!-- Right Side & Suspension -->
+      <path id="dmgRight" class="dmg-part" d="M 40 29 L 50 29 C 52 42, 52 58, 50 74 L 40 74 Z" />
+      <!-- Engine / Center Chassis -->
+      <rect id="dmgEngine" class="dmg-part" x="23" y="30" width="14" height="40" rx="3" />
+      <!-- Rear Wing / Diffuser -->
+      <path id="dmgRear" class="dmg-part" d="M 14 77 L 46 77 L 44 90 C 36 93, 24 93, 16 90 Z" />
+    </svg>
+    <div class="damage-repair-bar">
+      <div class="damage-repair-fill" id="damageRepairFill"></div>
+    </div>
+  </div>
+
+  <!-- Lap Progress -->
   <div class="progress-wrap">
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
@@ -605,11 +879,87 @@
     <div class="progress-text" id="progressText">0 / 3,600 ม.</div>
   </div>
 
+  <!-- Center Banner -->
   <div class="lap-banner" id="lapBanner">
     <div class="lap-banner-title" id="lapBannerTitle">LAP 2 / 3</div>
     <div class="lap-banner-sub" id="lapBannerSub">เร่งความเร็วต่อไป!</div>
   </div>
 
+  <!-- HOOD MODE Cockpit + Rotating GT3 Steering Wheel -->
+  <div class="cockpit-overlay" id="cockpitOverlay">
+    <div class="dash-cowl"></div>
+    <div class="wheel-anchor">
+      <div class="wheel-rotator" id="wheelRotator">
+        <svg class="wheel-svg" viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="carbonGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c3548" />
+              <stop offset="50%" stop-color="#151b29" />
+              <stop offset="100%" stop-color="#0b0f19" />
+            </linearGradient>
+            <linearGradient id="gripGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0f131c" />
+              <stop offset="50%" stop-color="#252c3b" />
+              <stop offset="100%" stop-color="#0b0e15" />
+            </linearGradient>
+          </defs>
+
+          <path d="M 78 52 C 122 18, 238 18, 282 52 C 324 84, 334 152, 314 214 C 300 254, 266 268, 224 268 L 136 268 C 94 268, 60 254, 46 214 C 26 152, 36 84, 78 52 Z"
+                fill="none" stroke="url(#gripGrad)" stroke-width="28" stroke-linejoin="round" />
+
+          <path d="M 82 58 C 124 26, 236 26, 278 58 C 316 88, 326 150, 308 208 C 296 244, 264 258, 224 258 L 136 258 C 96 258, 64 244, 52 208 C 34 150, 44 88, 82 58 Z"
+                fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+
+          <rect x="172" y="13" width="16" height="27" rx="3" fill="#e11d48" />
+
+          <path d="M 46 116 C 36 146, 38 182, 50 206" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 5" opacity="0.85" />
+          <path d="M 314 116 C 324 146, 322 182, 310 206" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 5" opacity="0.85" />
+
+          <path d="M 52 132 L 106 114 L 114 82 L 246 82 L 254 114 L 308 132 L 302 180 L 246 190 L 222 260 L 138 260 L 114 190 L 58 180 Z"
+                fill="url(#carbonGrad)" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" />
+
+          <circle cx="78" cy="148" r="8" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5" />
+          <circle cx="96" cy="166" r="7" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5" />
+          <circle cx="282" cy="148" r="8" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5" />
+          <circle cx="264" cy="166" r="7" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5" />
+
+          <circle cx="152" cy="224" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <line x1="152" y1="224" x2="152" y2="215" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
+
+          <circle cx="208" cy="224" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+          <line x1="208" y1="224" x2="214" y2="218" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+
+          <text x="180" y="246" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="800" letter-spacing="2">GT APEX</text>
+        </svg>
+
+        <div class="wheel-screen">
+          <div class="wheel-leds" id="wheelLeds">
+            <span class="w-led g"></span>
+            <span class="w-led g"></span>
+            <span class="w-led g"></span>
+            <span class="w-led y"></span>
+            <span class="w-led y"></span>
+            <span class="w-led y"></span>
+            <span class="w-led r"></span>
+            <span class="w-led r"></span>
+            <span class="w-led r"></span>
+          </div>
+          <div class="wheel-readout">
+            <div class="w-gear" id="wheelGear">1</div>
+            <div class="w-spd-wrap">
+              <div class="w-spd" id="wheelSpeed">0</div>
+              <div class="w-unit">KM/H</div>
+            </div>
+          </div>
+          <div class="w-boost-bar">
+            <div class="w-boost-fill" id="wheelBoostFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Telemetry (Shown in Chase/Far) -->
   <div class="telemetry">
     <div class="gear-box">
       <div class="gear-label">GEAR</div>
@@ -632,6 +982,7 @@
     </div>
   </div>
 
+  <!-- Touch Controls -->
   <div class="touch-layer">
     <div class="touch-group">
       <button class="t-btn" id="leftBtn" type="button" aria-label="เลี้ยวซ้าย">◀</button>
@@ -643,6 +994,7 @@
     </div>
   </div>
 
+  <!-- Start Overlay -->
   <div class="overlay" id="startOverlay">
     <div class="panel">
       <div class="brand-tag">GT APEX • 3-LAP CIRCUIT</div>
@@ -674,6 +1026,7 @@
     </div>
   </div>
 
+  <!-- Finish Overlay -->
   <div class="overlay hidden" id="finishOverlay">
     <div class="panel">
       <div class="brand-tag">CHECKERED FLAG</div>
@@ -719,6 +1072,7 @@
       const SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxQXAnjAXe1WyzgW85Vf8LQdhad-hmgLbFzpUpFkNOq-4r4YI5cZNxVUm7CLVo-UbMpKQ/exec';
 
       const container = document.getElementById('game-container');
+      const impactVignette = document.getElementById('impactVignette');
       const lapVal = document.getElementById('lapVal');
       const timeVal = document.getElementById('timeVal');
       const lapTimeVal = document.getElementById('lapTimeVal');
@@ -735,6 +1089,22 @@
       const speedVal = document.getElementById('speedVal');
       const rpmFill = document.getElementById('rpmFill');
       const boostFill = document.getElementById('boostFill');
+
+      // GT7 Damage MFD DOM
+      const damageMfd = document.getElementById('damageMfd');
+      const damageTitle = document.getElementById('damageTitle');
+      const damageRepairFill = document.getElementById('damageRepairFill');
+      const dmgFront = document.getElementById('dmgFront');
+      const dmgLeft = document.getElementById('dmgLeft');
+      const dmgRight = document.getElementById('dmgRight');
+      const dmgEngine = document.getElementById('dmgEngine');
+
+      // Steering Wheel HUD elements
+      const wheelRotator = document.getElementById('wheelRotator');
+      const wheelGear = document.getElementById('wheelGear');
+      const wheelSpeed = document.getElementById('wheelSpeed');
+      const wheelBoostFill = document.getElementById('wheelBoostFill');
+      const wheelLeds = Array.from(document.querySelectorAll('#wheelLeds .w-led'));
 
       const startOverlay = document.getElementById('startOverlay');
       const finishOverlay = document.getElementById('finishOverlay');
@@ -788,10 +1158,14 @@
         bestTimeEnd.textContent = formatTime(bestTotalMs);
       }
 
+      // ==========================================
+      // GT7-Style Synthesized Audio (Engine + Heavy Thud + Metal Crunch + Tire Screech)
+      // ==========================================
       let soundOn = true;
       let audioCtx = null;
       let engineOsc = null;
       let engineGain = null;
+      let noiseBuffer = null;
 
       function initAudio() {
         try {
@@ -801,6 +1175,16 @@
             audioCtx = new AudioContextClass();
           }
           if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          if (!noiseBuffer) {
+            const length = audioCtx.sampleRate * 0.6;
+            noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+          }
+
           if (!engineOsc) {
             engineOsc = audioCtx.createOscillator();
             engineGain = audioCtx.createGain();
@@ -838,6 +1222,92 @@
         } catch (e) {}
       }
 
+      // Layered GT7 Impact Sound (Carbon Chassis Thud + Metal Crunch + Brief Tire Screech)
+      function playGT7Impact(severity) {
+        if (!soundOn) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const power = Math.min(1, Math.max(0.35, severity));
+
+          // 1) Deep carbon/chassis bass thump
+          const thudOsc = audioCtx.createOscillator();
+          const thudGain = audioCtx.createGain();
+          thudOsc.type = 'sine';
+          thudOsc.frequency.setValueAtTime(115 * power + 40, now);
+          thudOsc.frequency.exponentialRampToValueAtTime(28, now + 0.24);
+          thudGain.gain.setValueAtTime(0.32 * power, now);
+          thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          thudOsc.connect(thudGain);
+          thudGain.connect(audioCtx.destination);
+          thudOsc.start(now);
+          thudOsc.stop(now + 0.27);
+
+          // 2) Composite / metallic crunch noise burst
+          if (noiseBuffer) {
+            const crunchSrc = audioCtx.createBufferSource();
+            crunchSrc.buffer = noiseBuffer;
+            const crunchFilter = audioCtx.createBiquadFilter();
+            crunchFilter.type = 'bandpass';
+            crunchFilter.frequency.setValueAtTime(950, now);
+            crunchFilter.Q.value = 0.8;
+            const crunchGain = audioCtx.createGain();
+            crunchGain.gain.setValueAtTime(0.24 * power, now);
+            crunchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            crunchSrc.connect(crunchFilter);
+            crunchFilter.connect(crunchGain);
+            crunchGain.connect(audioCtx.destination);
+            crunchSrc.start(now);
+            crunchSrc.stop(now + 0.23);
+          }
+
+          // 3) Brief tire screech right after deflection
+          const tireOsc = audioCtx.createOscillator();
+          const tireGain = audioCtx.createGain();
+          const tireFilter = audioCtx.createBiquadFilter();
+          tireOsc.type = 'sawtooth';
+          tireOsc.frequency.setValueAtTime(980, now + 0.04);
+          tireOsc.frequency.linearRampToValueAtTime(760, now + 0.34);
+          tireFilter.type = 'bandpass';
+          tireFilter.frequency.value = 1400;
+          tireFilter.Q.value = 5.5;
+          tireGain.gain.setValueAtTime(0.001, now);
+          tireGain.gain.linearRampToValueAtTime(0.055 * power, now + 0.07);
+          tireGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          tireOsc.connect(tireFilter);
+          tireFilter.connect(tireGain);
+          tireGain.connect(audioCtx.destination);
+          tireOsc.start(now + 0.03);
+          tireOsc.stop(now + 0.36);
+        } catch (e) {}
+      }
+
+      let lastScrapeAudioTs = 0;
+      function playWallScrape(nowMs) {
+        if (!soundOn || nowMs - lastScrapeAudioTs < 110) return;
+        lastScrapeAudioTs = nowMs;
+        try {
+          initAudio();
+          if (!audioCtx || !noiseBuffer) return;
+          const now = audioCtx.currentTime;
+          const src = audioCtx.createBufferSource();
+          src.buffer = noiseBuffer;
+          const flt = audioCtx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.value = 2200;
+          flt.Q.value = 2.2;
+          const g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.06, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          src.connect(flt);
+          flt.connect(g);
+          g.connect(audioCtx.destination);
+          src.start(now);
+          src.stop(now + 0.12);
+        } catch (e) {}
+      }
+
       soundBtn.addEventListener('click', function () {
         soundOn = !soundOn;
         soundBtn.textContent = soundOn ? '🔊' : '🔇';
@@ -846,6 +1316,9 @@
         }
       });
 
+      // ==========================================
+      // Game Constants
+      // ==========================================
       const TOTAL_LAPS = 3;
       const LAP_LENGTH = 1200;
       const TOTAL_DISTANCE = TOTAL_LAPS * LAP_LENGTH;
@@ -858,18 +1331,18 @@
         LANE_W * 0.5,
         LANE_W * 1.5
       ];
-      const MAX_PLAYER_X = (ROAD_W / 2) - 1.05;
+      const MAX_PLAYER_X = (ROAD_W / 2) - 1.02;
 
       const HITBOX = {
-        halfW: 0.72,
-        halfL: 1.70
+        halfW: 0.78,
+        halfL: 1.78
       };
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x1f2842);
       scene.fog = new THREE.Fog(0x3a2b3d, 55, 220);
 
-      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.2, 260);
+      const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.15, 260);
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1057,6 +1530,43 @@
         props.push(row);
       }
 
+      // ==========================================
+      // GT7 3D Metallic Sparks Pool (Zero GC)
+      // ==========================================
+      const SPARK_POOL = 44;
+      const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.42);
+      const sparkMats = [
+        new THREE.MeshBasicMaterial({ color: 0xfff3b0 }),
+        new THREE.MeshBasicMaterial({ color: 0xff9e00 }),
+        new THREE.MeshBasicMaterial({ color: 0xff5400 })
+      ];
+      const sparks = [];
+      for (let i = 0; i < SPARK_POOL; i++) {
+        const m = new THREE.Mesh(sparkGeo, sparkMats[i % sparkMats.length]);
+        m.visible = false;
+        scene.add(m);
+        sparks.push({ mesh: m, life: 0, vx: 0, vy: 0, vz: 0 });
+      }
+
+      function spawnSparks(x, y, z, count, spreadX) {
+        let spawned = 0;
+        for (let i = 0; i < sparks.length && spawned < count; i++) {
+          const s = sparks[i];
+          if (s.life > 0) continue;
+          s.life = 0.22 + Math.random() * 0.28;
+          s.mesh.position.set(x + (Math.random() - 0.5) * 0.35, y + Math.random() * 0.25, z + (Math.random() - 0.5) * 0.4);
+          s.vx = (spreadX || 0) + (Math.random() - 0.5) * 8.5;
+          s.vy = 2.0 + Math.random() * 4.2;
+          s.vz = 5.5 + Math.random() * 14.0;
+          s.mesh.rotation.set(Math.random() * 0.5, (Math.random() - 0.5) * 0.6, 0);
+          s.mesh.visible = true;
+          spawned++;
+        }
+      }
+
+      // ==========================================
+      // GT3 Car Builder
+      // ==========================================
       const sharedGeo = {
         chassis: new THREE.BoxGeometry(1.72, 0.48, 3.85),
         nose: new THREE.BoxGeometry(1.64, 0.30, 0.95),
@@ -1074,6 +1584,7 @@
       const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
       const tailMat = new THREE.MeshBasicMaterial({ color: 0xff1e42 });
       const carbonMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+      const stripeMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
       const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42 });
 
       function createGTCar(bodyHex, isPlayer) {
@@ -1092,6 +1603,18 @@
         const nose = new THREE.Mesh(sharedGeo.nose, bodyMat);
         nose.position.set(0, 0.42, -1.75);
         group.add(nose);
+
+        if (isPlayer) {
+          const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.46), carbonMat);
+          hoodVent.position.set(0, 0.77, -1.32);
+          group.add(hoodVent);
+
+          [-0.22, 0.22].forEach(sx => {
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.02, 1.35), stripeMat);
+            stripe.position.set(sx, 0.765, -1.45);
+            group.add(stripe);
+          });
+        }
 
         const cabin = new THREE.Mesh(sharedGeo.cabin, glassMat);
         cabin.position.set(0, 0.92, -0.1);
@@ -1148,13 +1671,24 @@
           lane: 0,
           x: 0,
           z: -200,
-          speedKmh: 120
+          vx: 0,
+          yaw: 0,
+          pitch: 0,
+          speedKmh: 120,
+          baseSpeedKmh: 120,
+          hitCooldown: 0
         });
       }
 
+      // ==========================================
+      // Game State & GT7 Physics Variables
+      // ==========================================
       let gameState = 'start';
       let playerX = LANE_CENTERS[1];
       let playerVx = 0;
+      let playerPitch = 0;
+      let wheelAngle = 0;
+      let wheelKick = 0;
       let speedKmh = 0;
       let boostEnergy = 100;
       let distanceM = 0;
@@ -1163,15 +1697,70 @@
       let lapStartMs = 0;
       let lapTimes = [];
       let collisions = 0;
-      let invulnTimer = 0;
       let shakeTimer = 0;
+      let shakeIntensity = 0;
+      let camImpactZ = 0;
+      let flashAlpha = 0;
       let spawnCooldown = 0.8;
 
+      // GT7 Light Mechanical Damage State (auto-repairs in 4.0s)
+      const DAMAGE_DURATION = 4.0;
+      let damageTimer = 0;
+      const dmgZones = { front: 0, left: 0, right: 0 };
+
+      function clearDamageUI() {
+        damageTimer = 0;
+        dmgZones.front = 0;
+        dmgZones.left = 0;
+        dmgZones.right = 0;
+        damageMfd.classList.remove('alert');
+        damageTitle.textContent = 'STATUS OK';
+        damageRepairFill.style.width = '0%';
+        [dmgFront, dmgLeft, dmgRight, dmgEngine].forEach(el => {
+          el.classList.remove('warn', 'crit');
+        });
+      }
+
+      function applyGT7Damage(zone, severe) {
+        damageTimer = DAMAGE_DURATION;
+        dmgZones[zone] = Math.min(2, (dmgZones[zone] || 0) + (severe ? 2 : 1));
+        updateDamageUI();
+      }
+
+      function updateDamageUI() {
+        if (damageTimer <= 0) {
+          clearDamageUI();
+          return;
+        }
+        damageMfd.classList.add('alert');
+        damageTitle.textContent = 'DAMAGE';
+        damageRepairFill.style.width = ((damageTimer / DAMAGE_DURATION) * 100).toFixed(0) + '%';
+
+        const setCls = function (el, lvl) {
+          el.classList.remove('warn', 'crit');
+          if (lvl >= 2) el.classList.add('crit');
+          else if (lvl === 1) el.classList.add('warn');
+        };
+        setCls(dmgFront, dmgZones.front);
+        setCls(dmgEngine, dmgZones.front >= 2 ? 1 : 0);
+        setCls(dmgLeft, dmgZones.left);
+        setCls(dmgRight, dmgZones.right);
+      }
+
+      // Default to HOOD view with steering wheel
       const CAM_MODES = ['CHASE', 'HOOD', 'FAR'];
-      let camIndex = 0;
+      let camIndex = 1;
+
+      function applyCameraModeUI() {
+        const mode = CAM_MODES[camIndex];
+        camBtn.textContent = 'CAM: ' + mode;
+        document.body.classList.toggle('hood-mode', mode === 'HOOD');
+      }
+      applyCameraModeUI();
+
       function cycleCamera() {
         camIndex = (camIndex + 1) % CAM_MODES.length;
-        camBtn.textContent = 'CAM: ' + CAM_MODES[camIndex];
+        applyCameraModeUI();
       }
       camBtn.addEventListener('click', cycleCamera);
 
@@ -1258,13 +1847,20 @@
 
         const freeLanes = [0, 1, 2, 3].filter(l => !occupiedNear.includes(l));
         const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+        const baseSpd = 110 + Math.random() * 62;
 
         slot.active = true;
         slot.lane = lane;
         slot.x = LANE_CENTERS[lane];
         slot.z = -185 - Math.random() * 35;
-        slot.speedKmh = 105 + Math.random() * 60;
+        slot.vx = 0;
+        slot.yaw = 0;
+        slot.pitch = 0;
+        slot.speedKmh = baseSpd;
+        slot.baseSpeedKmh = baseSpd;
+        slot.hitCooldown = 0;
         slot.mesh.position.set(slot.x, 0, slot.z);
+        slot.mesh.rotation.set(0, 0, 0);
         slot.mesh.visible = true;
       }
 
@@ -1277,6 +1873,9 @@
         gameState = 'racing';
         playerX = LANE_CENTERS[1];
         playerVx = 0;
+        playerPitch = 0;
+        wheelAngle = 0;
+        wheelKick = 0;
         speedKmh = 75;
         boostEnergy = 100;
         distanceM = 0;
@@ -1285,17 +1884,28 @@
         lapStartMs = 0;
         lapTimes = [];
         collisions = 0;
-        invulnTimer = 0;
         shakeTimer = 0;
+        shakeIntensity = 0;
+        camImpactZ = 0;
+        flashAlpha = 0;
         spawnCooldown = 0.7;
+
+        clearDamageUI();
+        impactVignette.style.opacity = '0';
 
         playerCar.visible = true;
         playerCar.position.set(playerX, 0, 0);
         playerCar.rotation.set(0, 0, 0);
+        wheelRotator.style.transform = 'rotate(0deg)';
 
         enemies.forEach(e => {
           e.active = false;
           e.mesh.visible = false;
+        });
+
+        sparks.forEach(s => {
+          s.life = 0;
+          s.mesh.visible = false;
         });
 
         lapVal.textContent = '1 / ' + TOTAL_LAPS;
@@ -1387,8 +1997,30 @@
           fpsTimer = 0;
         }
 
+        // Update 3D Sparks Particles
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          if (s.life <= 0) continue;
+          s.life -= dt;
+          if (s.life <= 0) {
+            s.mesh.visible = false;
+            continue;
+          }
+          s.vy -= 14.5 * dt;
+          s.mesh.position.x += s.vx * dt;
+          s.mesh.position.y = Math.max(0.05, s.mesh.position.y + s.vy * dt);
+          s.mesh.position.z += s.vz * dt;
+          if (s.mesh.position.y <= 0.06 && s.vy < 0) s.vy = -s.vy * 0.45;
+        }
+
         if (gameState === 'racing') {
           raceTimeMs += dt * 1000;
+
+          // Update GT7 Auto-Repairing Light Mechanical Damage
+          if (damageTimer > 0) {
+            damageTimer = Math.max(0, damageTimer - dt);
+            updateDamageUI();
+          }
 
           const wantLeft = keys['ArrowLeft'] || keys['KeyA'] || touchState.left;
           const wantRight = keys['ArrowRight'] || keys['KeyD'] || touchState.right;
@@ -1396,9 +2028,12 @@
           const wantGas = keys['ArrowUp'] || keys['KeyW'];
           const wantBoost = (keys['Space'] || touchState.boost) && boostEnergy > 2 && !wantBrake;
 
-          let targetKmh = wantGas ? 278 : 242;
+          // Slight top-speed reduction while damaged (GT7 Light Mechanical Damage feel)
+          const damageSpeedFactor = damageTimer > 0 ? (dmgZones.front >= 2 ? 0.90 : 0.95) : 1.0;
+
+          let targetKmh = (wantGas ? 278 : 242) * damageSpeedFactor;
           if (wantBoost) {
-            targetKmh = 335;
+            targetKmh = 335 * damageSpeedFactor;
             boostEnergy = Math.max(0, boostEnergy - 32 * dt);
           } else {
             boostEnergy = Math.min(100, boostEnergy + 14 * dt);
@@ -1408,28 +2043,84 @@
           const accelRate = wantBrake ? 5.2 : (wantBoost ? 3.2 : 1.7);
           speedKmh += (targetKmh - speedKmh) * (1 - Math.exp(-accelRate * dt));
 
+          // Slight steering pull if left/right suspension took a hit
+          const dmgPull = damageTimer > 0 ? (dmgZones.right - dmgZones.left) * 0.65 : 0;
+
           const steerInput = (wantRight ? 1 : 0) - (wantLeft ? 1 : 0);
           if (!dragActive) {
-            const targetVx = steerInput * 10.5;
-            playerVx += (targetVx - playerVx) * (1 - Math.exp(-14 * dt));
-            playerX = Math.max(-MAX_PLAYER_X, Math.min(MAX_PLAYER_X, playerX + playerVx * dt));
+            const targetVx = steerInput * 10.5 + dmgPull;
+            playerVx += (targetVx - playerVx) * (1 - Math.exp(-10.5 * dt));
+            playerX += playerVx * dt;
           } else {
-            playerVx *= Math.exp(-12 * dt);
+            playerVx *= Math.exp(-10 * dt);
+            playerX += playerVx * dt;
+          }
+
+          // GT7 Armco Guardrail Wall Contact & Sparks
+          if (playerX < -MAX_PLAYER_X) {
+            playerX = -MAX_PLAYER_X;
+            if (playerVx < -1.8) {
+              playGT7Impact(0.45);
+              wheelKick += 18;
+              shakeTimer = Math.max(shakeTimer, 0.18);
+              shakeIntensity = Math.max(shakeIntensity, 0.25);
+              applyGT7Damage('left', false);
+            }
+            if (speedKmh > 95) {
+              speedKmh = Math.max(85, speedKmh - 42 * dt);
+              spawnSparks(playerX - 0.92, 0.55, -0.8, 2, 2.5);
+              playWallScrape(now);
+            }
+            playerVx = Math.max(0.8, -playerVx * 0.35);
+          } else if (playerX > MAX_PLAYER_X) {
+            playerX = MAX_PLAYER_X;
+            if (playerVx > 1.8) {
+              playGT7Impact(0.45);
+              wheelKick -= 18;
+              shakeTimer = Math.max(shakeTimer, 0.18);
+              shakeIntensity = Math.max(shakeIntensity, 0.25);
+              applyGT7Damage('right', false);
+            }
+            if (speedKmh > 95) {
+              speedKmh = Math.max(85, speedKmh - 42 * dt);
+              spawnSparks(playerX + 0.92, 0.55, -0.8, 2, -2.5);
+              playWallScrape(now);
+            }
+            playerVx = Math.min(-0.8, -playerVx * 0.35);
           }
 
           const prevX = playerCar.position.x;
           playerCar.position.x += (playerX - playerCar.position.x) * (1 - Math.exp(-18 * dt));
           const lateralVel = (playerCar.position.x - prevX) / dt;
-          playerCar.rotation.z = THREE.MathUtils.clamp(-lateralVel * 0.014, -0.14, 0.14);
-          playerCar.rotation.y = THREE.MathUtils.clamp(-lateralVel * 0.018, -0.16, 0.16);
 
-          if (invulnTimer > 0) {
-            invulnTimer = Math.max(0, invulnTimer - dt);
-            playerCar.visible = Math.floor(invulnTimer * 16) % 2 === 0;
-            if (invulnTimer === 0) playerCar.visible = true;
+          // Car body pitch (nose dive on impact/braking), roll & yaw
+          const targetPitch = wantBrake ? -0.025 : (wantBoost ? 0.015 : 0);
+          playerPitch += (targetPitch - playerPitch) * (1 - Math.exp(-9 * dt));
+          playerCar.rotation.x = playerPitch;
+          playerCar.rotation.z = THREE.MathUtils.clamp(-lateralVel * 0.014, -0.15, 0.15);
+          playerCar.rotation.y = THREE.MathUtils.clamp(-lateralVel * 0.018, -0.18, 0.18);
+
+          // Decay Force-Feedback wheel kick & camera recoil
+          wheelKick *= Math.exp(-9.5 * dt);
+          camImpactZ *= Math.exp(-8.5 * dt);
+          if (flashAlpha > 0) {
+            flashAlpha = Math.max(0, flashAlpha - dt * 1.8);
+            impactVignette.style.opacity = flashAlpha.toFixed(2);
           }
 
-          if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+          // Rotate GT3 Steering Wheel with steering + FFB kick + rumble
+          const targetWheelDeg = dragActive
+            ? THREE.MathUtils.clamp(lateralVel * 4.8, -54, 54)
+            : THREE.MathUtils.clamp(steerInput * 46 + lateralVel * 0.8, -54, 54);
+          wheelAngle += (targetWheelDeg - wheelAngle) * (1 - Math.exp(-14 * dt));
+          const rumble = Math.sin(now * 0.055) * (wantBoost ? 1.3 : (speedKmh > 180 ? 0.35 : 0.1));
+          const hitShake = shakeTimer > 0 ? (Math.random() - 0.5) * 14 * shakeIntensity : 0;
+          wheelRotator.style.transform = 'rotate(' + THREE.MathUtils.clamp(wheelAngle + wheelKick + rumble + hitShake, -85, 85).toFixed(2) + 'deg)';
+
+          if (shakeTimer > 0) {
+            shakeTimer = Math.max(0, shakeTimer - dt);
+            if (shakeTimer === 0) shakeIntensity = 0;
+          }
 
           const speedMs = speedKmh / 3.6;
           distanceM += speedMs * dt;
@@ -1487,36 +2178,129 @@
             spawnCooldown = minGap + Math.random() * 0.55;
           }
 
+          // ==========================================
+          // Rival Cars Update + GT7 Physical Collision Resolution
+          // ==========================================
           for (let i = 0; i < enemies.length; i++) {
             const e = enemies[i];
             if (!e.active) continue;
 
+            if (e.hitCooldown > 0) e.hitCooldown = Math.max(0, e.hitCooldown - dt);
+
+            // Rival gradually recovers speed & stabilizes lateral slide after being bumped
+            e.speedKmh += (e.baseSpeedKmh - e.speedKmh) * (1 - Math.exp(-1.1 * dt));
+            e.vx *= Math.exp(-3.4 * dt);
+            e.x += e.vx * dt;
+
+            // Keep bumped rival inside Armco guardrails (sparks if shoved into wall!)
+            if (e.x < -MAX_PLAYER_X) {
+              e.x = -MAX_PLAYER_X;
+              if (e.vx < -1.5) spawnSparks(e.x - 0.9, 0.55, e.z, 8, 3.0);
+              e.vx = Math.abs(e.vx) * 0.45;
+            } else if (e.x > MAX_PLAYER_X) {
+              e.x = MAX_PLAYER_X;
+              if (e.vx > 1.5) spawnSparks(e.x + 0.9, 0.55, e.z, 8, -3.0);
+              e.vx = -Math.abs(e.vx) * 0.45;
+            }
+
             const relMs = (speedKmh - e.speedKmh) / 3.6;
             e.z += relMs * dt;
-            e.mesh.position.z = e.z;
+
+            // Visual wobble & pitch for rival car
+            const targetEYaw = THREE.MathUtils.clamp(-e.vx * 0.045, -0.35, 0.35);
+            e.yaw += (targetEYaw - e.yaw) * (1 - Math.exp(-10 * dt));
+            e.pitch *= Math.exp(-6 * dt);
+
+            e.mesh.position.set(e.x, 0, e.z);
+            e.mesh.rotation.set(e.pitch, e.yaw, THREE.MathUtils.clamp(-e.vx * 0.02, -0.14, 0.14));
 
             const eSpin = (e.speedKmh / 3.6) * dt * 2.4;
             for (let w = 0; w < e.mesh.userData.wheels.length; w++) {
               e.mesh.userData.wheels[w].rotation.x -= eSpin;
             }
 
-            if (invulnTimer <= 0) {
-              const dx = Math.abs(playerCar.position.x - e.x);
-              const dz = Math.abs(0 - e.z);
-              if (dx < HITBOX.halfW * 2 && dz < HITBOX.halfL * 2) {
-                collisions++;
-                hitVal.textContent = String(collisions);
-                speedKmh = Math.max(85, speedKmh * 0.58);
-                invulnTimer = 1.3;
-                shakeTimer = 0.28;
-                playTone(130, 0.22, 'sawtooth', 0.15, 45);
-                e.active = false;
-                e.mesh.visible = false;
-                continue;
+            // GT7 Solid-Body AABB Collision (No vanishing / no blinking!)
+            const dx = playerCar.position.x - e.x;
+            const dz = 0 - e.z;
+            const absDx = Math.abs(dx);
+            const absDz = Math.abs(dz);
+            const minW = HITBOX.halfW * 2;
+            const minL = HITBOX.halfL * 2;
+
+            if (absDx < minW && absDz < minL) {
+              const overlapX = minW - absDx;
+              const overlapZ = minL - absDz;
+              const pushDir = dx >= 0 ? 1 : -1;
+
+              if (overlapX < overlapZ) {
+                // --- SIDE-SWIPE / DOOR BANG ---
+                playerX = THREE.MathUtils.clamp(playerX + pushDir * (overlapX * 0.65 + 0.14), -MAX_PLAYER_X, MAX_PLAYER_X);
+                e.x = THREE.MathUtils.clamp(e.x - pushDir * (overlapX * 0.55 + 0.14), -MAX_PLAYER_X, MAX_PLAYER_X);
+                playerCar.position.x = playerX;
+                e.mesh.position.x = e.x;
+
+                playerVx = pushDir * 6.8;
+                e.vx = -pushDir * 5.8;
+                wheelKick = -pushDir * 36;
+                speedKmh = Math.max(85, speedKmh * 0.88);
+                shakeTimer = 0.24;
+                shakeIntensity = 0.65;
+                flashAlpha = Math.max(flashAlpha, 0.38);
+
+                const sparkX = (playerX + e.x) * 0.5;
+                spawnSparks(sparkX, 0.62, e.z * 0.5, 14, pushDir * 2.5);
+
+                if (e.hitCooldown <= 0) {
+                  collisions++;
+                  hitVal.textContent = String(collisions);
+                  e.hitCooldown = 0.65;
+                  playGT7Impact(0.62);
+                  applyGT7Damage(pushDir > 0 ? 'left' : 'right', false);
+                }
+              } else {
+                // --- HEAVY REAR-END IMPACT (Momentum Transfer like GT7) ---
+                const relImpact = Math.max(25, speedKmh - e.speedKmh);
+                const severity = THREE.MathUtils.clamp(relImpact / 140, 0.45, 1.0);
+
+                // Push rival car forward cleanly so meshes never overlap/clip
+                if (e.z <= 0) {
+                  e.z = -(minL + 0.28);
+                  e.speedKmh = Math.min(275, Math.max(speedKmh * 0.92, e.speedKmh + relImpact * 0.78));
+                  e.pitch = 0.075 * severity; // rival nose lifts slightly on rear hit
+                  e.vx += -pushDir * (2.6 + severity * 2.4);
+
+                  // Player car takes heavy deceleration & nose dive
+                  speedKmh = Math.max(68, e.speedKmh * 0.68);
+                  playerPitch = -0.065 * severity;
+                  camImpactZ = 0.52 * severity;
+                  playerVx += pushDir * 3.2;
+                  wheelKick = (Math.random() > 0.5 ? 1 : -1) * (28 + severity * 26);
+                } else {
+                  // Rival bumped player from behind
+                  e.z = minL + 0.28;
+                  e.speedKmh = Math.max(70, speedKmh * 0.82);
+                  speedKmh = Math.min(315, speedKmh + 18);
+                  camImpactZ = -0.25;
+                }
+
+                e.mesh.position.z = e.z;
+                shakeTimer = 0.34;
+                shakeIntensity = 0.9 + severity * 0.45;
+                flashAlpha = Math.max(flashAlpha, 0.55 * severity);
+
+                spawnSparks((playerX + e.x) * 0.5, 0.58, -1.85, 22, 0);
+
+                if (e.hitCooldown <= 0) {
+                  collisions++;
+                  hitVal.textContent = String(collisions);
+                  e.hitCooldown = 0.7;
+                  playGT7Impact(severity);
+                  applyGT7Damage('front', severity > 0.68);
+                }
               }
             }
 
-            if (e.z > 24 || e.z < -260) {
+            if (e.z > 28 || e.z < -265) {
               e.active = false;
               e.mesh.visible = false;
             }
@@ -1537,6 +2321,14 @@
           rpmFill.style.width = rpmPct.toFixed(0) + '%';
           boostFill.style.width = boostEnergy.toFixed(0) + '%';
 
+          wheelGear.textContent = String(gear);
+          wheelSpeed.textContent = String(clampedSpd);
+          wheelBoostFill.style.width = boostEnergy.toFixed(0) + '%';
+          const litLeds = Math.round(((rpmPct - 18) / 82) * wheelLeds.length);
+          for (let l = 0; l < wheelLeds.length; l++) {
+            wheelLeds[l].classList.toggle('on', l < litLeds);
+          }
+
           timeVal.textContent = formatTime(raceTimeMs);
           lapTimeVal.textContent = 'รอบนี้ ' + formatTime(raceTimeMs - lapStartMs);
 
@@ -1554,36 +2346,42 @@
         } else {
           asphaltTex.offset.y += dt * 1.4;
           curbTex.offset.y += dt * 4.2;
+          wheelAngle *= Math.exp(-8 * dt);
+          wheelRotator.style.transform = 'rotate(' + wheelAngle.toFixed(2) + 'deg)';
         }
 
         smoothCamX += (playerCar.position.x - smoothCamX) * (1 - Math.exp(-8 * dt));
         const mode = CAM_MODES[camIndex];
         let camX = smoothCamX * 0.78;
         let camY = 3.1;
-        let camZ = 6.8;
+        let camZ = 6.8 + camImpactZ;
         let lookZ = -18;
 
         if (mode === 'HOOD') {
           camX = playerCar.position.x;
-          camY = 1.32;
-          camZ = -0.35;
-          lookZ = -35;
+          camY = 1.26 + playerPitch * 1.2;
+          camZ = -0.55 - camImpactZ * 0.35;
+          lookZ = -38;
         } else if (mode === 'FAR') {
           camX = smoothCamX * 0.72;
           camY = 4.6;
-          camZ = 9.4;
+          camZ = 9.4 + camImpactZ;
           lookZ = -20;
         }
 
         if (shakeTimer > 0) {
-          camX += (Math.random() - 0.5) * 0.45;
-          camY += (Math.random() - 0.5) * 0.35;
+          camX += (Math.random() - 0.5) * 0.42 * shakeIntensity;
+          camY += (Math.random() - 0.5) * 0.30 * shakeIntensity;
         }
 
         camera.position.set(camX, camY, camZ);
-        camera.lookAt(smoothCamX * 0.65, mode === 'HOOD' ? 1.15 : 1.0, lookZ);
+        camera.lookAt(
+          mode === 'HOOD' ? playerCar.position.x : smoothCamX * 0.65,
+          mode === 'HOOD' ? (0.98 + playerPitch * 3.5) : 1.0,
+          lookZ
+        );
 
-        const targetFov = 60 + Math.max(0, (speedKmh - 140) * 0.065);
+        const targetFov = 60 + Math.max(0, (speedKmh - 140) * 0.065) - camImpactZ * 6;
         if (Math.abs(camera.fov - targetFov) > 0.1) {
           camera.fov += (targetFov - camera.fov) * (1 - Math.exp(-6 * dt));
           camera.updateProjectionMatrix();
