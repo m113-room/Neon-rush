@@ -61,6 +61,180 @@
       transition: opacity 0.25s ease-out;
     }
 
+    /* ==========================================
+       REALISTIC GT3 COCKPIT CONSOLE OVERLAY
+       ========================================== */
+    .cockpit-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    body.cockpit-mode .cockpit-layer {
+      opacity: 1;
+    }
+
+    /* Subtle windshield sun strip */
+    .windshield-tint {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: linear-gradient(180deg, rgba(6, 9, 16, 0.82) 0%, rgba(6, 9, 16, 0) 100%);
+    }
+
+    /* Rearview Mirror */
+    .rearview-mirror {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(180px, 22vw, 270px);
+      height: 46px;
+      border-radius: 10px 10px 18px 18px;
+      background: linear-gradient(180deg, #1e293b 0%, #334155 48%, #0f172a 100%);
+      border: 4px solid #090d16;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72), inset 0 1px 4px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .rearview-mirror::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 45%, rgba(56, 189, 248, 0.08) 100%);
+    }
+
+    /* A-Pillars */
+    .a-pillar {
+      position: absolute;
+      top: -20px;
+      bottom: 90px;
+      width: clamp(28px, 3.8vw, 52px);
+      background: linear-gradient(90deg, #060911 0%, #1a2234 55%, #0a0e18 100%);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .a-pillar.left {
+      left: -14px;
+      transform: skewX(-11deg);
+      border-right: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .a-pillar.right {
+      right: -14px;
+      transform: skewX(11deg);
+      border-left: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Carbon-Fiber Dashboard Deck */
+    .cockpit-dash {
+      position: absolute;
+      bottom: -8px;
+      left: -2vw;
+      right: -2vw;
+      height: clamp(132px, 19vh, 185px);
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 3px,
+          rgba(0, 0, 0, 0.08) 3px,
+          rgba(0, 0, 0, 0.08) 6px
+        ),
+        linear-gradient(180deg, #1b2232 0%, #0d121d 32%, #06080f 100%);
+      border-top: 3px solid rgba(255, 255, 255, 0.16);
+      border-radius: 46% 46% 0 0 / 48px 48px 0 0;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.8), inset 0 6px 14px rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+
+    /* Red Alcantara Stitching Trim */
+    .cockpit-dash::before {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      border-top: 2px dashed rgba(225, 29, 72, 0.65);
+      border-radius: 50%;
+    }
+
+    /* Instrument Binnacle & Shift-Light LED Bar */
+    .dash-binnacle {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 8px 22px 10px;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(180deg, #0b101b 0%, #04060b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.9), 0 4px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .shift-lights-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .shift-led {
+      width: 14px;
+      height: 8px;
+      border-radius: 3px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.05s, box-shadow 0.05s;
+    }
+
+    .shift-led.on-green {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .shift-led.on-yellow {
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+    }
+
+    .shift-led.on-red {
+      background: #ef4444;
+      box-shadow: 0 0 14px #ef4444;
+    }
+
+    .dash-sub-vents {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      opacity: 0.85;
+    }
+
+    .ac-vent {
+      width: 48px;
+      height: 16px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(180deg, #090d16 0px, #090d16 2px, #273449 2px, #273449 4px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .console-badge {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #94a3b8;
+    }
+
     /* Subtle Hood Dash Trim (HOOD mode only) */
     .dash-cowl {
       position: fixed;
@@ -68,12 +242,12 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(980px, 120vw);
-      height: 68px;
+      height: 62px;
       z-index: 15;
       pointer-events: none;
       background: linear-gradient(180deg, rgba(16, 21, 33, 0.92) 0%, #070a11 100%);
       border-top: 2px solid rgba(255, 255, 255, 0.13);
-      border-radius: 50% 50% 0 0 / 54px 54px 0 0;
+      border-radius: 50% 50% 0 0 / 50px 50px 0 0;
       box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -191,7 +365,7 @@
       white-space: nowrap;
     }
 
-    /* GT7 Style Car Damage MFD Indicator (Larger for iPad) */
+    /* GT7 Style Car Damage MFD Indicator */
     .damage-mfd {
       position: fixed;
       top: 98px;
@@ -267,7 +441,7 @@
       background: #ef4444;
     }
 
-    /* Lap Progress Bar (Larger for iPad) */
+    /* Lap Progress Bar */
     .progress-wrap {
       position: fixed;
       top: 98px;
@@ -510,14 +684,14 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      background: rgba(10, 14, 24, 0.85);
+      background: rgba(10, 14, 24, 0.88);
       border: 1.5px solid rgba(255, 255, 255, 0.2);
       border-radius: 16px;
       padding: 13px 22px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       min-width: 315px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
     .gear-box {
@@ -843,7 +1017,6 @@
       margin-bottom: 18px;
     }
 
-    /* Mode Tabs (Solo vs 1v1 Friends) */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -910,7 +1083,6 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
     }
 
-    /* Multiplayer Lobby Box */
     .mp-box {
       display: none;
       text-align: left;
@@ -1021,7 +1193,6 @@
     .mp-status.err { color: #fca5a5; background: rgba(239, 68, 68, 0.15); }
     .mp-status.wait { color: #fde047; background: rgba(234, 179, 8, 0.14); }
 
-    /* Multiplayer 1v1 Result Banner */
     .vs-result-banner {
       display: none;
       border-radius: 14px;
@@ -1154,7 +1325,7 @@
     }
 
     /* ==========================================
-       IPAD PORTRAIT LAYOUT (Prevent wheel/pedals overlapping Telemetry)
+       IPAD PORTRAIT LAYOUT
        ========================================== */
     @media (min-width: 681px) and (max-width: 1050px) and (orientation: portrait) {
       .steering-pad {
@@ -1170,9 +1341,11 @@
       .telemetry {
         bottom: 375px;
       }
+      .cockpit-dash {
+        height: 220px;
+      }
     }
 
-    /* Narrow iPad split-view / small tablet fallback */
     @media (min-width: 681px) and (max-width: 960px) and (orientation: landscape) {
       .steering-pad {
         width: 265px;
@@ -1197,6 +1370,13 @@
        MOBILE PORTRAIT OPTIMIZATION
        ========================================== */
     @media (max-width: 680px) {
+      .rearview-mirror { width: 140px; height: 32px; top: 8px; }
+      .a-pillar { width: 18px; }
+      .cockpit-dash { height: 118px; }
+      .shift-led { width: 9px; height: 6px; }
+      .dash-binnacle { padding: 6px 14px; }
+      .ac-vent { width: 32px; height: 12px; }
+
       .top-hud { top: 8px; left: 8px; right: 8px; gap: 4px; }
       .hud-group { gap: 4px; }
       .hud-card { padding: 5px 8px; min-width: 54px; border-radius: 8px; border-top-width: 2px; }
@@ -1266,8 +1446,9 @@
       .btn-primary { font-size: 15px; padding: 12px 16px; }
     }
 
-    /* Mobile Landscape Optimization */
     @media (max-height: 480px) {
+      .rearview-mirror { display: none; }
+      .cockpit-dash { height: 92px; }
       .top-hud { top: 8px; left: 10px; right: 10px; }
       .hud-card { padding: 5px 10px; min-width: 68px; }
       .hud-val { font-size: 16px; }
@@ -1297,10 +1478,41 @@
     }
   </style>
 </head>
-<body class="hood-mode">
+<body class="cockpit-mode">
   <div id="game-container"></div>
   <div class="impact-vignette" id="impactVignette"></div>
   <div class="launch-flash" id="launchFlash"></div>
+
+  <!-- Realistic GT3 Cockpit Console (Visible in COCKPIT mode) -->
+  <div class="cockpit-layer" id="cockpitLayer">
+    <div class="windshield-tint"></div>
+    <div class="rearview-mirror"></div>
+    <div class="a-pillar left"></div>
+    <div class="a-pillar right"></div>
+    <div class="cockpit-dash">
+      <div class="dash-binnacle">
+        <div class="shift-lights-row" id="shiftLightsRow">
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+          <span class="shift-led"></span>
+        </div>
+        <div class="dash-sub-vents">
+          <div class="ac-vent"></div>
+          <div class="console-badge">GT APEX • CARBON COCKPIT</div>
+          <div class="ac-vent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Hood Trim (Visible in HOOD mode) -->
   <div class="dash-cowl"></div>
 
   <!-- Top HUD -->
@@ -1323,7 +1535,7 @@
 
     <div class="top-actions">
       <div class="fps-badge" id="fpsBadge">60 FPS</div>
-      <button class="pill-btn" id="camBtn" type="button">CAM: HOOD</button>
+      <button class="pill-btn" id="camBtn" type="button">CAM: COCKPIT</button>
       <button class="pill-btn" id="soundBtn" type="button">🔊</button>
     </div>
   </div>
@@ -1591,6 +1803,7 @@
       const container = document.getElementById('game-container');
       const impactVignette = document.getElementById('impactVignette');
       const launchFlash = document.getElementById('launchFlash');
+      const shiftLeds = Array.from(document.querySelectorAll('#shiftLightsRow .shift-led'));
       const lapVal = document.getElementById('lapVal');
       const timeVal = document.getElementById('timeVal');
       const lapTimeVal = document.getElementById('lapTimeVal');
@@ -1722,7 +1935,6 @@
         bestTimeEnd.textContent = formatTime(bestTotalMs);
       }
 
-      // Deterministic Seeded PRNG
       let rngState = 123456789;
       function seedRng(seed) {
         rngState = (seed >>> 0) || 123456789;
@@ -1732,6 +1944,23 @@
         t = Math.imul(t ^ (t >>> 15), t | 1);
         t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      }
+
+      // Update Cockpit Shift-Light LEDs
+      function updateShiftLights(rpmPct, nowMs) {
+        const lit = Math.floor((rpmPct / 100) * 10);
+        const flashRed = rpmPct >= 92 && Math.floor(nowMs / 75) % 2 === 0;
+        for (let i = 0; i < shiftLeds.length; i++) {
+          const led = shiftLeds[i];
+          led.classList.remove('on-green', 'on-yellow', 'on-red');
+          if (flashRed) {
+            led.classList.add('on-red');
+          } else if (i < lit) {
+            if (i < 4) led.classList.add('on-green');
+            else if (i < 7) led.classList.add('on-yellow');
+            else led.classList.add('on-red');
+          }
+        }
       }
 
       // ==========================================
@@ -1941,12 +2170,16 @@
       renderer.shadowMap.enabled = false;
       container.appendChild(renderer.domElement);
 
-      const hemiLight = new THREE.HemisphereLight(0xffd2a6, 0x26324d, 0.95);
+      const hemiLight = new THREE.HemisphereLight(0xffd2a6, 0x26324d, 0.98);
       scene.add(hemiLight);
 
-      const sunLight = new THREE.DirectionalLight(0xffb870, 1.25);
+      const sunLight = new THREE.DirectionalLight(0xffb870, 1.3);
       sunLight.position.set(32, 48, -60);
       scene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.45);
+      rimLight.position.set(-28, 22, 40);
+      scene.add(rimLight);
 
       const sunGeo = new THREE.CircleGeometry(14, 24);
       const sunMat = new THREE.MeshBasicMaterial({ color: 0xffc078, fog: false });
@@ -2157,105 +2390,248 @@
       }
 
       // ==========================================
-      // GT3 Car Builder + Exhaust Flames + Floating Nameplate
+      // HIGH-DETAIL 3D GT CAR BUILDER (HERO, FRIEND & TRAFFIC)
       // ==========================================
       const sharedGeo = {
-        chassis: new THREE.BoxGeometry(1.72, 0.48, 3.85),
-        nose: new THREE.BoxGeometry(1.64, 0.30, 0.95),
-        cabin: new THREE.BoxGeometry(1.36, 0.44, 1.75),
-        wingBlade: new THREE.BoxGeometry(1.76, 0.08, 0.34),
-        wingStrut: new THREE.BoxGeometry(0.08, 0.34, 0.22),
-        wheel: new THREE.CylinderGeometry(0.35, 0.35, 0.28, 12),
-        light: new THREE.BoxGeometry(0.36, 0.12, 0.08),
-        shadow: new THREE.PlaneGeometry(2.15, 4.2),
+        lowerBody: new THREE.BoxGeometry(1.82, 0.36, 4.15),
+        upperBody: new THREE.BoxGeometry(1.74, 0.24, 3.65),
+        noseSlope: new THREE.BoxGeometry(1.68, 0.22, 1.05),
+        frontSplitter: new THREE.BoxGeometry(1.90, 0.06, 0.42),
+        frontGrille: new THREE.BoxGeometry(1.25, 0.18, 0.08),
+        sideSkirt: new THREE.BoxGeometry(0.10, 0.14, 2.55),
+        rearDiffuser: new THREE.BoxGeometry(1.56, 0.20, 0.26),
+        cabinRoof: new THREE.BoxGeometry(1.30, 0.38, 1.38),
+        windshield: new THREE.BoxGeometry(1.26, 0.05, 0.78),
+        rearGlass: new THREE.BoxGeometry(1.24, 0.05, 0.85),
+        roofScoop: new THREE.BoxGeometry(0.32, 0.11, 0.52),
+        mirrorArm: new THREE.BoxGeometry(0.24, 0.06, 0.08),
+        mirrorCap: new THREE.BoxGeometry(0.18, 0.11, 0.14),
+        wingBlade: new THREE.BoxGeometry(1.86, 0.07, 0.36),
+        wingEndplate: new THREE.BoxGeometry(0.04, 0.26, 0.42),
+        wingStrut: new THREE.BoxGeometry(0.07, 0.34, 0.20),
+        lipSpoiler: new THREE.BoxGeometry(1.68, 0.10, 0.22),
+        wheelTire: new THREE.CylinderGeometry(0.36, 0.36, 0.30, 14),
+        wheelRim: new THREE.CylinderGeometry(0.24, 0.24, 0.315, 10),
+        wheelHub: new THREE.CylinderGeometry(0.08, 0.08, 0.33, 8),
+        caliper: new THREE.BoxGeometry(0.12, 0.16, 0.20),
+        headlight: new THREE.BoxGeometry(0.38, 0.11, 0.10),
+        drl: new THREE.BoxGeometry(0.42, 0.035, 0.08),
+        tailBar: new THREE.BoxGeometry(1.58, 0.07, 0.07),
+        tailSide: new THREE.BoxGeometry(0.38, 0.12, 0.09),
+        plate: new THREE.BoxGeometry(0.46, 0.13, 0.04),
+        exhaust: new THREE.CylinderGeometry(0.065, 0.065, 0.22, 8),
+        shadow: new THREE.PlaneGeometry(2.25, 4.45),
         flame: new THREE.ConeGeometry(0.14, 0.95, 8)
       };
-      sharedGeo.wheel.rotateZ(Math.PI / 2);
+      sharedGeo.wheelTire.rotateZ(Math.PI / 2);
+      sharedGeo.wheelRim.rotateZ(Math.PI / 2);
+      sharedGeo.wheelHub.rotateZ(Math.PI / 2);
+      sharedGeo.exhaust.rotateX(Math.PI / 2);
       sharedGeo.flame.rotateX(Math.PI / 2);
 
-      const wheelMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
-      const glassMat = new THREE.MeshPhongMaterial({ color: 0x0f172a, shininess: 90 });
+      const tireMat = new THREE.MeshLambertMaterial({ color: 0x11141c });
+      const rimSilverMat = new THREE.MeshPhongMaterial({ color: 0xcbd5e1, shininess: 95 });
+      const rimGoldMat = new THREE.MeshPhongMaterial({ color: 0xf59e0b, shininess: 95 });
+      const caliperRedMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const glassMat = new THREE.MeshPhongMaterial({ color: 0x0c1322, shininess: 120, specular: 0x94a3b8 });
       const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
-      const tailMat = new THREE.MeshBasicMaterial({ color: 0xff1e42 });
-      const brakeTailMat = new THREE.MeshBasicMaterial({ color: 0xff4d6d });
-      const carbonMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+      const drlMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+      const brakeTailMat = new THREE.MeshBasicMaterial({ color: 0xff3b5c });
+      const carbonMat = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 50 });
+      const darkTrimMat = new THREE.MeshLambertMaterial({ color: 0x0b0f19 });
+      const chromeMat = new THREE.MeshPhongMaterial({ color: 0x94a3b8, shininess: 110 });
+      const plateMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
       const stripeMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
-      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42 });
+      const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.44 });
       const flameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
 
-      function createGTCar(bodyHex, isHero) {
+      function createGTCar(bodyHex, isHero, styleType) {
+        const style = styleType || 'gt3';
         const group = new THREE.Group();
-        const bodyMat = new THREE.MeshPhongMaterial({ color: bodyHex, shininess: 88, specular: 0x666666 });
+        const bodyMat = new THREE.MeshPhongMaterial({
+          color: bodyHex,
+          shininess: 105,
+          specular: 0x888888
+        });
 
+        // Ground contact shadow
         const shadow = new THREE.Mesh(sharedGeo.shadow, shadowMat);
         shadow.rotation.x = -Math.PI / 2;
         shadow.position.y = 0.03;
         group.add(shadow);
 
-        const chassis = new THREE.Mesh(sharedGeo.chassis, bodyMat);
-        chassis.position.set(0, 0.52, 0);
-        group.add(chassis);
+        // Layered sculpted body
+        const lowerBody = new THREE.Mesh(sharedGeo.lowerBody, bodyMat);
+        lowerBody.position.set(0, 0.42, 0.02);
+        group.add(lowerBody);
 
-        const nose = new THREE.Mesh(sharedGeo.nose, bodyMat);
-        nose.position.set(0, 0.42, -1.75);
+        const upperBody = new THREE.Mesh(sharedGeo.upperBody, bodyMat);
+        upperBody.position.set(0, 0.66, 0.08);
+        group.add(upperBody);
+
+        // Sloped aerodynamic hood / nose
+        const nose = new THREE.Mesh(sharedGeo.noseSlope, bodyMat);
+        nose.position.set(0, 0.54, -1.68);
+        nose.rotation.x = 0.14;
         group.add(nose);
 
+        // Front carbon splitter & intake grille
+        const splitter = new THREE.Mesh(sharedGeo.frontSplitter, carbonMat);
+        splitter.position.set(0, 0.21, -2.02);
+        group.add(splitter);
+
+        const grille = new THREE.Mesh(sharedGeo.frontGrille, darkTrimMat);
+        grille.position.set(0, 0.34, -2.09);
+        group.add(grille);
+
+        // Side skirts (left & right)
+        [-0.92, 0.92].forEach(sx => {
+          const skirt = new THREE.Mesh(sharedGeo.sideSkirt, carbonMat);
+          skirt.position.set(sx, 0.24, 0.0);
+          group.add(skirt);
+        });
+
+        // Rear diffuser & Dual metallic exhaust tips
+        const diffuser = new THREE.Mesh(sharedGeo.rearDiffuser, darkTrimMat);
+        diffuser.position.set(0, 0.26, 2.06);
+        group.add(diffuser);
+
+        const exhaustOffsets = style === 'super' ? [-0.52, -0.34, 0.34, 0.52] : [-0.46, 0.46];
+        exhaustOffsets.forEach(ex => {
+          const pipe = new THREE.Mesh(sharedGeo.exhaust, chromeMat);
+          pipe.position.set(ex, 0.28, 2.16);
+          group.add(pipe);
+        });
+
+        // License / Race number plate on rear
+        const rearPlate = new THREE.Mesh(sharedGeo.plate, plateMat);
+        rearPlate.position.set(0, 0.44, 2.11);
+        group.add(rearPlate);
+
+        // Sculpted Cabin + Sloped Windshield + Rear Fastback Glass
+        const cabin = new THREE.Mesh(sharedGeo.cabinRoof, bodyMat);
+        cabin.position.set(0, 0.94, 0.05);
+        group.add(cabin);
+
+        // Side window dark band
+        const sideGlass = new THREE.Mesh(new THREE.BoxGeometry(1.33, 0.28, 1.32), glassMat);
+        sideGlass.position.set(0, 0.93, 0.05);
+        group.add(sideGlass);
+
+        const windshield = new THREE.Mesh(sharedGeo.windshield, glassMat);
+        windshield.position.set(0, 0.92, -0.82);
+        windshield.rotation.x = 0.56;
+        group.add(windshield);
+
+        const rearGlass = new THREE.Mesh(sharedGeo.rearGlass, glassMat);
+        rearGlass.position.set(0, 0.91, 1.02);
+        rearGlass.rotation.x = -0.46;
+        group.add(rearGlass);
+
+        // Side Mirrors (visible in Cockpit / Hood & on all traffic cars)
+        [-0.92, 0.92].forEach(side => {
+          const arm = new THREE.Mesh(sharedGeo.mirrorArm, carbonMat);
+          arm.position.set(side * 0.9, 0.80, -0.68);
+          const cap = new THREE.Mesh(sharedGeo.mirrorCap, isHero ? carbonMat : bodyMat);
+          cap.position.set(side * 1.02, 0.82, -0.66);
+          group.add(arm, cap);
+        });
+
+        // Roof air scoop for GT3 & Supercars
+        if (style === 'gt3' || style === 'super') {
+          const scoop = new THREE.Mesh(sharedGeo.roofScoop, carbonMat);
+          scoop.position.set(0, 1.15, -0.15);
+          group.add(scoop);
+        }
+
+        // Racing stripes & hood vent (Hero or GT3 cars)
         const flames = [];
-        if (isHero) {
-          const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.46), carbonMat);
-          hoodVent.position.set(0, 0.77, -1.32);
+        if (isHero || style === 'gt3') {
+          const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.50), carbonMat);
+          hoodVent.position.set(0, 0.72, -1.32);
+          hoodVent.rotation.x = 0.14;
           group.add(hoodVent);
 
           [-0.22, 0.22].forEach(sx => {
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.02, 1.35), stripeMat);
-            stripe.position.set(sx, 0.765, -1.45);
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.02, 1.25), stripeMat);
+            stripe.position.set(sx, 0.70, -1.48);
+            stripe.rotation.x = 0.14;
             group.add(stripe);
           });
+        }
 
-          // Dual Exhaust Nitro / Launch Flames
-          [-0.42, 0.42].forEach(ex => {
+        if (isHero) {
+          [-0.46, 0.46].forEach(ex => {
             const fl = new THREE.Mesh(sharedGeo.flame, flameMat.clone());
-            fl.position.set(ex, 0.36, 2.38);
+            fl.position.set(ex, 0.30, 2.55);
             fl.visible = false;
             group.add(fl);
             flames.push(fl);
           });
         }
 
-        const cabin = new THREE.Mesh(sharedGeo.cabin, glassMat);
-        cabin.position.set(0, 0.92, -0.1);
-        group.add(cabin);
+        // Rear Spoiler / GT Wing depending on style
+        if (style === 'sport') {
+          const lip = new THREE.Mesh(sharedGeo.lipSpoiler, carbonMat);
+          lip.position.set(0, 0.84, 1.88);
+          group.add(lip);
+        } else {
+          const wing = new THREE.Mesh(sharedGeo.wingBlade, (isHero || style === 'super') ? carbonMat : bodyMat);
+          wing.position.set(0, 1.12, 1.86);
+          const s1 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat);
+          s1.position.set(-0.52, 0.94, 1.86);
+          const s2 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat);
+          s2.position.set(0.52, 0.94, 1.86);
+          const epL = new THREE.Mesh(sharedGeo.wingEndplate, bodyMat);
+          epL.position.set(-0.93, 1.10, 1.86);
+          const epR = new THREE.Mesh(sharedGeo.wingEndplate, bodyMat);
+          epR.position.set(0.93, 1.10, 1.86);
+          group.add(wing, s1, s2, epL, epR);
+        }
 
-        const wing = new THREE.Mesh(sharedGeo.wingBlade, isHero ? carbonMat : bodyMat);
-        wing.position.set(0, 1.02, 1.72);
-        const s1 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat);
-        s1.position.set(-0.52, 0.84, 1.72);
-        const s2 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat);
-        s2.position.set(0.52, 0.84, 1.72);
-        group.add(wing, s1, s2);
-
+        // Headlights + DRL + Full-Width LED Taillight Bar
         const tailLights = [];
-        [-0.58, 0.58].forEach(lx => {
-          const hl = new THREE.Mesh(sharedGeo.light, headMat);
-          hl.position.set(lx, 0.52, -2.21);
-          const tl = new THREE.Mesh(sharedGeo.light, tailMat);
-          tl.position.set(lx, 0.58, 1.94);
-          group.add(hl, tl);
+        const centerTailBar = new THREE.Mesh(sharedGeo.tailBar, tailMat);
+        centerTailBar.position.set(0, 0.64, 2.11);
+        group.add(centerTailBar);
+        tailLights.push(centerTailBar);
+
+        [-0.62, 0.62].forEach(lx => {
+          const hl = new THREE.Mesh(sharedGeo.headlight, headMat);
+          hl.position.set(lx, 0.52, -2.14);
+          const drl = new THREE.Mesh(sharedGeo.drl, drlMat);
+          drl.position.set(lx, 0.44, -2.15);
+          const tl = new THREE.Mesh(sharedGeo.tailSide, tailMat);
+          tl.position.set(lx, 0.64, 2.12);
+          group.add(hl, drl, tl);
           tailLights.push(tl);
         });
 
+        // Detailed Wheels (Tire + Alloy Rim + Brake Caliper)
         const wheels = [];
         const wheelPos = [
-          [-0.86, 0.35, -1.25],
-          [0.86, 0.35, -1.25],
-          [-0.86, 0.35, 1.25],
-          [0.86, 0.35, 1.25]
+          [-0.90, 0.36, -1.32],
+          [0.90, 0.36, -1.32],
+          [-0.90, 0.36, 1.32],
+          [0.90, 0.36, 1.32]
         ];
+        const useRimMat = (isHero || style === 'super') ? rimGoldMat : rimSilverMat;
         wheelPos.forEach(p => {
-          const w = new THREE.Mesh(sharedGeo.wheel, wheelMat);
-          w.position.set(p[0], p[1], p[2]);
-          group.add(w);
-          wheels.push(w);
+          const wGroup = new THREE.Group();
+          wGroup.position.set(p[0], p[1], p[2]);
+
+          const tire = new THREE.Mesh(sharedGeo.wheelTire, tireMat);
+          const rim = new THREE.Mesh(sharedGeo.wheelRim, useRimMat);
+          const hub = new THREE.Mesh(sharedGeo.wheelHub, darkTrimMat);
+          wGroup.add(tire, rim, hub);
+          group.add(wGroup);
+          wheels.push(wGroup);
+
+          // Red brake caliper mounted behind the wheel
+          const cal = new THREE.Mesh(sharedGeo.caliper, caliperRedMat);
+          cal.position.set(p[0] * 0.88, p[1] + 0.04, p[2] + (p[2] < 0 ? 0.14 : -0.14));
+          group.add(cal);
         });
 
         group.userData.wheels = wheels;
@@ -2264,12 +2640,12 @@
         return group;
       }
 
-      const playerCar = createGTCar(0xe11d48, true);
+      const playerCar = createGTCar(0xe11d48, true, 'gt3');
       playerCar.position.set(LANE_CENTERS[1], 0, 0);
       scene.add(playerCar);
 
       // Live Friend 3D Car
-      const friendCar = createGTCar(0x00d2ff, true);
+      const friendCar = createGTCar(0x00d2ff, true, 'gt3');
       friendCar.visible = false;
       scene.add(friendCar);
 
@@ -2281,7 +2657,7 @@
         new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false })
       );
       labelSprite.scale.set(3.2, 0.8, 1);
-      labelSprite.position.set(0, 2.05, 0);
+      labelSprite.position.set(0, 2.15, 0);
       friendCar.add(labelSprite);
 
       function updateFriendNameSprite(name) {
@@ -2305,11 +2681,21 @@
       }
       updateFriendNameSprite('Friend');
 
+      // Diverse Traffic Cars (GT3, Sport Coupe, Supercar)
       const ENEMY_POOL_SIZE = 7;
-      const enemyColors = [0x2563eb, 0xf59e0b, 0x10b981, 0xe2e8f0, 0x8b5cf6, 0x06b6d4, 0xf97316];
+      const enemySpecs = [
+        { color: 0x2563eb, style: 'gt3' },
+        { color: 0xf59e0b, style: 'super' },
+        { color: 0x10b981, style: 'sport' },
+        { color: 0xe2e8f0, style: 'gt3' },
+        { color: 0x8b5cf6, style: 'super' },
+        { color: 0x06b6d4, style: 'sport' },
+        { color: 0xf97316, style: 'gt3' }
+      ];
       const enemies = [];
       for (let i = 0; i < ENEMY_POOL_SIZE; i++) {
-        const mesh = createGTCar(enemyColors[i % enemyColors.length], false);
+        const spec = enemySpecs[i % enemySpecs.length];
+        const mesh = createGTCar(spec.color, false, spec.style);
         mesh.visible = false;
         scene.add(mesh);
         enemies.push({
@@ -2591,7 +2977,7 @@
       });
 
       // ==========================================
-      // Game State & Pre-Race Intro Variables
+      // Game State & Camera Modes
       // ==========================================
       const COUNTDOWN_TOTAL = 3.2;
       let gameState = 'start';
@@ -2672,13 +3058,14 @@
         setCls(dmgRight, dmgZones.right);
       }
 
-      const CAM_MODES = ['CHASE', 'HOOD', 'FAR'];
-      let camIndex = 1;
+      const CAM_MODES = ['COCKPIT', 'HOOD', 'CHASE', 'FAR'];
+      let camIndex = 0;
 
       function applyCameraModeUI() {
         const mode = CAM_MODES[camIndex];
         camBtn.textContent = 'CAM: ' + mode;
-        document.body.classList.toggle('hood-mode', mode === 'HOOD');
+        document.body.classList.toggle('cockpit-mode', mode === 'COCKPIT' && gameState === 'racing');
+        document.body.classList.toggle('hood-mode', mode === 'HOOD' && gameState === 'racing');
       }
       applyCameraModeUI();
 
@@ -2916,7 +3303,6 @@
           s.mesh.visible = false;
         });
 
-        // Show Start/Finish Gantry just ahead on the grid!
         finishGantry.visible = true;
         finishGantry.position.z = -12;
 
@@ -2930,21 +3316,23 @@
         speedVal.textContent = '0';
         rpmFill.style.width = '14%';
         boostFill.style.width = '100%';
+        updateShiftLights(14, performance.now());
 
         startOverlay.classList.add('hidden');
         finishOverlay.classList.add('hidden');
         startOverlay.style.display = 'none';
         finishOverlay.style.display = 'none';
 
-        // Trigger Cinematic Pre-Race Intro & Starting Lights for BOTH Solo and 1v1!
         gameState = 'countdown';
         countdownLeft = COUNTDOWN_TOTAL;
         lastCountdownStage = -1;
+        applyCameraModeUI();
         startLights.classList.add('show');
       }
 
       function finishRace() {
         gameState = 'finish';
+        applyCameraModeUI();
         resetStartLightsUI();
         playTone(523.25, 0.14, 'triangle', 0.12, 659.25);
         setTimeout(function () { playTone(659.25, 0.16, 'triangle', 0.12, 783.99); }, 140);
@@ -3027,6 +3415,7 @@
 
       backLobbyBtn.addEventListener('click', function () {
         gameState = 'start';
+        applyCameraModeUI();
         resetStartLightsUI();
         finishOverlay.classList.add('hidden');
         finishOverlay.style.display = 'none';
@@ -3098,7 +3487,6 @@
         if (gameState === 'countdown') {
           countdownLeft -= dt;
 
-          // Determine Starting Light Stage
           let stage = 0;
           if (countdownLeft > 2.2) stage = 3;
           else if (countdownLeft > 1.2) stage = 2;
@@ -3118,7 +3506,6 @@
             playTone(stage === 1 ? 520 : 440, 0.16, 'triangle', 0.13);
           }
 
-          // Interactive Grid Launch Revving
           const wantGasGrid = keys['ArrowUp'] || keys['KeyW'] || pedalState.gas || keys['Space'] || pedalState.boost;
           gasBtn.classList.toggle('active', wantGasGrid);
 
@@ -3127,7 +3514,7 @@
             startTip.textContent = launchRpm >= 60 ? '⚡ พร้อมพุ่ง! PERFECT LAUNCH READY!' : '🔥 กำลังเบิ้ลเครื่อง...';
             startTip.classList.add('revving');
             if (Math.random() < 0.45) {
-              spawnSparks(playerX + (Math.random() > 0.5 ? 0.42 : -0.42), 0.36, 2.2, 2, (Math.random() - 0.5) * 1.4);
+              spawnSparks(playerX + (Math.random() > 0.5 ? 0.46 : -0.46), 0.30, 2.3, 2, (Math.random() - 0.5) * 1.4);
             }
           } else {
             launchRpm = Math.max(14, launchRpm - 95 * dt);
@@ -3136,9 +3523,9 @@
           }
 
           rpmFill.style.width = launchRpm.toFixed(0) + '%';
+          updateShiftLights(launchRpm, now);
           updateExhaustFlames(wantGasGrid && launchRpm > 40, launchRpm / 100, now);
 
-          // Subtle engine rev vibration on grid
           const revVib = wantGasGrid ? (Math.random() - 0.5) * 0.025 : 0;
           playerCar.position.set(playerX + revVib, wantGasGrid ? Math.abs(revVib) * 0.6 : 0, 0);
           playerCar.rotation.x = wantGasGrid ? 0.016 : 0;
@@ -3151,9 +3538,9 @@
             } catch (e) {}
           }
 
-          // GO!! Trigger
           if (countdownLeft <= 0) {
             gameState = 'racing';
+            applyCameraModeUI();
             for (let b = 0; b < 5; b++) {
               lightBulbs[b].classList.remove('red');
               lightBulbs[b].classList.add('green');
@@ -3169,8 +3556,8 @@
               shakeIntensity = 0.45;
               startTip.textContent = '⚡ PERFECT LAUNCH! ออกตัวพุ่งแรง!';
               startTip.classList.add('revving');
-              spawnSparks(playerX - 0.42, 0.36, 2.2, 12, -1.5);
-              spawnSparks(playerX + 0.42, 0.36, 2.2, 12, 1.5);
+              spawnSparks(playerX - 0.46, 0.30, 2.3, 12, -1.5);
+              spawnSparks(playerX + 0.46, 0.30, 2.3, 12, 1.5);
               playLaunchBoostSfx();
               playTone(880, 0.3, 'triangle', 0.16, 1200);
             } else {
@@ -3178,7 +3565,6 @@
               playTone(880, 0.26, 'triangle', 0.15, 1080);
             }
 
-            // Green flash pulse
             launchFlash.style.opacity = '0.75';
             setTimeout(function () { launchFlash.style.opacity = '0'; }, 240);
 
@@ -3436,7 +3822,6 @@
             }
           }
 
-          // Start/Finish Gantry placement (also fades behind right after starting line)
           const nextLapDist = currentLap * LAP_LENGTH;
           const distToLine = nextLapDist - distanceM;
           if (distanceM < 30) {
@@ -3513,6 +3898,12 @@
             const eSpin = (e.speedKmh / 3.6) * dt * 2.4;
             for (let w = 0; w < e.mesh.userData.wheels.length; w++) {
               e.mesh.userData.wheels[w].rotation.x -= eSpin;
+            }
+
+            // Enemy brake light flashes briefly when hit
+            const eTailMat = e.hitCooldown > 0.25 ? brakeTailMat : tailMat;
+            for (let t = 0; t < e.mesh.userData.tailLights.length; t++) {
+              e.mesh.userData.tailLights[t].material = eTailMat;
             }
 
             const dx = playerCar.position.x - e.x;
@@ -3612,6 +4003,7 @@
           gearVal.textContent = gear;
           speedVal.textContent = String(clampedSpd);
           rpmFill.style.width = rpmPct.toFixed(0) + '%';
+          updateShiftLights(rpmPct, now);
           boostFill.style.width = boostEnergy.toFixed(0) + '%';
 
           timeVal.textContent = formatTime(raceTimeMs);
@@ -3630,7 +4022,6 @@
             } catch (e) {}
           }
         } else if (gameState !== 'countdown') {
-          // Idle lobby cruise animation
           asphaltTex.offset.y += dt * 1.6;
           curbTex.offset.y += dt * 4.8;
           for (let i = 0; i < props.length; i++) {
@@ -3649,7 +4040,7 @@
         }
 
         // ==========================================
-        // CAMERA SYSTEM (Lobby Showcase / Intro Sweep / Racing)
+        // CAMERA SYSTEM (Showroom / Intro Sweep / Cockpit / Hood / Chase / Far)
         // ==========================================
         smoothCamX += (playerCar.position.x - smoothCamX) * (1 - Math.exp(-8 * dt));
         const mode = CAM_MODES[camIndex];
@@ -3661,10 +4052,17 @@
         let targetLookY = 1.0;
         let targetLookZ = -18;
 
-        if (mode === 'HOOD') {
+        if (mode === 'COCKPIT') {
           targetCamX = playerCar.position.x;
-          targetCamY = 1.26 + playerPitch * 1.2;
-          targetCamZ = -0.55 - camImpactZ * 0.35;
+          targetCamY = 1.18 + playerPitch * 1.1;
+          targetCamZ = -0.35 - camImpactZ * 0.3;
+          targetLookX = playerCar.position.x;
+          targetLookY = 0.96 + playerPitch * 3.2;
+          targetLookZ = -38;
+        } else if (mode === 'HOOD') {
+          targetCamX = playerCar.position.x;
+          targetCamY = 1.28 + playerPitch * 1.2;
+          targetCamZ = -0.68 - camImpactZ * 0.35;
           targetLookX = playerCar.position.x;
           targetLookY = 0.98 + playerPitch * 3.5;
           targetLookZ = -38;
@@ -3678,7 +4076,6 @@
         }
 
         if (gameState === 'start') {
-          // Smooth Showroom Orbit around Hero Car while on Start Screen
           const orbitT = now * 0.00045;
           camera.position.set(
             playerCar.position.x + Math.sin(orbitT) * 5.2,
@@ -3687,25 +4084,25 @@
           );
           camera.lookAt(playerCar.position.x, 0.85, -1.5);
         } else if (gameState === 'countdown') {
-          // GT7 Dramatic Pre-Race Camera Sweep from front-quarter into active driving view
           const rawP = THREE.MathUtils.clamp(1 - (countdownLeft / COUNTDOWN_TOTAL), 0, 1);
           const easeP = 1 - Math.pow(1 - rawP, 3);
 
           const startAngle = Math.PI * 0.22;
           const endAngle = Math.PI;
           const angle = THREE.MathUtils.lerp(startAngle, endAngle, easeP);
-          const radius = THREE.MathUtils.lerp(5.8, mode === 'HOOD' ? 0.6 : (mode === 'FAR' ? 9.4 : 6.8), easeP);
+          const endRadius = (mode === 'COCKPIT' || mode === 'HOOD') ? 0.6 : (mode === 'FAR' ? 9.4 : 6.8);
+          const radius = THREE.MathUtils.lerp(5.8, endRadius, easeP);
 
           const sweepX = playerCar.position.x + Math.sin(angle) * radius;
           const sweepZ = -Math.cos(angle) * radius;
           const sweepY = THREE.MathUtils.lerp(1.45, targetCamY, easeP);
 
           const blendFinal = THREE.MathUtils.smoothstep(rawP, 0.65, 1.0);
-          const finalCamX = THREE.MathUtils.lerp(sweepX, targetCamX, blendFinal);
-          const finalCamY = THREE.MathUtils.lerp(sweepY, targetCamY, blendFinal);
-          const finalCamZ = THREE.MathUtils.lerp(sweepZ, targetCamZ, blendFinal);
-
-          camera.position.set(finalCamX, finalCamY, finalCamZ);
+          camera.position.set(
+            THREE.MathUtils.lerp(sweepX, targetCamX, blendFinal),
+            THREE.MathUtils.lerp(sweepY, targetCamY, blendFinal),
+            THREE.MathUtils.lerp(sweepZ, targetCamZ, blendFinal)
+          );
           camera.lookAt(
             THREE.MathUtils.lerp(playerCar.position.x, targetLookX, blendFinal),
             THREE.MathUtils.lerp(0.85, targetLookY, blendFinal),
