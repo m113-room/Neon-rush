@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GT APEX 3D — Realistic Crash & 1v1 Racing</title>
+  <title>GT APEX 3D — Realistic Crash & Denting</title>
   <style>
     * {
       box-sizing: border-box;
@@ -1392,9 +1392,9 @@
   <!-- Start / Lobby Overlay -->
   <div class="overlay" id="startOverlay">
     <div class="panel">
-      <div class="brand-tag">GT APEX • REALISTIC CRASH PHYSICS</div>
+      <div class="brand-tag">GT APEX • REAL-TIME MESH DENTING</div>
       <div class="panel-title">GT APEX 3D</div>
-      <div class="panel-sub">แข่งสนามทางด่วน 3 รอบ (3.6 กม.) — ระบบชนฟิสิกส์เต็มรูปแบบ & ดวล 1v1</div>
+      <div class="panel-sub">แข่งสนามทางด่วน 3 รอบ (3.6 กม.) — ชนแล้วยุบ บุบจริงทุกมุม & ดวล 1v1</div>
 
       <div class="mode-tabs">
         <button class="mode-tab active" id="tabSolo" type="button">🏎️ เล่นคนเดียว</button>
@@ -1673,7 +1673,7 @@
       }
 
       // ==========================================
-      // Synthesized Audio (Engine + Heavy Crash + Glass + Tire Screech)
+      // Synthesized Audio
       // ==========================================
       let soundOn = true;
       let audioCtx = null;
@@ -1762,7 +1762,6 @@
           const now = audioCtx.currentTime;
           const power = Math.min(1.15, Math.max(0.35, severity));
 
-          // 1. Sub-bass body slam
           const thudOsc = audioCtx.createOscillator();
           const thudGain = audioCtx.createGain();
           thudOsc.type = 'sine';
@@ -1775,7 +1774,6 @@
           thudOsc.start(now);
           thudOsc.stop(now + 0.32);
 
-          // 2. Metallic crunch noise burst
           if (noiseBuffer) {
             const crunchSrc = audioCtx.createBufferSource();
             crunchSrc.buffer = noiseBuffer;
@@ -1792,7 +1790,6 @@
             crunchSrc.start(now);
             crunchSrc.stop(now + 0.29);
 
-            // 3. High-frequency glass shatter / debris scatter on heavy crashes
             if (withGlass) {
               const glassSrc = audioCtx.createBufferSource();
               glassSrc.buffer = noiseBuffer;
@@ -1810,7 +1807,6 @@
             }
           }
 
-          // 4. Tire screech
           const tireOsc = audioCtx.createOscillator();
           const tireGain = audioCtx.createGain();
           const tireFilter = audioCtx.createBiquadFilter();
@@ -1875,7 +1871,6 @@
       const ROAD_W = LANE_COUNT * LANE_W;
       const LANE_CENTERS = [-LANE_W * 1.5, -LANE_W * 0.5, LANE_W * 0.5, LANE_W * 1.5];
       const MAX_PLAYER_X = (ROAD_W / 2) - 1.02;
-
       const HITBOX = { halfW: 0.80, halfL: 1.82 };
 
       const scene = new THREE.Scene();
@@ -2043,7 +2038,6 @@
       // ==========================================
       // CRASH VFX POOLS: SPARKS + 3D DEBRIS + SMOKE + SKID MARKS
       // ==========================================
-      // 1. Metallic Sparks
       const sparks = [];
       const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.45);
       const sparkMats = [
@@ -2073,7 +2067,6 @@
         }
       }
 
-      // 2. 3D Flying Car Debris (Carbon, Bumper & Paint Shards)
       const debrisPool = [];
       const debrisGeos = [
         new THREE.BoxGeometry(0.28, 0.07, 0.42),
@@ -2107,7 +2100,6 @@
         }
       }
 
-      // 3. Engine Damage & Tire Drift Smoke Pool
       const smokePool = [];
       const smokeGeo = new THREE.DodecahedronGeometry(0.32, 0);
       for (let i = 0; i < 36; i++) {
@@ -2135,7 +2127,6 @@
         }
       }
 
-      // 4. Asphalt Tire Skid Marks Pool
       const skidPool = [];
       let skidCursor = 0;
       const skidGeo = new THREE.PlaneGeometry(0.28, 2.2);
@@ -2159,13 +2150,9 @@
       }
 
       // ==========================================
-      // HIGH-DETAIL 3D GT CAR BUILDER
+      // REAL-TIME 3D VERTEX DENTING / DEFORMATION SYSTEM
       // ==========================================
       const sharedGeo = {
-        lowerBody: new THREE.BoxGeometry(1.82, 0.36, 4.15),
-        upperBody: new THREE.BoxGeometry(1.74, 0.24, 3.65),
-        noseSlope: new THREE.BoxGeometry(1.68, 0.22, 1.05),
-        frontSplitter: new THREE.BoxGeometry(1.90, 0.06, 0.42),
         frontGrille: new THREE.BoxGeometry(1.25, 0.18, 0.08),
         sideSkirt: new THREE.BoxGeometry(0.10, 0.14, 2.55),
         rearDiffuser: new THREE.BoxGeometry(1.56, 0.20, 0.26),
@@ -2216,28 +2203,138 @@
       const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.44 });
       const flameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
 
+      // Apply localized mesh denting (crushing vertices inward with realistic crinkle)
+      function deformCarMesh(carGroup, localHitX, localHitY, localHitZ, strength) {
+        const meshes = carGroup.userData.deformMeshes;
+        if (!meshes || !meshes.length) return;
+
+        const radius = 1.15 + strength * 0.55;
+        const maxPush = Math.min(0.42, 0.14 + strength * 0.24);
+        const maxTotalDisp = 0.52;
+
+        for (let m = 0; m < meshes.length; m++) {
+          const mesh = meshes[m];
+          const pos = mesh.geometry.attributes.position;
+          const orig = mesh.userData.origPos;
+          const arr = pos.array;
+          const mx = mesh.position.x;
+          const my = mesh.position.y;
+          const mz = mesh.position.z;
+          let changed = false;
+
+          for (let i = 0; i < arr.length; i += 3) {
+            // Vertex position in car local space
+            const vx = arr[i] + mx;
+            const vy = arr[i + 1] + my;
+            const vz = arr[i + 2] + mz;
+
+            const dx = vx - localHitX;
+            const dy = vy - localHitY;
+            const dz = vz - localHitZ;
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+            if (dist < radius) {
+              const falloff = Math.pow(1 - (dist / radius), 1.6);
+              const push = maxPush * falloff;
+              // Push inward toward car core (0, 0.45, 0) plus slight crinkle noise
+              const crinkleX = (Math.random() - 0.5) * 0.08 * falloff;
+              const crinkleY = (Math.random() * 0.11 - 0.02) * falloff;
+              const crinkleZ = (Math.random() - 0.5) * 0.08 * falloff;
+
+              let nx = arr[i] + (-(dx !== 0 ? Math.sign(localHitX) : 0) * Math.abs(localHitX) * 0.28 * push) - (Math.sign(vx) * 0.22 * push) + crinkleX;
+              let ny = arr[i + 1] + crinkleY;
+              let nz = arr[i + 2] + (-Math.sign(localHitZ) * (Math.abs(localHitZ) > 1.1 ? 0.85 : 0.12) * push) + crinkleZ;
+
+              // Clamp max cumulative displacement from original shape
+              const ox = orig[i], oy = orig[i + 1], oz = orig[i + 2];
+              const dOx = nx - ox, dOy = ny - oy, dOz = nz - oz;
+              const totalD = Math.sqrt(dOx * dOx + dOy * dOy + dOz * dOz);
+              if (totalD > maxTotalDisp) {
+                const scale = maxTotalDisp / totalD;
+                nx = ox + dOx * scale;
+                ny = oy + dOy * scale;
+                nz = oz + dOz * scale;
+              }
+
+              arr[i] = nx;
+              arr[i + 1] = ny;
+              arr[i + 2] = nz;
+              changed = true;
+            }
+          }
+
+          if (changed) {
+            pos.needsUpdate = true;
+            mesh.geometry.computeVertexNormals();
+          }
+        }
+
+        // Secondary structural deformation (hood pop, tilted splitter/wing, bent mirror)
+        const ud = carGroup.userData;
+        if (localHitZ < -1.1 && ud.nose) {
+          ud.nose.rotation.x = Math.max(-0.08, ud.nose.rotation.x - 0.08 * strength);
+          if (ud.splitter) {
+            ud.splitter.rotation.z += (Math.random() > 0.5 ? 1 : -1) * 0.09 * strength;
+            ud.splitter.position.y = Math.max(0.11, ud.splitter.position.y - 0.04 * strength);
+          }
+        }
+        if (localHitZ > 1.0 && ud.wingGroup) {
+          ud.wingGroup.rotation.z += (localHitX >= 0 ? -1 : 1) * 0.12 * strength;
+          ud.wingGroup.rotation.x -= 0.05 * strength;
+        }
+        if (Math.abs(localHitX) > 0.6) {
+          if (localHitX < 0 && ud.mirrorL) {
+            ud.mirrorL.rotation.z = Math.min(0.65, ud.mirrorL.rotation.z + 0.32 * strength);
+          } else if (localHitX > 0 && ud.mirrorR) {
+            ud.mirrorR.rotation.z = Math.max(-0.65, ud.mirrorR.rotation.z - 0.32 * strength);
+          }
+        }
+      }
+
+      function resetCarDeformation(carGroup) {
+        const ud = carGroup.userData;
+        if (ud.deformMeshes) {
+          for (let i = 0; i < ud.deformMeshes.length; i++) {
+            const mesh = ud.deformMeshes[i];
+            const pos = mesh.geometry.attributes.position;
+            pos.array.set(mesh.userData.origPos);
+            pos.needsUpdate = true;
+            mesh.geometry.computeVertexNormals();
+          }
+        }
+        if (ud.nose) ud.nose.rotation.x = 0.14;
+        if (ud.splitter) { ud.splitter.rotation.set(0, 0, 0); ud.splitter.position.set(0, 0.21, -2.02); }
+        if (ud.wingGroup) { ud.wingGroup.rotation.set(0, 0, 0); }
+        if (ud.mirrorL) { ud.mirrorL.rotation.set(0, 0, 0); }
+        if (ud.mirrorR) { ud.mirrorR.rotation.set(0, 0, 0); }
+        if (ud.headLights) { ud.headLights.forEach(h => { h.material = headMat; }); }
+      }
+
       function createGTCar(bodyHex, isHero, styleType) {
         const style = styleType || 'gt3';
         const group = new THREE.Group();
         const bodyMat = new THREE.MeshPhongMaterial({ color: bodyHex, shininess: 105, specular: 0x888888 });
+        const deformMeshes = [];
+
+        function registerDeformable(geo, mat, px, py, pz, rx) {
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(px, py, pz);
+          if (rx) mesh.rotation.x = rx;
+          mesh.userData.origPos = new Float32Array(geo.attributes.position.array);
+          group.add(mesh);
+          deformMeshes.push(mesh);
+          return mesh;
+        }
 
         const shadow = new THREE.Mesh(sharedGeo.shadow, shadowMat);
         shadow.rotation.x = -Math.PI / 2;
         shadow.position.y = 0.03;
         group.add(shadow);
 
-        const lowerBody = new THREE.Mesh(sharedGeo.lowerBody, bodyMat);
-        lowerBody.position.set(0, 0.42, 0.02);
-        group.add(lowerBody);
-
-        const upperBody = new THREE.Mesh(sharedGeo.upperBody, bodyMat);
-        upperBody.position.set(0, 0.66, 0.08);
-        group.add(upperBody);
-
-        const nose = new THREE.Mesh(sharedGeo.noseSlope, bodyMat);
-        nose.position.set(0, 0.54, -1.68);
-        nose.rotation.x = 0.14;
-        group.add(nose);
+        // Subdivided body geometries (cloned per car so each car dents independently)
+        registerDeformable(new THREE.BoxGeometry(1.82, 0.36, 4.15, 4, 2, 6), bodyMat, 0, 0.42, 0.02, 0);
+        registerDeformable(new THREE.BoxGeometry(1.74, 0.24, 3.65, 4, 2, 6), bodyMat, 0, 0.66, 0.08, 0);
+        const nose = registerDeformable(new THREE.BoxGeometry(1.68, 0.22, 1.05, 4, 2, 3), bodyMat, 0, 0.54, -1.68, 0.14);
 
         const splitter = new THREE.Mesh(sharedGeo.frontSplitter, carbonMat);
         splitter.position.set(0, 0.21, -2.02);
@@ -2286,13 +2383,17 @@
         rearGlass.rotation.x = -0.46;
         group.add(rearGlass);
 
-        [-0.92, 0.92].forEach(side => {
-          const arm = new THREE.Mesh(sharedGeo.mirrorArm, carbonMat);
-          arm.position.set(side * 0.9, 0.80, -0.68);
-          const cap = new THREE.Mesh(sharedGeo.mirrorCap, isHero ? carbonMat : bodyMat);
-          cap.position.set(side * 1.02, 0.82, -0.66);
-          group.add(arm, cap);
-        });
+        const mirrorL = new THREE.Group();
+        const armL = new THREE.Mesh(sharedGeo.mirrorArm, carbonMat); armL.position.set(-0.82, 0.80, -0.68);
+        const capL = new THREE.Mesh(sharedGeo.mirrorCap, isHero ? carbonMat : bodyMat); capL.position.set(-0.94, 0.82, -0.66);
+        mirrorL.add(armL, capL);
+        group.add(mirrorL);
+
+        const mirrorR = new THREE.Group();
+        const armR = new THREE.Mesh(sharedGeo.mirrorArm, carbonMat); armR.position.set(0.82, 0.80, -0.68);
+        const capR = new THREE.Mesh(sharedGeo.mirrorCap, isHero ? carbonMat : bodyMat); capR.position.set(0.94, 0.82, -0.66);
+        mirrorR.add(armR, capR);
+        group.add(mirrorR);
 
         if (style === 'gt3' || style === 'super') {
           const scoop = new THREE.Mesh(sharedGeo.roofScoop, carbonMat);
@@ -2324,10 +2425,11 @@
           });
         }
 
+        const wingGroup = new THREE.Group();
         if (style === 'sport') {
           const lip = new THREE.Mesh(sharedGeo.lipSpoiler, carbonMat);
           lip.position.set(0, 0.84, 1.88);
-          group.add(lip);
+          wingGroup.add(lip);
         } else {
           const wing = new THREE.Mesh(sharedGeo.wingBlade, (isHero || style === 'super') ? carbonMat : bodyMat);
           wing.position.set(0, 1.12, 1.86);
@@ -2335,8 +2437,9 @@
           const s2 = new THREE.Mesh(sharedGeo.wingStrut, carbonMat); s2.position.set(0.52, 0.94, 1.86);
           const epL = new THREE.Mesh(sharedGeo.wingEndplate, bodyMat); epL.position.set(-0.93, 1.10, 1.86);
           const epR = new THREE.Mesh(sharedGeo.wingEndplate, bodyMat); epR.position.set(0.93, 1.10, 1.86);
-          group.add(wing, s1, s2, epL, epR);
+          wingGroup.add(wing, s1, s2, epL, epR);
         }
+        group.add(wingGroup);
 
         const tailLights = [];
         const headLights = [];
@@ -2381,6 +2484,11 @@
         group.userData.headLights = headLights;
         group.userData.flames = flames;
         group.userData.nose = nose;
+        group.userData.splitter = splitter;
+        group.userData.wingGroup = wingGroup;
+        group.userData.mirrorL = mirrorL;
+        group.userData.mirrorR = mirrorR;
+        group.userData.deformMeshes = deformMeshes;
         group.userData.bodyHex = bodyHex;
         return group;
       }
@@ -2420,7 +2528,7 @@
       }
       updateFriendNameSprite('Friend');
 
-      // Diverse Traffic Cars with Spin-Out & Wreck Physics
+      // Diverse Traffic Cars
       const ENEMY_POOL_SIZE = 7;
       const enemySpecs = [
         { color: 0x2563eb, style: 'gt3' },
@@ -2451,8 +2559,7 @@
           speedKmh: 120,
           baseSpeedKmh: 120,
           hitCooldown: 0,
-          spunOut: false,
-          damaged: false
+          spunOut: false
         });
       }
 
@@ -2558,6 +2665,7 @@
             camRollKick += pushX * 0.012;
             shakeTimer = 0.28; shakeIntensity = 0.78;
             flashAlpha = Math.max(flashAlpha, 0.42);
+            deformCarMesh(playerCar, pushX > 0 ? -0.9 : 0.9, 0.48, 0.0, 0.85);
             playCrashSfx(0.72, false);
             vibrateDevice([60, 30, 40]);
             applyGT7Damage(pushX > 0 ? 'left' : 'right', false);
@@ -2680,7 +2788,6 @@
         damageRepairFill.style.width = '0%';
         windshieldCrack.style.opacity = '0';
         [dmgFront, dmgLeft, dmgRight, dmgEngine].forEach(el => el.classList.remove('warn', 'crit'));
-        if (playerCar.userData.nose) playerCar.userData.nose.rotation.x = 0.14;
         if (playerCar.userData.headLights) {
           playerCar.userData.headLights.forEach(h => { h.material = headMat; });
         }
@@ -2709,7 +2816,6 @@
         setCls(dmgLeft, dmgZones.left);
         setCls(dmgRight, dmgZones.right);
 
-        // Windshield crack visibility in Cockpit/Hood mode
         const mode = CAM_MODES[camIndex];
         if (dmgZones.front >= 2 && (mode === 'COCKPIT' || mode === 'HOOD') && gameState === 'racing') {
           windshieldCrack.style.opacity = Math.min(0.95, ratio * 1.35).toFixed(2);
@@ -2737,7 +2843,7 @@
       camBtn.addEventListener('click', cycleCamera);
 
       // ==========================================
-      // Controls (Steering Wheel + Pedals + Keyboard)
+      // Controls
       // ==========================================
       const keys = {};
       const pedalState = { gas: false, brake: false, boost: false };
@@ -2839,6 +2945,7 @@
         const lane = freeLanes[Math.floor(nextRand() * freeLanes.length)];
         const baseSpd = 110 + nextRand() * 62;
 
+        resetCarDeformation(slot.mesh);
         slot.active = true;
         slot.lane = lane;
         slot.x = LANE_CENTERS[lane];
@@ -2851,8 +2958,6 @@
         slot.baseSpeedKmh = baseSpd;
         slot.hitCooldown = 0;
         slot.spunOut = false;
-        slot.damaged = false;
-        if (slot.mesh.userData.nose) slot.mesh.userData.nose.rotation.x = 0.14;
         slot.mesh.position.set(slot.x, 0, slot.z);
         slot.mesh.rotation.set(0, 0, 0);
         slot.mesh.visible = true;
@@ -2881,6 +2986,8 @@
         friendNet.dist = 0; friendNet.targetDist = 0; friendNet.spd = 0;
         friendNet.yaw = 0; friendNet.pitch = 0; friendNet.braking = false;
 
+        resetCarDeformation(playerCar);
+        resetCarDeformation(friendCar);
         clearDamageUI();
         resetStartLightsUI();
         impactVignette.style.opacity = '0';
@@ -2903,7 +3010,7 @@
           friendCar.visible = false; friendDot.style.display = 'none'; vsHud.classList.remove('show');
         }
 
-        enemies.forEach(e => { e.active = false; e.mesh.visible = false; });
+        enemies.forEach(e => { e.active = false; e.mesh.visible = false; resetCarDeformation(e.mesh); });
         sparks.forEach(s => { s.life = 0; s.mesh.visible = false; });
         debrisPool.forEach(d => { d.life = 0; d.mesh.visible = false; });
         smokePool.forEach(sm => { sm.life = 0; sm.mesh.visible = false; });
@@ -3040,7 +3147,6 @@
         lastTs = now;
         const realDt = Math.min(Math.max(rawDt, 0.001), 0.05);
 
-        // Smooth Hit-Stop Recovery
         timeScale += (1.0 - timeScale) * (1 - Math.exp(-11 * realDt));
         if (timeScale > 0.995) timeScale = 1.0;
         const dt = realDt * timeScale;
@@ -3108,10 +3214,7 @@
             const sk = skidPool[i];
             if (!sk.active) continue;
             sk.mesh.position.z += worldMove;
-            if (sk.mesh.position.z > 24) {
-              sk.active = false;
-              sk.mesh.visible = false;
-            }
+            if (sk.mesh.position.z > 24) { sk.active = false; sk.mesh.visible = false; }
           }
         }
 
@@ -3205,11 +3308,7 @@
             damageTimer = Math.max(0, damageTimer - realDt);
             updateDamageUI();
 
-            // Visual Car Damage: Popped Hood, Engine Smoke & Flickering Headlights
             if (dmgZones.front >= 1) {
-              if (playerCar.userData.nose) {
-                playerCar.userData.nose.rotation.x = dmgZones.front >= 2 ? 0.01 : 0.08;
-              }
               smokeTick -= realDt;
               if (smokeTick <= 0) {
                 smokeTick = dmgZones.front >= 2 ? 0.065 : 0.13;
@@ -3282,16 +3381,15 @@
           playerVx += (targetVx - playerVx) * (1 - Math.exp(-11 * dt));
           playerX += playerVx * dt;
 
-          // Guardrail Collision & Scraping
+          // Guardrail Collision & Mesh Denting
           if (playerX < -MAX_PLAYER_X) {
             playerX = -MAX_PLAYER_X;
             if (playerVx < -2.2) {
               playCrashSfx(0.55, false);
               vibrateDevice(45);
-              wheelKick += 28;
-              camRollKick -= 0.06;
-              shakeTimer = Math.max(shakeTimer, 0.22);
-              shakeIntensity = Math.max(shakeIntensity, 0.45);
+              wheelKick += 28; camRollKick -= 0.06;
+              shakeTimer = Math.max(shakeTimer, 0.22); shakeIntensity = Math.max(shakeIntensity, 0.45);
+              deformCarMesh(playerCar, -0.92, 0.48, -0.4 + Math.random() * 0.8, 0.55);
               spawnDebris(playerX - 0.9, 0.55, -0.5, 4, 0xe11d48, 3.5);
               applyGT7Damage('left', false);
             }
@@ -3306,10 +3404,9 @@
             if (playerVx > 2.2) {
               playCrashSfx(0.55, false);
               vibrateDevice(45);
-              wheelKick -= 28;
-              camRollKick += 0.06;
-              shakeTimer = Math.max(shakeTimer, 0.22);
-              shakeIntensity = Math.max(shakeIntensity, 0.45);
+              wheelKick -= 28; camRollKick += 0.06;
+              shakeTimer = Math.max(shakeTimer, 0.22); shakeIntensity = Math.max(shakeIntensity, 0.45);
+              deformCarMesh(playerCar, 0.92, 0.48, -0.4 + Math.random() * 0.8, 0.55);
               spawnDebris(playerX + 0.9, 0.55, -0.5, 4, 0xe11d48, -3.5);
               applyGT7Damage('right', false);
             }
@@ -3365,7 +3462,7 @@
             playerCar.userData.wheels[w].rotation.x -= wheelSpin;
           }
 
-          // Multiplayer Sync + PvP Crash
+          // Multiplayer Sync + PvP Crash & Denting
           if (isMultiplayer) {
             if (now - lastNetSendTs >= 45) {
               lastNetSendTs = now;
@@ -3407,8 +3504,7 @@
                 if (overlapX < overlapZ) {
                   playerX = THREE.MathUtils.clamp(playerX + pushDir * (overlapX * 0.68 + 0.16), -MAX_PLAYER_X, MAX_PLAYER_X);
                   playerVx = pushDir * 7.2;
-                  wheelKick = -pushDir * 44;
-                  camRollKick = -pushDir * 0.07;
+                  wheelKick = -pushDir * 44; camRollKick = -pushDir * 0.07;
                   speedKmh = Math.max(30, speedKmh * 0.90);
                   spawnSparks((playerX + friendNet.x) * 0.5, 0.62, relFriendZ * 0.5, 16, pushDir * 2.5);
                   spawnDebris((playerX + friendNet.x) * 0.5, 0.65, relFriendZ * 0.5, 5, 0x00d2ff, pushDir * 2.2);
@@ -3417,8 +3513,9 @@
                     collisions++; hitVal.textContent = String(collisions);
                     shakeTimer = 0.28; shakeIntensity = 0.72;
                     flashAlpha = Math.max(flashAlpha, 0.38);
-                    playCrashSfx(0.7, false);
-                    vibrateDevice(65);
+                    deformCarMesh(playerCar, -pushDir * 0.9, 0.48, 0, 0.8);
+                    deformCarMesh(friendCar, pushDir * 0.9, 0.48, 0, 0.8);
+                    playCrashSfx(0.7, false); vibrateDevice(65);
                     applyGT7Damage(pushDir > 0 ? 'left' : 'right', false);
                     showCrashCallout('⚡ DOOR-TO-DOOR RUB!', 'rub');
                     sendNet({ type: 'bump', pushX: -pushDir * 6.5, pushSpd: -14 });
@@ -3431,10 +3528,11 @@
                   shakeTimer = 0.34; shakeIntensity = 0.9;
                   flashAlpha = Math.max(flashAlpha, 0.52);
                   timeScale = 0.35;
+                  deformCarMesh(playerCar, -fdx * 0.5, 0.48, -1.9, 1.0);
+                  deformCarMesh(friendCar, fdx * 0.5, 0.48, 1.9, 1.0);
                   spawnSparks((playerX + friendNet.x) * 0.5, 0.58, -1.85, 22, 0);
                   spawnDebris((playerX + friendNet.x) * 0.5, 0.65, -1.85, 10, 0x00d2ff, 0);
-                  playCrashSfx(0.88, true);
-                  vibrateDevice([90, 35, 60]);
+                  playCrashSfx(0.88, true); vibrateDevice([90, 35, 60]);
                   applyGT7Damage('front', true);
                   showCrashCallout('💥 REAR SLAM!', '');
                   sendNet({ type: 'bump', pushX: -pushDir * 3.5, pushSpd: 28 });
@@ -3493,9 +3591,7 @@
             }
           }
 
-          // ==========================================
-          // REALISTIC TRAFFIC PHYSICS, SPIN-OUTS & CHAIN COLLISIONS
-          // ==========================================
+          // Traffic Physics, Chain Crashes & Real-Time Vertex Denting
           for (let i = 0; i < enemies.length; i++) {
             const e = enemies[i];
             if (!e.active) continue;
@@ -3503,7 +3599,6 @@
             if (e.hitCooldown > 0) e.hitCooldown = Math.max(0, e.hitCooldown - realDt);
 
             if (e.spunOut) {
-              // Spinning / wrecked car decelerates, rotates, leaves tire smoke & skid marks
               e.speedKmh = Math.max(35, e.speedKmh - 55 * dt);
               e.vx *= Math.exp(-1.5 * dt);
               e.yaw += e.angVel * dt;
@@ -3521,10 +3616,10 @@
 
             e.x += e.vx * dt;
 
-            // Traffic hitting guardrails
             if (e.x < -MAX_PLAYER_X) {
               e.x = -MAX_PLAYER_X;
               if (e.vx < -1.5) {
+                deformCarMesh(e.mesh, -0.9, 0.48, (Math.random() - 0.5) * 1.6, 0.65);
                 spawnSparks(e.x - 0.9, 0.55, e.z, 12, 3.8);
                 spawnDebris(e.x - 0.9, 0.6, e.z, 5, e.color, 3.2);
                 e.angVel *= -0.75;
@@ -3533,6 +3628,7 @@
             } else if (e.x > MAX_PLAYER_X) {
               e.x = MAX_PLAYER_X;
               if (e.vx > 1.5) {
+                deformCarMesh(e.mesh, 0.9, 0.48, (Math.random() - 0.5) * 1.6, 0.65);
                 spawnSparks(e.x + 0.9, 0.55, e.z, 12, -3.8);
                 spawnDebris(e.x + 0.9, 0.6, e.z, 5, e.color, -3.2);
                 e.angVel *= -0.75;
@@ -3552,7 +3648,7 @@
             const eTailMat = (e.hitCooldown > 0.2 || e.spunOut) ? brakeTailMat : tailMat;
             for (let t = 0; t < e.mesh.userData.tailLights.length; t++) e.mesh.userData.tailLights[t].material = eTailMat;
 
-            // Chain Reaction: Spinning traffic car slams into another traffic car!
+            // Chain Reaction with other traffic cars
             if (e.spunOut || Math.abs(e.vx) > 3.2) {
               for (let j = i + 1; j < enemies.length; j++) {
                 const other = enemies[j];
@@ -3566,6 +3662,8 @@
                   other.spunOut = true;
                   other.speedKmh *= 0.72;
                   e.vx = dir * 4.2;
+                  deformCarMesh(e.mesh, -dir * 0.9, 0.48, 0, 0.85);
+                  deformCarMesh(other.mesh, dir * 0.9, 0.48, 0, 0.85);
                   spawnSparks((e.x + other.x) * 0.5, 0.6, (e.z + other.z) * 0.5, 14, 0);
                   spawnDebris((e.x + other.x) * 0.5, 0.65, (e.z + other.z) * 0.5, 7, other.color, 0);
                   playCrashSfx(0.65, false);
@@ -3587,7 +3685,6 @@
               const pushDir = dx >= 0 ? 1 : -1;
 
               if (overlapX < overlapZ) {
-                // SIDE-SWIPE / PIT MANEUVER
                 const closingLat = Math.abs(playerVx - e.vx);
                 const isHardSide = closingLat > 4.2 || speedKmh > 210;
 
@@ -3602,7 +3699,6 @@
                 camRollKick = -pushDir * (isHardSide ? 0.085 : 0.045);
                 speedKmh = Math.max(25, speedKmh * (isHardSide ? 0.87 : 0.93));
 
-                // PIT Maneuver Spin-Out if hitting their rear quarter hard
                 if (isHardSide && e.z < 0.6) {
                   e.spunOut = true;
                   e.angVel = pushDir * (4.2 + Math.random() * 2.5);
@@ -3621,13 +3717,14 @@
                   collisions++;
                   hitVal.textContent = String(collisions);
                   e.hitCooldown = 0.65;
+                  deformCarMesh(playerCar, -pushDir * 0.9, 0.50, -0.3 + e.z * 0.2, isHardSide ? 1.0 : 0.65);
+                  deformCarMesh(e.mesh, pushDir * 0.9, 0.50, 0.3 - e.z * 0.2, isHardSide ? 1.15 : 0.72);
                   playCrashSfx(isHardSide ? 0.82 : 0.55, false);
                   vibrateDevice(isHardSide ? [70, 25, 50] : 40);
                   applyGT7Damage(pushDir > 0 ? 'left' : 'right', isHardSide);
                   showCrashCallout(e.spunOut ? '🔥 SPIN OUT! ปาดรถหมุน!' : '⚡ SIDE RUB!', e.spunOut ? 'takedown' : 'rub');
                 }
               } else {
-                // FRONT / REAR SLAM
                 const relImpact = Math.max(30, Math.abs(speedKmh - e.speedKmh));
                 const severity = THREE.MathUtils.clamp(relImpact / 130, 0.45, 1.15);
                 const isHeavy = severity >= 0.72;
@@ -3641,8 +3738,7 @@
                   if (isHeavy) {
                     e.spunOut = true;
                     e.angVel = -pushDir * (5.2 + Math.random() * 3.0);
-                    if (e.mesh.userData.nose) e.mesh.userData.nose.rotation.x = 0.0;
-                    timeScale = 0.26; // Cinematic Hit-Stop!
+                    timeScale = 0.26;
                   }
 
                   speedKmh = Math.max(35, e.speedKmh * (isHeavy ? 0.58 : 0.72));
@@ -3674,6 +3770,14 @@
                   collisions++;
                   hitVal.textContent = String(collisions);
                   e.hitCooldown = 0.72;
+                  const localHitX = THREE.MathUtils.clamp(-dx * 0.6, -0.85, 0.85);
+                  if (e.z <= 0) {
+                    deformCarMesh(playerCar, localHitX, 0.50, -1.92, severity * 1.1);
+                    deformCarMesh(e.mesh, -localHitX, 0.50, 1.92, severity * 1.25);
+                  } else {
+                    deformCarMesh(playerCar, localHitX, 0.50, 1.92, severity * 0.85);
+                    deformCarMesh(e.mesh, -localHitX, 0.50, -1.92, severity * 1.0);
+                  }
                   playCrashSfx(severity, isHeavy);
                   vibrateDevice(isHeavy ? [110, 40, 80] : 65);
                   applyGT7Damage('front', isHeavy);
@@ -3737,9 +3841,7 @@
           gasBtn.classList.remove('active'); brakeBtn.classList.remove('active'); boostBtn.classList.remove('active');
         }
 
-        // ==========================================
-        // CAMERA SYSTEM (With Impact Punch & Roll)
-        // ==========================================
+        // Camera System
         smoothCamX += (playerCar.position.x - smoothCamX) * (1 - Math.exp(-8 * realDt));
         const mode = CAM_MODES[camIndex];
 
