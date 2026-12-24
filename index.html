@@ -188,7 +188,7 @@
       bottom: -8px;
       left: -2vw;
       right: -2vw;
-      height: clamp(132px, 19vh, 185px);
+      height: clamp(92px, 13vh, 130px);
       background:
         repeating-linear-gradient(
           45deg,
@@ -1098,7 +1098,7 @@
       .steering-pad { bottom: 28px; left: 18px; width: clamp(290px, 38vw, 335px); height: clamp(290px, 38vw, 335px); }
       .pedals-layer { bottom: 28px; right: 18px; }
       .telemetry { bottom: 375px; }
-      .cockpit-dash { height: 220px; }
+      .cockpit-dash { height: 150px; }
     }
 
     @media (min-width: 681px) and (max-width: 960px) and (orientation: landscape) {
@@ -1116,7 +1116,7 @@
     @media (max-width: 680px) {
       .rearview-mirror { width: 140px; height: 32px; top: 8px; }
       .a-pillar { width: 18px; }
-      .cockpit-dash { height: 118px; }
+      .cockpit-dash { height: 96px; }
       .shift-led { width: 9px; height: 6px; }
       .dash-binnacle { padding: 6px 14px; }
       .ac-vent { width: 32px; height: 12px; }
@@ -1174,7 +1174,7 @@
 
     @media (max-height: 480px) {
       .rearview-mirror { display: none; }
-      .cockpit-dash { height: 92px; }
+      .cockpit-dash { height: 78px; }
       .top-hud { top: 8px; left: 10px; right: 10px; }
       .hud-card { padding: 5px 10px; min-width: 68px; }
       .hud-val { font-size: 16px; }
@@ -2153,6 +2153,7 @@
       // REAL-TIME 3D VERTEX DENTING / DEFORMATION SYSTEM
       // ==========================================
       const sharedGeo = {
+        frontSplitter: new THREE.BoxGeometry(1.88, 0.06, 0.42),
         frontGrille: new THREE.BoxGeometry(1.25, 0.18, 0.08),
         sideSkirt: new THREE.BoxGeometry(0.10, 0.14, 2.55),
         rearDiffuser: new THREE.BoxGeometry(1.56, 0.20, 0.26),
@@ -2223,7 +2224,6 @@
           let changed = false;
 
           for (let i = 0; i < arr.length; i += 3) {
-            // Vertex position in car local space
             const vx = arr[i] + mx;
             const vy = arr[i + 1] + my;
             const vz = arr[i + 2] + mz;
@@ -2236,7 +2236,6 @@
             if (dist < radius) {
               const falloff = Math.pow(1 - (dist / radius), 1.6);
               const push = maxPush * falloff;
-              // Push inward toward car core (0, 0.45, 0) plus slight crinkle noise
               const crinkleX = (Math.random() - 0.5) * 0.08 * falloff;
               const crinkleY = (Math.random() * 0.11 - 0.02) * falloff;
               const crinkleZ = (Math.random() - 0.5) * 0.08 * falloff;
@@ -2245,7 +2244,6 @@
               let ny = arr[i + 1] + crinkleY;
               let nz = arr[i + 2] + (-Math.sign(localHitZ) * (Math.abs(localHitZ) > 1.1 ? 0.85 : 0.12) * push) + crinkleZ;
 
-              // Clamp max cumulative displacement from original shape
               const ox = orig[i], oy = orig[i + 1], oz = orig[i + 2];
               const dOx = nx - ox, dOy = ny - oy, dOz = nz - oz;
               const totalD = Math.sqrt(dOx * dOx + dOy * dOy + dOz * dOz);
@@ -2272,7 +2270,7 @@
         // Secondary structural deformation (hood pop, tilted splitter/wing, bent mirror)
         const ud = carGroup.userData;
         if (localHitZ < -1.1 && ud.nose) {
-          ud.nose.rotation.x = Math.max(-0.08, ud.nose.rotation.x - 0.08 * strength);
+          ud.nose.rotation.x = Math.min(0.18, ud.nose.rotation.x + 0.08 * strength);
           if (ud.splitter) {
             ud.splitter.rotation.z += (Math.random() > 0.5 ? 1 : -1) * 0.09 * strength;
             ud.splitter.position.y = Math.max(0.11, ud.splitter.position.y - 0.04 * strength);
@@ -2302,7 +2300,7 @@
             mesh.geometry.computeVertexNormals();
           }
         }
-        if (ud.nose) ud.nose.rotation.x = 0.14;
+        if (ud.nose) ud.nose.rotation.x = -0.12;
         if (ud.splitter) { ud.splitter.rotation.set(0, 0, 0); ud.splitter.position.set(0, 0.21, -2.02); }
         if (ud.wingGroup) { ud.wingGroup.rotation.set(0, 0, 0); }
         if (ud.mirrorL) { ud.mirrorL.rotation.set(0, 0, 0); }
@@ -2334,7 +2332,7 @@
         // Subdivided body geometries (cloned per car so each car dents independently)
         registerDeformable(new THREE.BoxGeometry(1.82, 0.36, 4.15, 4, 2, 6), bodyMat, 0, 0.42, 0.02, 0);
         registerDeformable(new THREE.BoxGeometry(1.74, 0.24, 3.65, 4, 2, 6), bodyMat, 0, 0.66, 0.08, 0);
-        const nose = registerDeformable(new THREE.BoxGeometry(1.68, 0.22, 1.05, 4, 2, 3), bodyMat, 0, 0.54, -1.68, 0.14);
+        const nose = registerDeformable(new THREE.BoxGeometry(1.68, 0.22, 1.05, 4, 2, 3), bodyMat, 0, 0.50, -1.68, -0.12);
 
         const splitter = new THREE.Mesh(sharedGeo.frontSplitter, carbonMat);
         splitter.position.set(0, 0.21, -2.02);
@@ -2404,13 +2402,13 @@
         const flames = [];
         if (isHero || style === 'gt3') {
           const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.04, 0.50), carbonMat);
-          hoodVent.position.set(0, 0.72, -1.32);
-          hoodVent.rotation.x = 0.14;
+          hoodVent.position.set(0, 0.68, -1.32);
+          hoodVent.rotation.x = -0.12;
           group.add(hoodVent);
           [-0.22, 0.22].forEach(sx => {
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.02, 1.25), stripeMat);
-            stripe.position.set(sx, 0.70, -1.48);
-            stripe.rotation.x = 0.14;
+            stripe.position.set(sx, 0.66, -1.48);
+            stripe.rotation.x = -0.12;
             group.add(stripe);
           });
         }
@@ -3854,18 +3852,18 @@
 
         if (mode === 'COCKPIT') {
           targetCamX = playerCar.position.x;
-          targetCamY = 1.18 + playerPitch * 1.1;
-          targetCamZ = -0.35 - camImpactZ * 0.3;
+          targetCamY = 1.48 + playerPitch * 1.1;
+          targetCamZ = -0.25 - camImpactZ * 0.3;
           targetLookX = playerCar.position.x;
-          targetLookY = 0.96 + playerPitch * 3.2;
-          targetLookZ = -38;
+          targetLookY = 1.18 + playerPitch * 3.2;
+          targetLookZ = -42;
         } else if (mode === 'HOOD') {
           targetCamX = playerCar.position.x;
-          targetCamY = 1.28 + playerPitch * 1.2;
+          targetCamY = 1.38 + playerPitch * 1.2;
           targetCamZ = -0.68 - camImpactZ * 0.35;
           targetLookX = playerCar.position.x;
-          targetLookY = 0.98 + playerPitch * 3.5;
-          targetLookZ = -38;
+          targetLookY = 1.08 + playerPitch * 3.5;
+          targetLookZ = -40;
         } else if (mode === 'FAR') {
           targetCamX = smoothCamX * 0.72;
           targetCamY = 4.6;
