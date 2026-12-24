@@ -50,19 +50,30 @@
       transition: opacity 0.08s ease-out;
     }
 
+    /* Green Launch Flash Overlay */
+    .launch-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(34, 197, 94, 0.42) 100%);
+      transition: opacity 0.25s ease-out;
+    }
+
     /* Subtle Hood Dash Trim (HOOD mode only) */
     .dash-cowl {
       position: fixed;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: min(920px, 120vw);
-      height: 62px;
+      width: min(980px, 120vw);
+      height: 68px;
       z-index: 15;
       pointer-events: none;
       background: linear-gradient(180deg, rgba(16, 21, 33, 0.92) 0%, #070a11 100%);
       border-top: 2px solid rgba(255, 255, 255, 0.13);
-      border-radius: 50% 50% 0 0 / 50px 50px 0 0;
+      border-radius: 50% 50% 0 0 / 54px 54px 0 0;
       box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -72,135 +83,145 @@
       opacity: 1;
     }
 
-    /* Top HUD */
+    /* ==========================================
+       TOP HUD — SCALED UP FOR IPAD / TABLET
+       ========================================== */
     .top-hud {
       position: fixed;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 14px;
+      left: 16px;
+      right: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 6px;
+      gap: 10px;
       z-index: 20;
       pointer-events: none;
     }
 
     .hud-group {
       display: flex;
-      gap: 6px;
+      gap: 10px;
       align-items: stretch;
       flex-wrap: nowrap;
     }
 
     .hud-card {
-      background: rgba(10, 14, 24, 0.74);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 2px solid #e11d48;
-      border-radius: 8px;
-      padding: 6px 10px;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      min-width: 74px;
+      background: rgba(10, 14, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 3px solid #e11d48;
+      border-radius: 11px;
+      padding: 10px 16px;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      min-width: 108px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .hud-card.cyan { border-top-color: #38bdf8; }
-    .hud-card.gold { border-top-color: #f59e0b; min-width: 56px; }
+    .hud-card.cyan { border-top-color: #38bdf8; min-width: 156px; }
+    .hud-card.gold { border-top-color: #f59e0b; min-width: 82px; }
 
     .hud-label {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
       color: #94a3b8;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     .hud-val {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 27px;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.18;
       white-space: nowrap;
     }
 
     .hud-sub {
-      font-size: 10px;
+      font-size: 13px;
+      font-weight: 700;
       color: #cbd5e1;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      margin-top: 2px;
     }
 
     .top-actions {
       display: flex;
-      gap: 5px;
+      gap: 8px;
       pointer-events: auto;
       flex-shrink: 0;
     }
 
     .pill-btn {
-      background: rgba(10, 14, 24, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 14, 24, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #f8fafc;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background 0.15s, border-color 0.15s;
+      backdrop-filter: blur(7px);
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .pill-btn:hover {
-      background: rgba(30, 41, 59, 0.9);
+      background: rgba(30, 41, 59, 0.94);
       border-color: #38bdf8;
     }
 
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
     .fps-badge {
-      background: rgba(10, 14, 24, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(10, 14, 24, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       color: #38bdf8;
-      border-radius: 8px;
-      padding: 7px 8px;
-      font-size: 11px;
-      font-weight: 700;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* GT7 Style Car Damage MFD Indicator */
+    /* GT7 Style Car Damage MFD Indicator (Larger for iPad) */
     .damage-mfd {
       position: fixed;
-      top: 66px;
-      right: 10px;
+      top: 98px;
+      right: 16px;
       z-index: 20;
       pointer-events: none;
-      background: rgba(10, 14, 24, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 8px 10px;
-      width: 76px;
+      background: rgba(10, 14, 24, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 10px 12px;
+      width: 102px;
       text-align: center;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0.42;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0.48;
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
 
     .damage-mfd.alert {
       opacity: 1;
-      border-color: rgba(239, 68, 68, 0.8);
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+      border-color: rgba(239, 68, 68, 0.85);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
     }
 
     .damage-mfd-title {
-      font-size: 8px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 900;
       letter-spacing: 0.9px;
       color: #94a3b8;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .damage-mfd.alert .damage-mfd-title {
@@ -208,34 +229,34 @@
     }
 
     .damage-svg {
-      width: 44px;
-      height: 72px;
+      width: 58px;
+      height: 92px;
       display: block;
       margin: 0 auto;
     }
 
     .dmg-part {
-      fill: rgba(148, 163, 184, 0.22);
-      stroke: rgba(226, 232, 240, 0.45);
-      stroke-width: 1.5;
+      fill: rgba(148, 163, 184, 0.24);
+      stroke: rgba(226, 232, 240, 0.5);
+      stroke-width: 1.6;
       transition: fill 0.15s, stroke 0.15s;
     }
 
     .dmg-part.warn {
-      fill: rgba(245, 158, 11, 0.75);
+      fill: rgba(245, 158, 11, 0.78);
       stroke: #fde68a;
     }
 
     .dmg-part.crit {
-      fill: rgba(239, 68, 68, 0.9);
+      fill: rgba(239, 68, 68, 0.92);
       stroke: #fecaca;
     }
 
     .damage-repair-bar {
-      margin-top: 5px;
+      margin-top: 7px;
       width: 100%;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -246,13 +267,13 @@
       background: #ef4444;
     }
 
-    /* Lap Progress Bar */
+    /* Lap Progress Bar (Larger for iPad) */
     .progress-wrap {
       position: fixed;
-      top: 70px;
+      top: 98px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(320px, 50vw);
+      width: min(440px, 50vw);
       z-index: 20;
       pointer-events: none;
       text-align: center;
@@ -261,9 +282,9 @@
     .progress-track {
       position: relative;
       width: 100%;
-      height: 8px;
-      background: rgba(10, 14, 24, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      height: 12px;
+      background: rgba(10, 14, 24, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 99px;
       overflow: visible;
     }
@@ -276,51 +297,50 @@
       transition: width 0.08s linear;
     }
 
-    /* Friend dot on progress bar */
     .friend-dot {
       position: absolute;
       top: 50%;
       left: 0%;
       transform: translate(-50%, -50%);
-      width: 10px;
-      height: 10px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #00e5ff;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 8px #00e5ff;
+      box-shadow: 0 0 10px #00e5ff;
       display: none;
     }
 
     .progress-text {
-      margin-top: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
       font-variant-numeric: tabular-nums;
     }
 
     /* 1v1 Live Versus HUD Pill */
     .vs-hud {
       position: fixed;
-      top: 102px;
+      top: 140px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       pointer-events: none;
       display: none;
       align-items: center;
-      gap: 10px;
-      background: rgba(10, 14, 24, 0.84);
-      border: 1px solid rgba(56, 189, 248, 0.48);
+      gap: 12px;
+      background: rgba(10, 14, 24, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 99px;
-      padding: 5px 14px;
-      font-size: 12px;
+      padding: 7px 18px;
+      font-size: 15px;
       font-weight: 800;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
 
     .vs-hud.show {
@@ -328,7 +348,7 @@
     }
 
     .vs-pos {
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 99px;
       background: #f59e0b;
       color: #0b0d14;
@@ -349,10 +369,100 @@
       color: #f87171;
     }
 
-    /* Center Lap / Countdown Banner */
+    /* ==========================================
+       PRE-RACE STARTING LIGHTS GANTRY EFFECT
+       ========================================== */
+    .start-lights {
+      position: fixed;
+      top: 27%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.88);
+      z-index: 32;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .start-lights.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .lights-bar {
+      display: flex;
+      gap: 14px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(5, 8, 16, 0.98));
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), inset 0 2px 6px rgba(255, 255, 255, 0.12);
+    }
+
+    .light-bulb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #334155, #0f172a 70%);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+      transition: background 0.1s, box-shadow 0.1s, border-color 0.1s, transform 0.1s;
+    }
+
+    .light-bulb.red {
+      background: radial-gradient(circle at 35% 35%, #fecaca, #ef4444 45%, #991b1b 100%);
+      border-color: #fca5a5;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.95), 0 0 54px rgba(239, 68, 68, 0.55);
+      transform: scale(1.06);
+    }
+
+    .light-bulb.green {
+      background: radial-gradient(circle at 35% 35%, #dcfce7, #22c55e 45%, #15803d 100%);
+      border-color: #86efac;
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.98), 0 0 60px rgba(34, 197, 94, 0.65);
+      transform: scale(1.1);
+    }
+
+    .start-count-num {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 4px 26px rgba(239, 68, 68, 0.85), 0 2px 6px rgba(0, 0, 0, 0.9);
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .start-count-num.go {
+      color: #4ade80;
+      text-shadow: 0 0 34px rgba(34, 197, 94, 0.95), 0 3px 10px rgba(0, 0, 0, 0.9);
+      transform: scale(1.16);
+    }
+
+    .start-tip {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(10, 14, 24, 0.78);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 6px 16px;
+      border-radius: 99px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    .start-tip.revving {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Center Lap Banner */
     .lap-banner {
       position: fixed;
-      top: 30%;
+      top: 32%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
       z-index: 30;
@@ -360,11 +470,11 @@
       opacity: 0;
       transition: opacity 0.22s ease, transform 0.22s ease;
       text-align: center;
-      padding: 12px 28px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.1));
-      border-top: 2px solid #f59e0b;
-      border-bottom: 2px solid #f59e0b;
+      padding: 16px 36px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.15));
+      border-top: 3px solid #f59e0b;
+      border-bottom: 3px solid #f59e0b;
     }
 
     .lap-banner.show {
@@ -373,46 +483,49 @@
     }
 
     .lap-banner-title {
-      font-size: 36px;
+      font-size: 44px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #ffffff;
-      text-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
+      text-shadow: 0 0 22px rgba(245, 158, 11, 0.9);
     }
 
     .lap-banner-sub {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: #fbbf24;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
-    /* Center GT7 Telemetry Cluster */
+    /* ==========================================
+       CENTER GT7 TELEMETRY CLUSTER (LARGE FOR IPAD)
+       ========================================== */
     .telemetry {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       pointer-events: none;
       display: flex;
-      align-items: flex-end;
-      gap: 12px;
-      background: rgba(10, 14, 24, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 9px 16px;
+      align-items: center;
+      gap: 16px;
+      background: rgba(10, 14, 24, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 13px 22px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      min-width: 240px;
+      min-width: 315px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
     }
 
     .gear-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(225, 29, 72, 0.18);
-      border: 2px solid #e11d48;
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.2);
+      border: 2.5px solid #e11d48;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -421,14 +534,14 @@
     }
 
     .gear-label {
-      font-size: 8px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 900;
       color: #fda4af;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
     }
 
     .gear-num {
-      font-size: 22px;
+      font-size: 32px;
       font-weight: 900;
       color: #ffffff;
       line-height: 1;
@@ -438,18 +551,18 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .speed-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .speed-num {
-      font-size: 30px;
+      font-size: 42px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -457,16 +570,16 @@
     }
 
     .speed-unit {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       color: #94a3b8;
     }
 
     .rpm-bar-bg {
       width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 4px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
       overflow: hidden;
     }
 
@@ -479,20 +592,20 @@
     .boost-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .boost-label {
-      font-size: 9px;
-      font-weight: 800;
+      font-size: 11px;
+      font-weight: 900;
       color: #38bdf8;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
     }
 
     .boost-bg {
       flex: 1;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 7px;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -504,14 +617,14 @@
     }
 
     /* ==========================================
-       LEFT-SIDE INTERACTIVE STEERING WHEEL (IPAD / TABLET LARGE)
+       LEFT-SIDE INTERACTIVE STEERING WHEEL (EXTRA LARGE IPAD)
        ========================================== */
     .steering-pad {
       position: fixed;
       bottom: 24px;
       left: 24px;
-      width: clamp(265px, 34vmin, 315px);
-      height: clamp(265px, 34vmin, 315px);
+      width: clamp(300px, 37vmin, 360px);
+      height: clamp(300px, 37vmin, 360px);
       z-index: 26;
       touch-action: none;
       cursor: grab;
@@ -519,18 +632,18 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(15, 23, 42, 0.45) 48%, rgba(15, 23, 42, 0.16) 100%);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.48) 48%, rgba(15, 23, 42, 0.16) 100%);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     }
 
     .steering-pad.dragging {
       cursor: grabbing;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.68), 0 12px 34px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.72), 0 14px 36px rgba(0, 0, 0, 0.75);
     }
 
     .wheel-rotator {
-      width: 93%;
-      height: 93%;
+      width: 94%;
+      height: 94%;
       transform-origin: 50% 50%;
       will-change: transform;
       pointer-events: none;
@@ -540,11 +653,11 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.72));
     }
 
     /* ==========================================
-       RIGHT-SIDE PEDALS (IPAD / TABLET LARGE)
+       RIGHT-SIDE PEDALS (EXTRA LARGE IPAD)
        ========================================== */
     .pedals-layer {
       position: fixed;
@@ -554,7 +667,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 14px;
+      gap: 16px;
       pointer-events: none;
     }
 
@@ -562,31 +675,31 @@
       pointer-events: auto;
       touch-action: none;
       cursor: pointer;
-      width: 208px;
-      height: 52px;
-      border-radius: 14px;
-      border: 2px solid rgba(56, 189, 248, 0.9);
-      background: linear-gradient(180deg, rgba(14, 116, 144, 0.78), rgba(15, 23, 42, 0.9));
+      width: 242px;
+      height: 60px;
+      border-radius: 16px;
+      border: 2.5px solid rgba(56, 189, 248, 0.92);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.82), rgba(15, 23, 42, 0.92));
       color: #e0f2fe;
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 900;
-      letter-spacing: 1px;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
-      backdrop-filter: blur(5px);
+      letter-spacing: 1.2px;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
+      backdrop-filter: blur(6px);
       transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
     }
 
     .boost-btn.active {
       transform: scale(0.95);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.92), rgba(2, 132, 199, 0.96));
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.85);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.95), rgba(2, 132, 199, 0.98));
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.9);
       color: #ffffff;
     }
 
     .pedal-row {
       display: flex;
       align-items: flex-end;
-      gap: 16px;
+      gap: 18px;
       pointer-events: auto;
     }
 
@@ -598,10 +711,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 8px;
-      border-radius: 15px;
+      padding: 16px 10px;
+      border-radius: 18px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
@@ -610,77 +723,79 @@
     .pedal-treads {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       width: 74%;
       pointer-events: none;
     }
 
     .pedal-treads span {
       display: block;
-      height: 6px;
+      height: 7px;
       border-radius: 99px;
-      background: rgba(0, 0, 0, 0.48);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(0, 0, 0, 0.5);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
     }
 
     .pedal-label {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 900;
       pointer-events: none;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
 
     .pedal-sub {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
-      opacity: 0.82;
+      opacity: 0.86;
       pointer-events: none;
     }
 
     .pedal.brake {
-      width: 96px;
-      height: 128px;
-      background: linear-gradient(180deg, rgba(153, 27, 27, 0.84) 0%, rgba(30, 14, 20, 0.94) 100%);
-      border: 2px solid rgba(248, 113, 113, 0.86);
+      width: 112px;
+      height: 146px;
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.86) 0%, rgba(30, 14, 20, 0.95) 100%);
+      border: 2.5px solid rgba(248, 113, 113, 0.9);
       color: #fecaca;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.2);
     }
 
     .pedal.brake.active {
-      transform: translateY(4px) scale(0.95);
+      transform: translateY(5px) scale(0.95);
       background: linear-gradient(180deg, rgba(220, 38, 38, 0.96) 0%, rgba(127, 29, 29, 0.98) 100%);
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
       color: #ffffff;
     }
 
     .pedal.gas {
-      width: 96px;
-      height: 164px;
-      background: linear-gradient(180deg, rgba(21, 128, 61, 0.84) 0%, rgba(12, 27, 20, 0.94) 100%);
-      border: 2px solid rgba(74, 222, 128, 0.88);
+      width: 112px;
+      height: 188px;
+      background: linear-gradient(180deg, rgba(21, 128, 61, 0.86) 0%, rgba(12, 27, 20, 0.95) 100%);
+      border: 2.5px solid rgba(74, 222, 128, 0.9);
       color: #dcfce7;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.58), inset 0 2px 6px rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.22);
     }
 
     .pedal.gas.active {
       transform: translateY(5px) scale(0.95);
       background: linear-gradient(180deg, rgba(34, 197, 94, 0.96) 0%, rgba(21, 128, 61, 0.98) 100%);
-      box-shadow: 0 0 26px rgba(34, 197, 94, 0.85);
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.88);
       color: #ffffff;
     }
 
-    /* Overlays & Lobby UI */
+    /* ==========================================
+       OVERLAYS & LOBBY UI (SCALED UP FOR IPAD)
+       ========================================== */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(8, 11, 20, 0.86);
+      background: rgba(8, 11, 20, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 18px;
       overflow-y: auto;
     }
 
@@ -690,64 +805,64 @@
 
     .panel {
       width: 100%;
-      max-width: 440px;
+      max-width: 520px;
       background: linear-gradient(180deg, rgba(22, 29, 46, 0.97) 0%, rgba(12, 16, 28, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 3px solid #e11d48;
-      border-radius: 16px;
-      padding: 20px 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-top: 4px solid #e11d48;
+      border-radius: 20px;
+      padding: 26px 26px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.7);
     }
 
     .brand-tag {
       display: inline-block;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 2px;
       color: #f43f5e;
       background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      padding: 3px 10px;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      padding: 5px 14px;
       border-radius: 99px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .panel-title {
-      font-size: 28px;
+      font-size: 34px;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .panel-sub {
-      font-size: 13px;
+      font-size: 15px;
       color: #cbd5e1;
-      line-height: 1.45;
-      margin-bottom: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
     }
 
     /* Mode Tabs (Solo vs 1v1 Friends) */
     .mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: rgba(15, 23, 42, 0.75);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 10px;
+      margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .mode-tab {
       border: none;
       background: transparent;
       color: #94a3b8;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 800;
-      padding: 9px 10px;
-      border-radius: 9px;
+      padding: 12px 12px;
+      border-radius: 10px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
@@ -755,36 +870,36 @@
     .mode-tab.active {
       background: linear-gradient(90deg, #e11d48, #f97316);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);
     }
 
     .mode-tab.active.mp {
       background: linear-gradient(90deg, #0284c7, #06b6d4);
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.45);
     }
 
     .input-group {
       text-align: left;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
 
     .input-label {
       display: block;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       color: #94a3b8;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .name-input {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.85);
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.88);
       color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       outline: none;
       user-select: text;
       -webkit-user-select: text;
@@ -792,18 +907,18 @@
 
     .name-input:focus {
       border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
     }
 
     /* Multiplayer Lobby Box */
     .mp-box {
       display: none;
       text-align: left;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
     }
 
     .mp-box.show {
@@ -812,20 +927,20 @@
 
     .mp-split {
       display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .room-input {
       flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(8, 12, 22, 0.9);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      background: rgba(8, 12, 22, 0.92);
       color: #38bdf8;
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 900;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
       text-align: center;
       outline: none;
       user-select: text;
@@ -833,12 +948,12 @@
     }
 
     .btn-secondary {
-      background: rgba(30, 41, 59, 0.95);
+      background: rgba(30, 41, 59, 0.96);
       color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -846,7 +961,7 @@
     }
 
     .btn-secondary:hover {
-      background: rgba(51, 65, 85, 0.95);
+      background: rgba(51, 65, 85, 0.98);
       border-color: #38bdf8;
     }
 
@@ -855,22 +970,22 @@
       background: linear-gradient(90deg, #0284c7, #06b6d4);
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
     }
 
     .room-code-display {
       display: none;
       text-align: center;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px dashed rgba(56, 189, 248, 0.6);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1.5px dashed rgba(56, 189, 248, 0.65);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
     .room-code-display.show {
@@ -878,65 +993,65 @@
     }
 
     .room-code-num {
-      font-size: 30px;
+      font-size: 36px;
       font-weight: 900;
-      letter-spacing: 6px;
+      letter-spacing: 7px;
       color: #38bdf8;
-      margin: 2px 0 6px;
+      margin: 4px 0 8px;
       user-select: text;
       -webkit-user-select: text;
     }
 
     .mp-status {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       color: #cbd5e1;
       text-align: center;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
       margin-top: 8px;
-      min-height: 30px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .mp-status.ok { color: #4ade80; background: rgba(34, 197, 94, 0.12); }
-    .mp-status.err { color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
-    .mp-status.wait { color: #fde047; background: rgba(234, 179, 8, 0.12); }
+    .mp-status.ok { color: #4ade80; background: rgba(34, 197, 94, 0.14); }
+    .mp-status.err { color: #fca5a5; background: rgba(239, 68, 68, 0.15); }
+    .mp-status.wait { color: #fde047; background: rgba(234, 179, 8, 0.14); }
 
     /* Multiplayer 1v1 Result Banner */
     .vs-result-banner {
       display: none;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.78);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.8);
     }
 
     .vs-result-banner.show { display: block; }
     .vs-result-banner.win {
-      border-color: rgba(74, 222, 128, 0.65);
-      background: rgba(22, 163, 74, 0.16);
+      border-color: rgba(74, 222, 128, 0.7);
+      background: rgba(22, 163, 74, 0.18);
     }
     .vs-result-banner.lose {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(248, 113, 113, 0.7);
+      background: rgba(220, 38, 38, 0.18);
     }
 
     .vs-winner-text {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 900;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .vs-compare-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 15px;
       color: #e2e8f0;
       padding: 4px 0;
       font-variant-numeric: tabular-nums;
@@ -945,16 +1060,16 @@
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 8px 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 14px;
     }
 
     .stat-box.full {
@@ -965,33 +1080,33 @@
     }
 
     .stat-k {
-      font-size: 11px;
+      font-size: 13px;
       color: #94a3b8;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .stat-v {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
 
     .lap-list {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 15px;
     }
 
     .lap-row {
       display: flex;
       justify-content: space-between;
-      padding: 3px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       font-variant-numeric: tabular-nums;
     }
 
@@ -999,24 +1114,24 @@
 
     .btn-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn-primary {
       flex: 1;
-      min-width: 150px;
+      min-width: 170px;
       background: linear-gradient(90deg, #e11d48, #f97316);
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      border-radius: 13px;
+      padding: 15px 22px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.5);
       transition: transform 0.12s ease, filter 0.12s ease;
     }
 
@@ -1032,60 +1147,99 @@
     }
 
     .controls-hint {
-      margin-top: 10px;
-      font-size: 11px;
+      margin-top: 14px;
+      font-size: 13px;
       color: #94a3b8;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* iPad Portrait Optimization (Prevent big steering wheel from overlapping Telemetry) */
-    @media (min-width: 681px) and (max-width: 900px) {
+    /* ==========================================
+       IPAD PORTRAIT LAYOUT (Prevent wheel/pedals overlapping Telemetry)
+       ========================================== */
+    @media (min-width: 681px) and (max-width: 1050px) and (orientation: portrait) {
       .steering-pad {
-        bottom: 24px;
-        left: 16px;
-        width: clamp(255px, 34vw, 285px);
-        height: clamp(255px, 34vw, 285px);
+        bottom: 28px;
+        left: 18px;
+        width: clamp(290px, 38vw, 335px);
+        height: clamp(290px, 38vw, 335px);
       }
       .pedals-layer {
-        bottom: 24px;
-        right: 16px;
+        bottom: 28px;
+        right: 18px;
       }
       .telemetry {
-        bottom: 315px;
+        bottom: 375px;
       }
     }
 
-    /* Mobile Portrait Optimization */
+    /* Narrow iPad split-view / small tablet fallback */
+    @media (min-width: 681px) and (max-width: 960px) and (orientation: landscape) {
+      .steering-pad {
+        width: 265px;
+        height: 265px;
+        bottom: 18px;
+        left: 16px;
+      }
+      .pedals-layer {
+        bottom: 18px;
+        right: 16px;
+      }
+      .boost-btn { width: 210px; height: 52px; font-size: 16px; }
+      .pedal.brake { width: 96px; height: 126px; }
+      .pedal.gas { width: 96px; height: 162px; }
+      .telemetry { min-width: 260px; padding: 10px 16px; bottom: 18px; }
+      .speed-num { font-size: 34px; }
+      .gear-box { width: 50px; height: 50px; }
+      .gear-num { font-size: 26px; }
+    }
+
+    /* ==========================================
+       MOBILE PORTRAIT OPTIMIZATION
+       ========================================== */
     @media (max-width: 680px) {
       .top-hud { top: 8px; left: 8px; right: 8px; gap: 4px; }
       .hud-group { gap: 4px; }
-      .hud-card { padding: 4px 7px; min-width: 50px; border-radius: 7px; }
-      .hud-card.gold { min-width: 38px; }
+      .hud-card { padding: 5px 8px; min-width: 54px; border-radius: 8px; border-top-width: 2px; }
+      .hud-card.cyan { min-width: 96px; }
+      .hud-card.gold { min-width: 42px; }
       .hud-label { font-size: 8px; }
-      .hud-val { font-size: 14px; }
+      .hud-val { font-size: 15px; }
       .hud-sub { font-size: 9px; }
       .fps-badge { display: none; }
-      .pill-btn { padding: 6px 8px; font-size: 11px; }
+      .pill-btn { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
 
-      .progress-wrap { top: 58px; width: 48vw; }
-      .vs-hud { top: 88px; font-size: 11px; padding: 4px 11px; gap: 7px; }
-      .damage-mfd { top: 54px; right: 8px; width: 62px; padding: 5px; }
+      .progress-wrap { top: 62px; width: 52vw; }
+      .progress-track { height: 8px; }
+      .progress-text { font-size: 11px; }
+      .vs-hud { top: 92px; font-size: 11px; padding: 4px 11px; gap: 7px; }
+      .damage-mfd { top: 58px; right: 8px; width: 64px; padding: 6px; }
       .damage-svg { width: 34px; height: 54px; }
+      .damage-mfd-title { font-size: 8px; }
+
+      .lights-bar { gap: 8px; padding: 10px 14px; }
+      .light-bulb { width: 28px; height: 28px; }
+      .start-count-num { font-size: 44px; }
+      .start-tip { font-size: 12px; padding: 5px 12px; }
+      .lap-banner-title { font-size: 30px; }
+      .lap-banner-sub { font-size: 13px; }
 
       .telemetry {
-        bottom: 218px;
-        padding: 6px 12px;
-        min-width: 205px;
+        bottom: 222px;
+        padding: 7px 13px;
+        min-width: 215px;
+        gap: 10px;
       }
-      .speed-num { font-size: 24px; }
-      .gear-box { width: 38px; height: 38px; }
-      .gear-num { font-size: 19px; }
+      .speed-num { font-size: 26px; }
+      .speed-unit { font-size: 11px; }
+      .gear-box { width: 40px; height: 40px; border-radius: 8px; }
+      .gear-num { font-size: 20px; }
+      .rpm-bar-bg { height: 7px; }
 
       .steering-pad {
         bottom: 18px;
         left: 10px;
-        width: 166px;
-        height: 166px;
+        width: 170px;
+        height: 170px;
       }
 
       .pedals-layer {
@@ -1094,41 +1248,59 @@
         gap: 10px;
       }
       .boost-btn {
-        width: 168px;
+        width: 170px;
         height: 46px;
         font-size: 14px;
       }
       .pedal-row { gap: 12px; }
-      .pedal { padding: 12px 8px; }
+      .pedal { padding: 12px 8px; border-radius: 14px; }
       .pedal-label { font-size: 14px; }
       .pedal-sub { font-size: 10px; }
-      .pedal.brake { width: 78px; height: 108px; }
-      .pedal.gas { width: 78px; height: 138px; }
+      .pedal.brake { width: 79px; height: 108px; }
+      .pedal.gas { width: 79px; height: 138px; }
+
+      .panel { padding: 18px 16px; border-radius: 16px; }
+      .panel-title { font-size: 26px; }
+      .panel-sub { font-size: 13px; }
+      .mode-tab { font-size: 13px; padding: 9px 8px; }
+      .btn-primary { font-size: 15px; padding: 12px 16px; }
     }
 
     /* Mobile Landscape Optimization */
     @media (max-height: 480px) {
+      .top-hud { top: 8px; left: 10px; right: 10px; }
+      .hud-card { padding: 5px 10px; min-width: 68px; }
+      .hud-val { font-size: 16px; }
+      .hud-label { font-size: 9px; }
+      .pill-btn { padding: 6px 10px; font-size: 12px; }
+      .progress-wrap { top: 60px; width: 42vw; }
+      .damage-mfd { top: 56px; width: 66px; padding: 5px; }
+      .damage-svg { width: 34px; height: 52px; }
       .telemetry {
         bottom: 12px;
-        padding: 6px 12px;
-        min-width: 195px;
+        padding: 7px 14px;
+        min-width: 210px;
       }
+      .speed-num { font-size: 26px; }
+      .gear-box { width: 42px; height: 42px; }
+      .gear-num { font-size: 21px; }
       .steering-pad {
         bottom: 12px;
         left: 14px;
-        width: 156px;
-        height: 156px;
+        width: 160px;
+        height: 160px;
       }
       .pedals-layer { bottom: 12px; right: 14px; gap: 8px; }
-      .boost-btn { width: 168px; height: 40px; font-size: 13px; }
-      .pedal.brake { width: 78px; height: 96px; }
-      .pedal.gas { width: 78px; height: 120px; }
+      .boost-btn { width: 170px; height: 40px; font-size: 13px; }
+      .pedal.brake { width: 79px; height: 96px; }
+      .pedal.gas { width: 79px; height: 122px; }
     }
   </style>
 </head>
 <body class="hood-mode">
   <div id="game-container"></div>
   <div class="impact-vignette" id="impactVignette"></div>
+  <div class="launch-flash" id="launchFlash"></div>
   <div class="dash-cowl"></div>
 
   <!-- Top HUD -->
@@ -1187,6 +1359,19 @@
     <span class="vs-gap" id="vsGap">0 ม.</span>
   </div>
 
+  <!-- Pre-Race Starting Lights Gantry -->
+  <div class="start-lights" id="startLights">
+    <div class="lights-bar">
+      <div class="light-bulb" id="sl1"></div>
+      <div class="light-bulb" id="sl2"></div>
+      <div class="light-bulb" id="sl3"></div>
+      <div class="light-bulb" id="sl4"></div>
+      <div class="light-bulb" id="sl5"></div>
+    </div>
+    <div class="start-count-num" id="startCountNum">READY</div>
+    <div class="start-tip" id="startTip">🔥 เหยียบคันเร่งค้างเพื่อเบิ้ลเครื่องรอออกตัว!</div>
+  </div>
+
   <!-- Center Banner -->
   <div class="lap-banner" id="lapBanner">
     <div class="lap-banner-title" id="lapBannerTitle">LAP 2 / 3</div>
@@ -1216,7 +1401,7 @@
     </div>
   </div>
 
-  <!-- LEFT: Large Interactive Steering Wheel -->
+  <!-- LEFT: Extra Large Interactive Steering Wheel -->
   <div class="steering-pad" id="steeringPad" aria-label="พวงมาลัยบังคับเลี้ยว">
     <div class="wheel-rotator" id="wheelRotator">
       <svg class="wheel-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -1254,7 +1439,7 @@
     </div>
   </div>
 
-  <!-- RIGHT: Large Boost + Brake + Gas Pedals -->
+  <!-- RIGHT: Extra Large Boost + Brake + Gas Pedals -->
   <div class="pedals-layer">
     <button class="boost-btn" id="boostBtn" type="button">⚡ BOOST</button>
     <div class="pedal-row">
@@ -1288,7 +1473,6 @@
       <div class="panel-title">GT APEX 3D</div>
       <div class="panel-sub">แข่งสนามทางด่วน 3 รอบ (3.6 กม.) — เล่นเดี่ยวหรือดวลกับเพื่อน 1v1</div>
 
-      <!-- Mode Switcher -->
       <div class="mode-tabs">
         <button class="mode-tab active" id="tabSolo" type="button">🏎️ เล่นคนเดียว</button>
         <button class="mode-tab mp" id="tabMp" type="button">👥 แข่งกับเพื่อน 1v1</button>
@@ -1316,7 +1500,7 @@
       <div class="mp-box" id="mpSection">
         <div id="mpSetupControls">
           <button class="btn-cyan" id="createRoomBtn" type="button">➕ สร้างห้องใหม่ (รับรหัส 4 หลัก)</button>
-          <div style="text-align:center;font-size:11px;color:#94a3b8;margin:8px 0;">— หรือกรอกรหัสห้องจากเพื่อน —</div>
+          <div style="text-align:center;font-size:13px;color:#94a3b8;margin:10px 0;">— หรือกรอกรหัสห้องจากเพื่อน —</div>
           <div class="mp-split">
             <input id="roomCodeInput" class="room-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" />
             <button class="btn-secondary" id="joinRoomBtn" type="button">เข้าห้อง ➔</button>
@@ -1324,21 +1508,21 @@
         </div>
 
         <div class="room-code-display" id="roomCodeDisplay">
-          <div style="font-size:11px;color:#94a3b8;font-weight:700;">รหัสห้องของคุณ (ส่งให้เพื่อนกรอก)</div>
+          <div style="font-size:13px;color:#94a3b8;font-weight:700;">รหัสห้องของคุณ (ส่งให้เพื่อนกรอก)</div>
           <div class="room-code-num" id="roomCodeText">----</div>
-          <button class="btn-secondary" id="copyCodeBtn" type="button" style="padding:6px 12px;font-size:12px;">📋 คัดลอกรหัส</button>
+          <button class="btn-secondary" id="copyCodeBtn" type="button" style="padding:8px 14px;font-size:13px;">📋 คัดลอกรหัส</button>
         </div>
 
         <div class="mp-status" id="mpStatus">เลือกสร้างห้อง หรือกรอกรหัส 4 หลักเพื่อเข้าห้องเพื่อน</div>
 
-        <div class="btn-row" style="margin-top:10px;">
+        <div class="btn-row" style="margin-top:12px;">
           <button class="btn-primary" id="mpStartBtn" type="button" style="display:none;" disabled>🏁 เริ่มแข่งพร้อมกัน!</button>
           <button class="btn-secondary" id="mpLeaveBtn" type="button" style="display:none;">ออกจากห้อง</button>
         </div>
       </div>
 
       <div class="controls-hint">
-        <b>มือถือ / iPad:</b> หมุนพวงมาลัยซ้าย • เหยียบแป้น <b>คันเร่ง / เบรก / BOOST</b> ขวา<br />
+        <b>iPad / มือถือ:</b> หมุนพวงมาลัยซ้าย • เหยียบแป้น <b>คันเร่ง / เบรก / BOOST</b> ขวา<br />
         <b>คอม:</b> A/D หรือ ←/→ เลี้ยว • W/↑ เร่ง • S/↓ เบรก • Space บูสต์ • C เปลี่ยนกล้อง
       </div>
     </div>
@@ -1351,7 +1535,6 @@
       <div class="panel-title" id="finishTitle">🏁 เข้าเส้นชัย!</div>
       <div class="panel-sub" id="finishPlayerLabel">นักแข่ง: Player</div>
 
-      <!-- 1v1 Result Comparison -->
       <div class="vs-result-banner" id="vsResultBanner">
         <div class="vs-winner-text" id="vsWinnerText">⏳ รอเพื่อนเข้าเส้นชัย...</div>
         <div class="vs-compare-row">
@@ -1407,6 +1590,7 @@
 
       const container = document.getElementById('game-container');
       const impactVignette = document.getElementById('impactVignette');
+      const launchFlash = document.getElementById('launchFlash');
       const lapVal = document.getElementById('lapVal');
       const timeVal = document.getElementById('timeVal');
       const lapTimeVal = document.getElementById('lapTimeVal');
@@ -1428,6 +1612,18 @@
       const speedVal = document.getElementById('speedVal');
       const rpmFill = document.getElementById('rpmFill');
       const boostFill = document.getElementById('boostFill');
+
+      // Starting Lights HUD
+      const startLights = document.getElementById('startLights');
+      const lightBulbs = [
+        document.getElementById('sl1'),
+        document.getElementById('sl2'),
+        document.getElementById('sl3'),
+        document.getElementById('sl4'),
+        document.getElementById('sl5')
+      ];
+      const startCountNum = document.getElementById('startCountNum');
+      const startTip = document.getElementById('startTip');
 
       const steeringPad = document.getElementById('steeringPad');
       const wheelRotator = document.getElementById('wheelRotator');
@@ -1526,7 +1722,7 @@
         bestTimeEnd.textContent = formatTime(bestTotalMs);
       }
 
-      // Deterministic Seeded PRNG (so Host & Guest get identical traffic)
+      // Deterministic Seeded PRNG
       let rngState = 123456789;
       function seedRng(seed) {
         rngState = (seed >>> 0) || 123456789;
@@ -1573,7 +1769,7 @@
             engineGain.gain.value = 0.0;
             const filter = audioCtx.createBiquadFilter();
             filter.type = 'lowpass';
-            filter.frequency.value = 340;
+            filter.frequency.value = 360;
             engineOsc.connect(filter);
             filter.connect(engineGain);
             engineGain.connect(audioCtx.destination);
@@ -1599,6 +1795,26 @@
           gain.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + dur);
+        } catch (e) {}
+      }
+
+      function playLaunchBoostSfx() {
+        if (!soundOn) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.38);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.44);
         } catch (e) {}
       }
 
@@ -1909,12 +2125,12 @@
       // ==========================================
       // GT7 3D Metallic Sparks Pool
       // ==========================================
-      const SPARK_POOL = 48;
+      const SPARK_POOL = 56;
       const sparkGeo = new THREE.BoxGeometry(0.06, 0.06, 0.42);
       const sparkMats = [
         new THREE.MeshBasicMaterial({ color: 0xfff3b0 }),
         new THREE.MeshBasicMaterial({ color: 0xff9e00 }),
-        new THREE.MeshBasicMaterial({ color: 0xff5400 })
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
       ];
       const sparks = [];
       for (let i = 0; i < SPARK_POOL; i++) {
@@ -1941,7 +2157,7 @@
       }
 
       // ==========================================
-      // GT3 Car Builder + Floating Friend Nameplate
+      // GT3 Car Builder + Exhaust Flames + Floating Nameplate
       // ==========================================
       const sharedGeo = {
         chassis: new THREE.BoxGeometry(1.72, 0.48, 3.85),
@@ -1951,9 +2167,11 @@
         wingStrut: new THREE.BoxGeometry(0.08, 0.34, 0.22),
         wheel: new THREE.CylinderGeometry(0.35, 0.35, 0.28, 12),
         light: new THREE.BoxGeometry(0.36, 0.12, 0.08),
-        shadow: new THREE.PlaneGeometry(2.15, 4.2)
+        shadow: new THREE.PlaneGeometry(2.15, 4.2),
+        flame: new THREE.ConeGeometry(0.14, 0.95, 8)
       };
       sharedGeo.wheel.rotateZ(Math.PI / 2);
+      sharedGeo.flame.rotateX(Math.PI / 2);
 
       const wheelMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
       const glassMat = new THREE.MeshPhongMaterial({ color: 0x0f172a, shininess: 90 });
@@ -1963,6 +2181,7 @@
       const carbonMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
       const stripeMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
       const shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42 });
+      const flameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
 
       function createGTCar(bodyHex, isHero) {
         const group = new THREE.Group();
@@ -1981,6 +2200,7 @@
         nose.position.set(0, 0.42, -1.75);
         group.add(nose);
 
+        const flames = [];
         if (isHero) {
           const hoodVent = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.46), carbonMat);
           hoodVent.position.set(0, 0.77, -1.32);
@@ -1990,6 +2210,15 @@
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.02, 1.35), stripeMat);
             stripe.position.set(sx, 0.765, -1.45);
             group.add(stripe);
+          });
+
+          // Dual Exhaust Nitro / Launch Flames
+          [-0.42, 0.42].forEach(ex => {
+            const fl = new THREE.Mesh(sharedGeo.flame, flameMat.clone());
+            fl.position.set(ex, 0.36, 2.38);
+            fl.visible = false;
+            group.add(fl);
+            flames.push(fl);
           });
         }
 
@@ -2031,6 +2260,7 @@
 
         group.userData.wheels = wheels;
         group.userData.tailLights = tailLights;
+        group.userData.flames = flames;
         return group;
       }
 
@@ -2038,7 +2268,7 @@
       playerCar.position.set(LANE_CENTERS[1], 0, 0);
       scene.add(playerCar);
 
-      // Live Friend 3D Car (Electric Cyan GT3 + Floating Name Sprite)
+      // Live Friend 3D Car
       const friendCar = createGTCar(0x00d2ff, true);
       friendCar.visible = false;
       scene.add(friendCar);
@@ -2361,11 +2591,15 @@
       });
 
       // ==========================================
-      // Game State & GT7 Physics Variables
+      // Game State & Pre-Race Intro Variables
       // ==========================================
+      const COUNTDOWN_TOTAL = 3.2;
       let gameState = 'start';
       let countdownLeft = 0;
-      let lastCountdownDigit = 0;
+      let lastCountdownStage = -1;
+      let launchRpm = 0;
+      let lightsHideTimeout = null;
+
       let playerX = LANE_CENTERS[1];
       let playerVx = 0;
       let playerPitch = 0;
@@ -2388,6 +2622,16 @@
       const DAMAGE_DURATION = 4.0;
       let damageTimer = 0;
       const dmgZones = { front: 0, left: 0, right: 0 };
+
+      function resetStartLightsUI() {
+        clearTimeout(lightsHideTimeout);
+        startLights.classList.remove('show');
+        startCountNum.classList.remove('go');
+        startCountNum.textContent = 'READY';
+        startTip.classList.remove('revving');
+        startTip.textContent = '🔥 เหยียบคันเร่งค้างเพื่อเบิ้ลเครื่องรอออกตัว!';
+        lightBulbs.forEach(b => b.classList.remove('red', 'green'));
+      }
 
       function clearDamageUI() {
         damageTimer = 0;
@@ -2620,6 +2864,7 @@
         friendFinalMs = 0;
         myFinalMs = 0;
         friendHitCooldown = 0;
+        launchRpm = 14;
 
         friendNet.x = LANE_CENTERS[friendLane];
         friendNet.targetX = LANE_CENTERS[friendLane];
@@ -2631,12 +2876,17 @@
         friendNet.braking = false;
 
         clearDamageUI();
+        resetStartLightsUI();
         impactVignette.style.opacity = '0';
+        launchFlash.style.opacity = '0';
 
         playerCar.visible = true;
         playerCar.position.set(playerX, 0, 0);
         playerCar.rotation.set(0, 0, 0);
         wheelRotator.style.transform = 'rotate(0deg)';
+        for (let f = 0; f < playerCar.userData.flames.length; f++) {
+          playerCar.userData.flames[f].visible = false;
+        }
 
         if (mpMode) {
           friendCar.visible = true;
@@ -2666,31 +2916,36 @@
           s.mesh.visible = false;
         });
 
+        // Show Start/Finish Gantry just ahead on the grid!
+        finishGantry.visible = true;
+        finishGantry.position.z = -12;
+
         lapVal.textContent = '1 / ' + TOTAL_LAPS;
         hitVal.textContent = '0';
         timeVal.textContent = '00:00.00';
         lapTimeVal.textContent = 'รอบนี้ 00:00.00';
         progressFill.style.width = '0%';
         progressText.textContent = '0 / 3,600 ม.';
+        gearVal.textContent = '1';
+        speedVal.textContent = '0';
+        rpmFill.style.width = '14%';
+        boostFill.style.width = '100%';
 
         startOverlay.classList.add('hidden');
         finishOverlay.classList.add('hidden');
         startOverlay.style.display = 'none';
         finishOverlay.style.display = 'none';
 
-        if (mpMode) {
-          gameState = 'countdown';
-          countdownLeft = 3.0;
-          lastCountdownDigit = 4;
-        } else {
-          gameState = 'racing';
-          showBanner('LAP 1 / 3', 'เหยียบคันเร่งออกตัวเลย!');
-          playTone(440, 0.14, 'triangle', 0.1, 660);
-        }
+        // Trigger Cinematic Pre-Race Intro & Starting Lights for BOTH Solo and 1v1!
+        gameState = 'countdown';
+        countdownLeft = COUNTDOWN_TOTAL;
+        lastCountdownStage = -1;
+        startLights.classList.add('show');
       }
 
       function finishRace() {
         gameState = 'finish';
+        resetStartLightsUI();
         playTone(523.25, 0.14, 'triangle', 0.12, 659.25);
         setTimeout(function () { playTone(659.25, 0.16, 'triangle', 0.12, 783.99); }, 140);
         setTimeout(function () { playTone(783.99, 0.35, 'triangle', 0.14, 1046.5); }, 300);
@@ -2772,6 +3027,7 @@
 
       backLobbyBtn.addEventListener('click', function () {
         gameState = 'start';
+        resetStartLightsUI();
         finishOverlay.classList.add('hidden');
         finishOverlay.style.display = 'none';
         startOverlay.classList.remove('hidden');
@@ -2790,6 +3046,20 @@
       let fpsFrames = 0;
       let fpsTimer = 0;
       let smoothCamX = LANE_CENTERS[1];
+
+      function updateExhaustFlames(active, scaleIntensity, nowMs) {
+        const flames = playerCar.userData.flames;
+        if (!flames || !flames.length) return;
+        for (let i = 0; i < flames.length; i++) {
+          const fl = flames[i];
+          fl.visible = active;
+          if (active) {
+            const flicker = 0.78 + Math.sin(nowMs * 0.06 + i * 2.1) * 0.28 + Math.random() * 0.18;
+            fl.scale.set(0.9 + scaleIntensity * 0.35, 0.9 + scaleIntensity * 0.35, flicker * (0.8 + scaleIntensity * 0.9));
+            fl.material.color.setHex(Math.random() > 0.35 ? 0x38bdf8 : 0xff9e00);
+          }
+        }
+      }
 
       function animate(now) {
         requestAnimationFrame(animate);
@@ -2822,29 +3092,100 @@
           if (s.mesh.position.y <= 0.06 && s.vy < 0) s.vy = -s.vy * 0.45;
         }
 
-        // Synchronized 3-2-1-GO Countdown for Multiplayer
+        // ==========================================
+        // PRE-RACE CINEMATIC COUNTDOWN & LAUNCH REV EFFECT
+        // ==========================================
         if (gameState === 'countdown') {
           countdownLeft -= dt;
-          const digit = Math.ceil(countdownLeft);
-          if (digit !== lastCountdownDigit && digit > 0) {
-            lastCountdownDigit = digit;
-            showBanner(String(digit), 'เตรียมเหยียบคันเร่ง! แข่งกับ ' + friendName, 950);
-            playTone(440, 0.15, 'triangle', 0.12);
+
+          // Determine Starting Light Stage
+          let stage = 0;
+          if (countdownLeft > 2.2) stage = 3;
+          else if (countdownLeft > 1.2) stage = 2;
+          else if (countdownLeft > 0.0) stage = 1;
+          else stage = 0;
+
+          if (stage !== lastCountdownStage && stage > 0) {
+            lastCountdownStage = stage;
+            startCountNum.textContent = String(stage);
+            startCountNum.classList.remove('go');
+
+            const litCount = stage === 3 ? 2 : (stage === 2 ? 4 : 5);
+            for (let b = 0; b < 5; b++) {
+              lightBulbs[b].classList.remove('green');
+              lightBulbs[b].classList.toggle('red', b < litCount);
+            }
+            playTone(stage === 1 ? 520 : 440, 0.16, 'triangle', 0.13);
           }
 
-          const wantGasGrid = keys['ArrowUp'] || keys['KeyW'] || pedalState.gas;
+          // Interactive Grid Launch Revving
+          const wantGasGrid = keys['ArrowUp'] || keys['KeyW'] || pedalState.gas || keys['Space'] || pedalState.boost;
           gasBtn.classList.toggle('active', wantGasGrid);
+
+          if (wantGasGrid) {
+            launchRpm = Math.min(100, launchRpm + 115 * dt);
+            startTip.textContent = launchRpm >= 60 ? '⚡ พร้อมพุ่ง! PERFECT LAUNCH READY!' : '🔥 กำลังเบิ้ลเครื่อง...';
+            startTip.classList.add('revving');
+            if (Math.random() < 0.45) {
+              spawnSparks(playerX + (Math.random() > 0.5 ? 0.42 : -0.42), 0.36, 2.2, 2, (Math.random() - 0.5) * 1.4);
+            }
+          } else {
+            launchRpm = Math.max(14, launchRpm - 95 * dt);
+            startTip.textContent = '🔥 เหยียบคันเร่งค้างเพื่อเบิ้ลเครื่องรอออกตัว!';
+            startTip.classList.remove('revving');
+          }
+
+          rpmFill.style.width = launchRpm.toFixed(0) + '%';
+          updateExhaustFlames(wantGasGrid && launchRpm > 40, launchRpm / 100, now);
+
+          // Subtle engine rev vibration on grid
+          const revVib = wantGasGrid ? (Math.random() - 0.5) * 0.025 : 0;
+          playerCar.position.set(playerX + revVib, wantGasGrid ? Math.abs(revVib) * 0.6 : 0, 0);
+          playerCar.rotation.x = wantGasGrid ? 0.016 : 0;
+
           if (soundOn && engineOsc && engineGain && audioCtx) {
             try {
-              engineOsc.frequency.setTargetAtTime(wantGasGrid ? 135 : 58, audioCtx.currentTime, 0.06);
-              engineGain.gain.setTargetAtTime(wantGasGrid ? 0.035 : 0.016, audioCtx.currentTime, 0.06);
+              const revFreq = 52 + launchRpm * 1.85;
+              engineOsc.frequency.setTargetAtTime(revFreq, audioCtx.currentTime, 0.05);
+              engineGain.gain.setTargetAtTime(wantGasGrid ? 0.045 : 0.018, audioCtx.currentTime, 0.05);
             } catch (e) {}
           }
 
+          // GO!! Trigger
           if (countdownLeft <= 0) {
             gameState = 'racing';
-            showBanner('GO!!', 'ซัดเลย 3 รอบ (3.6 กม.)!', 1300);
-            playTone(880, 0.28, 'triangle', 0.16, 1100);
+            for (let b = 0; b < 5; b++) {
+              lightBulbs[b].classList.remove('red');
+              lightBulbs[b].classList.add('green');
+            }
+            startCountNum.textContent = 'GO!!';
+            startCountNum.classList.add('go');
+
+            const isPerfectLaunch = launchRpm >= 55;
+            if (isPerfectLaunch) {
+              speedKmh = 95;
+              camImpactZ = -0.35;
+              shakeTimer = 0.25;
+              shakeIntensity = 0.45;
+              startTip.textContent = '⚡ PERFECT LAUNCH! ออกตัวพุ่งแรง!';
+              startTip.classList.add('revving');
+              spawnSparks(playerX - 0.42, 0.36, 2.2, 12, -1.5);
+              spawnSparks(playerX + 0.42, 0.36, 2.2, 12, 1.5);
+              playLaunchBoostSfx();
+              playTone(880, 0.3, 'triangle', 0.16, 1200);
+            } else {
+              startTip.textContent = '🏁 ออกตัวแล้ว ซัดเต็มสปีด!';
+              playTone(880, 0.26, 'triangle', 0.15, 1080);
+            }
+
+            // Green flash pulse
+            launchFlash.style.opacity = '0.75';
+            setTimeout(function () { launchFlash.style.opacity = '0'; }, 240);
+
+            clearTimeout(lightsHideTimeout);
+            lightsHideTimeout = setTimeout(function () {
+              startLights.classList.remove('show');
+            }, 950);
           }
         }
 
@@ -2868,6 +3209,8 @@
           gasBtn.classList.toggle('active', wantGas && !wantBrake);
           brakeBtn.classList.toggle('active', wantBrake);
           boostBtn.classList.toggle('active', wantBoost);
+
+          updateExhaustFlames(wantBoost, 1.0, now);
 
           const tlMat = wantBrake ? brakeTailMat : tailMat;
           for (let t = 0; t < playerCar.userData.tailLights.length; t++) {
@@ -2951,6 +3294,7 @@
 
           const prevX = playerCar.position.x;
           playerCar.position.x += (playerX - playerCar.position.x) * (1 - Math.exp(-18 * dt));
+          playerCar.position.y = 0;
           const lateralVel = (playerCar.position.x - prevX) / dt;
 
           const targetPitch = wantBrake && speedKmh > 10 ? -0.032 : (wantBoost ? 0.02 : (wantGas ? 0.008 : 0));
@@ -2995,9 +3339,7 @@
             playerCar.userData.wheels[w].rotation.x -= wheelSpin;
           }
 
-          // ==========================================
-          // Multiplayer Sync + Friend 3D Car + GT7 PvP Collision
-          // ==========================================
+          // Multiplayer Sync + Friend 3D Car + PvP Collision
           if (isMultiplayer) {
             if (now - lastNetSendTs >= 45) {
               lastNetSendTs = now;
@@ -3094,9 +3436,13 @@
             }
           }
 
+          // Start/Finish Gantry placement (also fades behind right after starting line)
           const nextLapDist = currentLap * LAP_LENGTH;
           const distToLine = nextLapDist - distanceM;
-          if (distToLine < 210 && distToLine > -15) {
+          if (distanceM < 30) {
+            finishGantry.visible = true;
+            finishGantry.position.z = -12 + distanceM;
+          } else if (distToLine < 210 && distToLine > -15) {
             finishGantry.visible = true;
             finishGantry.position.z = -distToLine;
           } else {
@@ -3284,8 +3630,17 @@
             } catch (e) {}
           }
         } else if (gameState !== 'countdown') {
-          asphaltTex.offset.y += dt * 1.4;
-          curbTex.offset.y += dt * 4.2;
+          // Idle lobby cruise animation
+          asphaltTex.offset.y += dt * 1.6;
+          curbTex.offset.y += dt * 4.8;
+          for (let i = 0; i < props.length; i++) {
+            props[i].position.z += dt * 28;
+            if (props[i].position.z > 25) props[i].position.z -= props.length * 20;
+          }
+          for (let w = 0; w < playerCar.userData.wheels.length; w++) {
+            playerCar.userData.wheels[w].rotation.x -= dt * 20;
+          }
+          updateExhaustFlames(false, 0, now);
           wheelAngle *= Math.exp(-8 * dt);
           wheelRotator.style.transform = 'rotate(' + wheelAngle.toFixed(2) + 'deg)';
           gasBtn.classList.remove('active');
@@ -3293,38 +3648,81 @@
           boostBtn.classList.remove('active');
         }
 
+        // ==========================================
+        // CAMERA SYSTEM (Lobby Showcase / Intro Sweep / Racing)
+        // ==========================================
         smoothCamX += (playerCar.position.x - smoothCamX) * (1 - Math.exp(-8 * dt));
         const mode = CAM_MODES[camIndex];
-        let camX = smoothCamX * 0.78;
-        let camY = 3.1;
-        let camZ = 6.8 + camImpactZ;
-        let lookZ = -18;
+
+        let targetCamX = smoothCamX * 0.78;
+        let targetCamY = 3.1;
+        let targetCamZ = 6.8 + camImpactZ;
+        let targetLookX = smoothCamX * 0.65;
+        let targetLookY = 1.0;
+        let targetLookZ = -18;
 
         if (mode === 'HOOD') {
-          camX = playerCar.position.x;
-          camY = 1.26 + playerPitch * 1.2;
-          camZ = -0.55 - camImpactZ * 0.35;
-          lookZ = -38;
+          targetCamX = playerCar.position.x;
+          targetCamY = 1.26 + playerPitch * 1.2;
+          targetCamZ = -0.55 - camImpactZ * 0.35;
+          targetLookX = playerCar.position.x;
+          targetLookY = 0.98 + playerPitch * 3.5;
+          targetLookZ = -38;
         } else if (mode === 'FAR') {
-          camX = smoothCamX * 0.72;
-          camY = 4.6;
-          camZ = 9.4 + camImpactZ;
-          lookZ = -20;
+          targetCamX = smoothCamX * 0.72;
+          targetCamY = 4.6;
+          targetCamZ = 9.4 + camImpactZ;
+          targetLookX = smoothCamX * 0.65;
+          targetLookY = 1.0;
+          targetLookZ = -20;
         }
 
-        if (shakeTimer > 0) {
-          camX += (Math.random() - 0.5) * 0.42 * shakeIntensity;
-          camY += (Math.random() - 0.5) * 0.30 * shakeIntensity;
+        if (gameState === 'start') {
+          // Smooth Showroom Orbit around Hero Car while on Start Screen
+          const orbitT = now * 0.00045;
+          camera.position.set(
+            playerCar.position.x + Math.sin(orbitT) * 5.2,
+            2.15 + Math.sin(orbitT * 2) * 0.25,
+            Math.cos(orbitT) * 5.4
+          );
+          camera.lookAt(playerCar.position.x, 0.85, -1.5);
+        } else if (gameState === 'countdown') {
+          // GT7 Dramatic Pre-Race Camera Sweep from front-quarter into active driving view
+          const rawP = THREE.MathUtils.clamp(1 - (countdownLeft / COUNTDOWN_TOTAL), 0, 1);
+          const easeP = 1 - Math.pow(1 - rawP, 3);
+
+          const startAngle = Math.PI * 0.22;
+          const endAngle = Math.PI;
+          const angle = THREE.MathUtils.lerp(startAngle, endAngle, easeP);
+          const radius = THREE.MathUtils.lerp(5.8, mode === 'HOOD' ? 0.6 : (mode === 'FAR' ? 9.4 : 6.8), easeP);
+
+          const sweepX = playerCar.position.x + Math.sin(angle) * radius;
+          const sweepZ = -Math.cos(angle) * radius;
+          const sweepY = THREE.MathUtils.lerp(1.45, targetCamY, easeP);
+
+          const blendFinal = THREE.MathUtils.smoothstep(rawP, 0.65, 1.0);
+          const finalCamX = THREE.MathUtils.lerp(sweepX, targetCamX, blendFinal);
+          const finalCamY = THREE.MathUtils.lerp(sweepY, targetCamY, blendFinal);
+          const finalCamZ = THREE.MathUtils.lerp(sweepZ, targetCamZ, blendFinal);
+
+          camera.position.set(finalCamX, finalCamY, finalCamZ);
+          camera.lookAt(
+            THREE.MathUtils.lerp(playerCar.position.x, targetLookX, blendFinal),
+            THREE.MathUtils.lerp(0.85, targetLookY, blendFinal),
+            THREE.MathUtils.lerp(-1.5, targetLookZ, blendFinal)
+          );
+        } else {
+          if (shakeTimer > 0) {
+            targetCamX += (Math.random() - 0.5) * 0.42 * shakeIntensity;
+            targetCamY += (Math.random() - 0.5) * 0.30 * shakeIntensity;
+          }
+          camera.position.set(targetCamX, targetCamY, targetCamZ);
+          camera.lookAt(targetLookX, targetLookY, targetLookZ);
         }
 
-        camera.position.set(camX, camY, camZ);
-        camera.lookAt(
-          mode === 'HOOD' ? playerCar.position.x : smoothCamX * 0.65,
-          mode === 'HOOD' ? (0.98 + playerPitch * 3.5) : 1.0,
-          lookZ
-        );
-
-        const targetFov = 60 + Math.max(0, (speedKmh - 140) * 0.065) - camImpactZ * 6;
+        const targetFov = gameState === 'countdown'
+          ? 56 + (launchRpm / 100) * 6
+          : 60 + Math.max(0, (speedKmh - 140) * 0.065) - camImpactZ * 6;
         if (Math.abs(camera.fov - targetFov) > 0.1) {
           camera.fov += (targetFov - camera.fov) * (1 - Math.exp(-6 * dt));
           camera.updateProjectionMatrix();
